@@ -2,6 +2,7 @@ import React from 'react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './ui/dialog';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
+import { AppLogo } from './AppLogo';
 
 interface AboutDialogProps {
   isOpen: boolean;
@@ -14,13 +15,7 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({ isOpen, onClose }) => 
       <DialogContent className="sm:max-w-[500px] bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-slate-200 dark:border-slate-700">
         <DialogHeader className="text-center">
           <div className="flex justify-center mb-4">
-            <div className="w-20 h-20 flex items-center justify-center">
-              <img
-                src="/app-icon.svg"
-                alt="YouTube Video Downloader Logo"
-                className="w-full h-full object-contain"
-              />
-            </div>
+            <AppLogo size={80} className="w-20 h-20" />
           </div>
           <DialogTitle className="text-2xl font-bold text-slate-900 dark:text-slate-100">
             YouTube Video Downloader

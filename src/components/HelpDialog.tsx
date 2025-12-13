@@ -2,6 +2,7 @@ import React from 'react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './ui/dialog';
 import { Badge } from './ui/badge';
 import { DownloadIcon, SettingsIcon, FolderIcon } from './ui/icons';
+import { AppLogo } from './AppLogo';
 
 interface HelpDialogProps {
   isOpen: boolean;
@@ -14,13 +15,7 @@ export const HelpDialog: React.FC<HelpDialogProps> = ({ isOpen, onClose }) => {
       <DialogContent className="sm:max-w-[600px] max-h-[80vh] overflow-y-auto bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-slate-200 dark:border-slate-700">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-3 text-xl font-bold text-slate-900 dark:text-slate-100">
-            <div className="w-8 h-8 flex items-center justify-center">
-              <img
-                src="/app-icon.svg"
-                alt="YouTube Video Downloader Logo"
-                className="w-full h-full object-contain"
-              />
-            </div>
+            <AppLogo size={32} className="w-8 h-8 flex-shrink-0" />
             Help & Getting Started
           </DialogTitle>
           <DialogDescription className="text-slate-600 dark:text-slate-400">
