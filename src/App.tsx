@@ -3,14 +3,14 @@ import { UrlInput } from './components/UrlInput';
 import { VideoInfoDisplay } from './components/VideoInfoDisplay';
 import { PlaylistDisplay } from './components/PlaylistDisplay';
 import { DownloadProgressBar } from './components/DownloadProgressBar';
+import { Settings } from './components/Settings';
 import { YoutubeService } from './services/youtubeService';
 import { VideoInfo, PlaylistInfo, PlaylistVideo, DownloadProgress, AppSettings } from './types';
 import { Button } from './components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from './components/ui/alert';
-import { Switch } from './components/ui/switch';
 import { Badge } from './components/ui/badge';
-import { SettingsIcon, AlertIcon, RefreshIcon } from './components/ui/icons';
+import { AlertIcon, RefreshIcon } from './components/ui/icons';
 import './App.scss';
 
 interface DownloadHistoryItem {
@@ -408,41 +408,7 @@ function App() {
           </Card>
 
           {/* Settings */}
-          <Card className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border-0 shadow-xl">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <SettingsIcon className="w-5 h-5 text-slate-600" />
-                Settings
-              </CardTitle>
-              <CardDescription>Customize your experience</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-6">
-                <div className="flex items-center justify-between p-3 rounded-lg bg-slate-50 dark:bg-slate-700/50">
-                  <div>
-                    <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">
-                      Auto Convert
-                    </label>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Convert to MP4 automatically
-                    </p>
-                  </div>
-                  <Switch
-                    checked={settings.autoConvert}
-                    onCheckedChange={async checked => {
-                      const newSettings = { ...settings, autoConvert: checked };
-                      setSettings(newSettings);
-                      try {
-                        await YoutubeService.saveAppSettings(newSettings);
-                      } catch (err) {
-                        console.error('Failed to save settings:', err);
-                      }
-                    }}
-                  />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <Settings settings={settings} onSettingsChange={setSettings} />
         </div>
       </div>
     </div>
