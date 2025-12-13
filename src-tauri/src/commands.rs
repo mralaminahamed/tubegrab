@@ -504,8 +504,26 @@ fn get_downloads_path() -> Result<String, String> {
 }
 
 #[tauri::command]
-pub async fn select_download_folder(_app: tauri::AppHandle) -> Result<String, String> {
-    get_downloads_path()
+pub async fn select_download_folder(app: tauri::AppHandle) -> Result<String, String> {
+    use tauri_plugin_dialog::DialogExt;
+
+    // Open folder selection dialog
+    let selected_path = app
+        .dialog()
+        .file()
+        .set_directory(get_downloads_path().unwrap_or_else(|_| "./Downloads".to_string()))
+        .blocking_pick_folder();
+
+    match selected_path {
+        Some(path) => {
+            // Convert the FilePath to string
+            Ok(path.to_string())
+        }
+        None => {
+            // User cancelled the dialog, return current default path
+            get_downloads_path()
+        }
+    }
 }
 
 fn get_settings_path() -> Result<PathBuf, String> {
