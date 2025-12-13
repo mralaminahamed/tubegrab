@@ -24,8 +24,8 @@
   </div>
 
   <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-bottom: 2rem;">
-    ![TubeGrab](https://img.shields.io/badge/TubeGrab-v1.0.0-red?style=for-the-badge&logo=youtube)
-    ![Tauri](https://img.shields.io/badge/Tauri-2.0-24C8DB?style=for-the-badge&logo=tauri)
+    [TubeGrab](https://img.shields.io/badge/TubeGrab-v1.0.0-red?style=for-the-badge&logo=youtube)
+    [Tauri](https://img.shields.io/badge/Tauri-2.0-24C8DB?style=for-the-badge&logo=tauri)
     ![React](https://img.shields.io/badge/React-19.1.0-61DAFB?style=for-the-badge&logo=react)
     ![TypeScript](https://img.shields.io/badge/TypeScript-5.8.3-3178C6?style=for-the-badge&logo=typescript)
     ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0.0-38B2AC?style=for-the-badge&logo=tailwind-css)
