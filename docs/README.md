@@ -216,5 +216,4 @@ We welcome documentation improvements! Here's how to contribute:
 
 **🎉 Happy documenting! Questions? [Ask in Discussions](https://github.com/mralaminahamed/tubegrab/discussions).**
 
-_Documentation maintained by the TubeGrab team • Last updated: December 2025_</content>
-<parameter name="filePath">docs/index.md
+_Documentation maintained by the TubeGrab team • Last updated: December 2025_
