@@ -94,6 +94,19 @@ export const PlaylistDisplay: React.FC<PlaylistDisplayProps> = ({
                   src={video.thumbnail}
                   alt={video.title}
                   className="w-16 h-12 object-cover rounded flex-shrink-0"
+                  onError={e => {
+                    // Fallback to hqdefault if maxresdefault fails
+                    const img = e.target as HTMLImageElement;
+                    if (img.src.includes('maxresdefault')) {
+                      img.src = video.thumbnail.replace('maxresdefault.jpg', 'hqdefault.jpg');
+                    } else if (img.src.includes('hqdefault')) {
+                      img.src = video.thumbnail.replace('hqdefault.jpg', 'mqdefault.jpg');
+                    } else if (img.src.includes('mqdefault')) {
+                      img.src = video.thumbnail.replace('mqdefault.jpg', 'default.jpg');
+                    }
+                    // If all fallbacks fail, hide the image
+                    img.style.display = 'none';
+                  }}
                 />
 
                 <div className="flex-1 min-w-0">

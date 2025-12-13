@@ -3,6 +3,13 @@ use std::process::Command;
 use std::sync::Mutex;
 use tauri::State;
 
+// Helper function to generate YouTube thumbnail URL
+fn generate_youtube_thumbnail(video_id: &str) -> String {
+    // YouTube's thumbnail API automatically serves the best available quality
+    // maxresdefault -> hqdefault -> mqdefault -> default
+    format!("https://img.youtube.com/vi/{}/maxresdefault.jpg", video_id)
+}
+
 #[derive(Serialize, Deserialize, Clone)]
 pub struct VideoFormat {
     pub format_id: String,
@@ -134,6 +141,8 @@ pub async fn get_video_info(url: &str) -> Result<VideoInfo, String> {
 #[tauri::command]
 pub async fn get_playlist_info(url: &str) -> Result<PlaylistInfo, String> {
     // Use yt-dlp to get playlist information
+    // Using --flat-playlist for speed, but we construct thumbnails ourselves
+    // --flat-playlist provides minimal info but is fast for large playlists
     let output = Command::new("yt-dlp")
         .args(&["--flat-playlist", "--dump-json", url])
         .output()
@@ -175,7 +184,19 @@ pub async fn get_playlist_info(url: &str) -> Result<PlaylistInfo, String> {
         let video_id = video["id"].as_str().unwrap_or("").to_string();
         let video_title = video["title"].as_str().unwrap_or(&format!("Video {}", videos.len() + 1)).to_string();
         let duration = video["duration"].as_u64().unwrap_or(0) as u32;
-        let thumbnail = video["thumbnail"].as_str().unwrap_or("").to_string();
+
+        // Get thumbnail URL - prefer yt-dlp provided, fallback to constructed YouTube thumbnail
+        let thumbnail = video["thumbnail"].as_str()
+            .filter(|t| !t.is_empty())
+            .map(|t| t.to_string())
+            .unwrap_or_else(|| {
+                if !video_id.is_empty() {
+                    generate_youtube_thumbnail(&video_id)
+                } else {
+                    "".to_string()
+                }
+            });
+
         let uploader = video["uploader"].as_str().unwrap_or("").to_string();
         let url = format!("https://www.youtube.com/watch?v={}", video_id);
 
