@@ -56,6 +56,14 @@ pub struct PlaylistVideo {
     pub thumbnail: String,
     pub uploader: String,
     pub url: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub view_count: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub upload_date: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub formats: Option<Vec<VideoFormat>>,
 }
 
 #[derive(Serialize, Deserialize)]
