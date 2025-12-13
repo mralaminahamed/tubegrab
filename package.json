@@ -11,11 +11,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/alamin/youtube-video-downloader.git"
+    "url": "https://github.com/mralaminahamed/youtube-video-downloader.git"
   },
-  "homepage": "https://github.com/alamin/youtube-video-downloader#readme",
+  "homepage": "https://github.com/mralaminahamed/youtube-video-downloader#readme",
   "bugs": {
-    "url": "https://github.com/alamin/youtube-video-downloader/issues"
+    "url": "https://github.com/mralaminahamed/youtube-video-downloader/issues"
   },
   "keywords": [
     "youtube",
@@ -55,7 +55,6 @@
     "tauri": "tauri",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build",
-    "tauri:build:release": "tauri build --release",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "lint:fix": "eslint . --ext ts,tsx --fix",
     "stylelint": "stylelint \"src/**/*.{css,scss,sass}\"",
@@ -93,6 +92,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",
+    "@tailwindcss/postcss": "^4.1.18",
     "@tailwindcss/vite": "^4.1.18",
     "@tauri-apps/cli": "^2.9.6",
     "@types/node": "^25.0.1",
@@ -104,9 +104,9 @@
     "autoprefixer": "^10.4.22",
     "eslint": "^9.39.2",
     "eslint-plugin-react": "^7.37.5",
-    "globals": "^15.14.0",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^15.14.0",
     "postcss": "^8.5.6",
     "prettier": "^3.7.4",
     "sass": "^1.96.0",

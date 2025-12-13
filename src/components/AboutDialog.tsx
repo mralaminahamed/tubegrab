@@ -75,7 +75,10 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({ isOpen, onClose }) => 
                 size="sm"
                 className="h-8 px-3"
                 onClick={() =>
-                  window.open('https://github.com/alamin/youtube-video-downloader', '_blank')
+                  window.open(
+                    'https://github.com/mralaminahamed/youtube-video-downloader',
+                    '_blank'
+                  )
                 }
               >
                 <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
