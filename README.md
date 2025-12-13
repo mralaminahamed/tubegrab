@@ -1,20 +1,6 @@
 # 🎥 TubeGrab
 
 <div align="center">
-  <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1rem;">
-    ![TubeGrab](https://img.shields.io/badge/TubeGrab-v1.0.0-red?style=for-the-badge&logo=youtube)
-    ![Tauri](https://img.shields.io/badge/Tauri-2.0-24C8DB?style=for-the-badge&logo=tauri)
-    ![React](https://img.shields.io/badge/React-19.2.3-61DAFB?style=for-the-badge&logo=react)
-    ![TypeScript](https://img.shields.io/badge/TypeScript-5.9.3-3178C6?style=for-the-badge&logo=typescript)
-    ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.1.18-38B2AC?style=for-the-badge&logo=tailwind-css)
-    ![Node.js](https://img.shields.io/badge/Node.js-≥18.0.0-339933?style=for-the-badge&logo=node.js)
-    ![Yarn](https://img.shields.io/badge/Yarn-≥4.0.0-2C8EBB?style=for-the-badge&logo=yarn)
-    ![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge&logo=opensource)
-    ![Build](https://img.shields.io/badge/Build-Passing-green?style=for-the-badge&logo=github)
-  </div>
-</div>
-
-<div align="center">
   <img src="app-icon.svg" alt="TubeGrab Logo" width="120" height="120" />
 
   <h1 style="font-size: 2.5rem; font-weight: bold; margin: 1rem 0; color: #1f2937;">
@@ -36,6 +22,20 @@
       ⬇️ Download
     </a>
   </div>
+
+<div align="center">
+  <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1rem;">
+    ![TubeGrab](https://img.shields.io/badge/TubeGrab-v1.0.0-red?style=for-the-badge&logo=youtube)
+    ![Tauri](https://img.shields.io/badge/Tauri-2.0-24C8DB?style=for-the-badge&logo=tauri)
+    ![React](https://img.shields.io/badge/React-19.2.3-61DAFB?style=for-the-badge&logo=react)
+    ![TypeScript](https://img.shields.io/badge/TypeScript-5.9.3-3178C6?style=for-the-badge&logo=typescript)
+    ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.1.18-38B2AC?style=for-the-badge&logo=tailwind-css)
+    ![Node.js](https://img.shields.io/badge/Node.js-≥18.0.0-339933?style=for-the-badge&logo=node.js)
+    ![Yarn](https://img.shields.io/badge/Yarn-≥4.0.0-2C8EBB?style=for-the-badge&logo=yarn)
+    ![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge&logo=opensource)
+    ![Build](https://img.shields.io/badge/Build-Passing-green?style=for-the-badge&logo=github)
+  </div>
+</div>
 
 </div>
 
@@ -91,8 +91,5 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🙏 Acknowledgments
 
-Built with ❤️ using [Tauri](https://tauri.app/), [React](https://react.dev/), and [TypeScript](https://typescriptlang.org/).
-
----
-
-**Made with ❤️ using Tauri, React, and TypeScript**
+Built with ❤️ using [Tauri](https://tauri.app/), [React](https://react.dev/),
+and [TypeScript](https://typescriptlang.org/).

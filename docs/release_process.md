@@ -136,6 +136,7 @@ TubeGrab follows [Semantic Versioning](https://semver.org/) (MAJOR.MINOR.PATCH):
    ```
 
 4. **Run Final Tests**
+
    ```bash
    yarn check
    yarn test:e2e
@@ -389,6 +390,7 @@ yarn tauri:build --bundles all
    ```
 
 5. **Tag and release**
+
    ```bash
    git tag -a v1.0.1 -m "Hotfix: Critical bug fix"
    git push origin hotfix/critical-bug

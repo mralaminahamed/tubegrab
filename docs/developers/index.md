@@ -62,6 +62,7 @@ yt-dlp             # YouTube downloader
    ```
 
 3. **Code Quality Checks**
+
    ```bash
    yarn check        # Run all quality checks
    yarn typecheck    # TypeScript validation
