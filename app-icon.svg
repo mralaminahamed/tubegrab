@@ -1,0 +1,12 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="240" fill="#DC2626" stroke="#B91C1C" stroke-width="32"/>
+
+  <!-- Play button triangle -->
+  <path d="M200 160 L360 256 L200 352 Z" fill="white"/>
+
+  <!-- Download arrow -->
+  <path d="M320 320 L360 360 L400 320" stroke="white" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M360 280 L360 400" stroke="white" stroke-width="24" stroke-linecap="round"/>
+  <path d="M340 360 L380 360" stroke="white" stroke-width="24" stroke-linecap="round"/>
+</svg>
