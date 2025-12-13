@@ -1,0 +1,204 @@
+use serde::{Deserialize, Serialize};
+use std::process::Command;
+use std::sync::Mutex;
+use tauri::State;
+
+#[derive(Serialize, Deserialize, Clone)]
+pub struct VideoFormat {
+    pub format_id: String,
+    pub format_note: String,
+    pub ext: String,
+    pub filesize: Option<u64>,
+    pub vcodec: String,
+    pub acodec: String,
+    pub resolution: String,
+    pub fps: Option<f32>,
+    pub quality: String,
+}
+
+#[derive(Serialize, Deserialize, Clone)]
+pub struct VideoInfo {
+    pub id: String,
+    pub title: String,
+    pub duration: u32,
+    pub thumbnail: String,
+    pub formats: Vec<VideoFormat>,
+    pub uploader: String,
+    pub view_count: Option<u64>,
+    pub upload_date: Option<String>,
+    pub description: Option<String>,
+}
+
+#[derive(Serialize, Deserialize)]
+pub struct DownloadOptions {
+    pub url: String,
+    pub format_id: String,
+    pub output_path: String,
+    pub filename: Option<String>,
+}
+
+#[derive(Serialize, Deserialize, Clone)]
+pub struct DownloadProgress {
+    pub status: DownloadStatus,
+    pub progress: f32,
+    pub speed: Option<String>,
+    pub eta: Option<String>,
+    pub error: Option<String>,
+}
+
+#[derive(Serialize, Deserialize, Clone)]
+#[serde(rename_all = "lowercase")]
+pub enum DownloadStatus {
+    Downloading,
+    Converting,
+    Completed,
+    Error,
+    Cancelled,
+}
+
+pub struct AppState {
+    pub download_progress: Mutex<Option<DownloadProgress>>,
+}
+
+#[tauri::command]
+pub async fn get_video_info(url: &str) -> Result<VideoInfo, String> {
+    // Use yt-dlp to get video information
+    let output = Command::new("yt-dlp")
+        .args(&["--dump-json", url])
+        .output()
+        .map_err(|e| format!("Failed to execute yt-dlp: {}", e))?;
+
+    if !output.status.success() {
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        return Err(format!("yt-dlp error: {}", stderr));
+    }
+
+    let json_str = String::from_utf8_lossy(&output.stdout);
+    let video_info: serde_json::Value = serde_json::from_str(&json_str)
+        .map_err(|e| format!("Failed to parse video info: {}", e))?;
+
+    // Parse the JSON response into our VideoInfo struct
+    let formats: Vec<VideoFormat> = video_info["formats"]
+        .as_array()
+        .unwrap_or(&vec![])
+        .iter()
+        .filter_map(|f| {
+            Some(VideoFormat {
+                format_id: f["format_id"].as_str()?.to_string(),
+                format_note: f["format_note"].as_str().unwrap_or("").to_string(),
+                ext: f["ext"].as_str()?.to_string(),
+                filesize: f["filesize"].as_u64(),
+                vcodec: f["vcodec"].as_str().unwrap_or("none").to_string(),
+                acodec: f["acodec"].as_str().unwrap_or("none").to_string(),
+                resolution: f["resolution"].as_str().unwrap_or("").to_string(),
+                fps: f["fps"].as_f64().map(|f| f as f32),
+                quality: f["quality"].as_str().unwrap_or("").to_string(),
+            })
+        })
+        .collect();
+
+    Ok(VideoInfo {
+        id: video_info["id"].as_str().unwrap_or("").to_string(),
+        title: video_info["title"].as_str().unwrap_or("").to_string(),
+        duration: video_info["duration"].as_u64().unwrap_or(0) as u32,
+        thumbnail: video_info["thumbnail"].as_str().unwrap_or("").to_string(),
+        formats,
+        uploader: video_info["uploader"].as_str().unwrap_or("").to_string(),
+        view_count: video_info["view_count"].as_u64(),
+        upload_date: video_info["upload_date"].as_str().map(|s| s.to_string()),
+    })
+}
+
+#[tauri::command]
+pub async fn download_video(
+    options: DownloadOptions,
+    state: State<'_, AppState>,
+) -> Result<(), String> {
+    // Reset progress
+    {
+        let mut progress = state.download_progress.lock().unwrap();
+        *progress = Some(DownloadProgress {
+            status: "downloading".to_string(),
+            progress: 0.0,
+            speed: None,
+            eta: None,
+            error: None,
+        });
+    }
+
+    // Build yt-dlp command
+    let mut cmd = Command::new("yt-dlp");
+    cmd.arg("-f").arg(&options.format_id);
+
+    if let Some(filename) = &options.filename {
+        cmd.arg("-o").arg(format!("{}/{}", options.output_path, filename));
+    } else {
+        cmd.arg("-o").arg(format!("{}/%(title)s.%(ext)s", options.output_path));
+    }
+
+    cmd.arg("--progress-template")
+        .arg("%(progress._percent_str)s|%(progress._speed_str)s|%(progress._eta_str)s")
+        .arg(&options.url);
+
+    // Execute download
+    let output = cmd.output()
+        .map_err(|e| format!("Failed to start download: {}", e))?;
+
+    if output.status.success() {
+        let mut progress = state.download_progress.lock().unwrap();
+        *progress = Some(DownloadProgress {
+            status: "completed".to_string(),
+            progress: 100.0,
+            speed: None,
+            eta: None,
+            error: None,
+        });
+        Ok(())
+    } else {
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        let mut progress = state.download_progress.lock().unwrap();
+        *progress = Some(DownloadProgress {
+            status: "error".to_string(),
+            progress: 0.0,
+            speed: None,
+            eta: None,
+            error: Some(stderr.to_string()),
+        });
+        Err(format!("Download failed: {}", stderr))
+    }
+}
+
+#[tauri::command]
+pub async fn get_download_progress(state: State<'_, AppState>) -> Result<DownloadProgress, String> {
+    let progress = state.download_progress.lock().unwrap();
+    match &*progress {
+        Some(p) => Ok(p.clone()),
+        None => Ok(DownloadProgress {
+            status: "idle".to_string(),
+            progress: 0.0,
+            speed: None,
+            eta: None,
+            error: None,
+        }),
+    }
+}
+
+#[tauri::command]
+pub async fn cancel_download(state: State<'_, AppState>) -> Result<(), String> {
+    let mut progress = state.download_progress.lock().unwrap();
+    *progress = Some(DownloadProgress {
+        status: "cancelled".to_string(),
+        progress: 0.0,
+        speed: None,
+        eta: None,
+        error: Some("Download cancelled by user".to_string()),
+    });
+    Ok(())
+}
+
+#[tauri::command]
+pub async fn select_download_folder() -> Result<String, String> {
+    // This would typically open a folder picker dialog
+    // For now, return a default path
+    Ok("~/Downloads".to_string())
+}
