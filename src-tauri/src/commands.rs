@@ -462,7 +462,18 @@ pub async fn cancel_download(state: State<'_, AppState>) -> Result<(), String> {
 }
 
 #[tauri::command]
-pub async fn select_download_folder(_app: tauri::AppHandle) -> Result<String, String> {
+pub async fn open_downloads_folder(_app: tauri::AppHandle) -> Result<(), String> {
+    // Get the downloads folder path
+    let downloads_path = get_downloads_path()?;
+
+    // Use the opener plugin to open the folder
+    tauri_plugin_opener::open_path(downloads_path, None::<&str>)
+        .map_err(|e| format!("Failed to open downloads folder: {}", e))?;
+
+    Ok(())
+}
+
+fn get_downloads_path() -> Result<String, String> {
     // Try to get the user's download directory
     #[cfg(target_os = "windows")]
     {
@@ -488,13 +499,13 @@ pub async fn select_download_folder(_app: tauri::AppHandle) -> Result<String, St
         }
     }
 
-    // Fallback to home directory
-    use std::env;
-    if let Ok(home) = env::var("HOME") {
-        Ok(format!("{}/Downloads", home))
-    } else {
-        Ok("./Downloads".to_string())
-    }
+    // Fallback
+    Ok("./Downloads".to_string())
+}
+
+#[tauri::command]
+pub async fn select_download_folder(_app: tauri::AppHandle) -> Result<String, String> {
+    get_downloads_path()
 }
 
 fn get_settings_path() -> Result<PathBuf, String> {

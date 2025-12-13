@@ -405,9 +405,9 @@ function App() {
         }}
         onOpenFolder={async () => {
           try {
-            await YoutubeService.selectDownloadFolder();
+            await YoutubeService.openDownloadsFolder();
           } catch (err) {
-            // Silently handle folder selection errors
+            // Silently handle folder opening errors
           }
         }}
       />
@@ -427,9 +427,9 @@ function App() {
           onClearHistory={handleClearHistory}
           onOpenDownloadsFolder={async () => {
             try {
-              await YoutubeService.selectDownloadFolder();
+              await YoutubeService.openDownloadsFolder();
             } catch (err) {
-              // Silently handle folder selection errors
+              // Silently handle folder opening errors
             }
           }}
         />

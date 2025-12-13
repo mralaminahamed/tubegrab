@@ -24,6 +24,7 @@ pub fn run() {
             commands::get_download_progress,
             commands::cancel_download,
             commands::select_download_folder,
+            commands::open_downloads_folder,
             commands::get_app_settings,
             commands::save_app_settings
         ])

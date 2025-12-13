@@ -48,6 +48,10 @@ export class YoutubeService {
     return await invoke('select_download_folder');
   }
 
+  static async openDownloadsFolder(): Promise<void> {
+    return await invoke('open_downloads_folder');
+  }
+
   static async getAppSettings(): Promise<AppSettings> {
     return await invoke('get_app_settings');
   }
