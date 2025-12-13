@@ -71,61 +71,80 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSettingsChange }
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-2">
-          <SettingsIcon className="w-4 h-4" />
-          Settings
+        <Button
+          variant="outline"
+          size="sm"
+          className="gap-2 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-all duration-200"
+        >
+          <SettingsIcon className="w-4 h-4 text-slate-600 dark:text-slate-400" />
+          <span className="text-slate-700 dark:text-slate-300">Settings</span>
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[600px] max-h-[80vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <SettingsIcon className="w-5 h-5" />
+      <DialogContent className="sm:max-w-[600px] max-h-[80vh] overflow-y-auto bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-slate-200 dark:border-slate-700">
+        <DialogHeader className="pb-4">
+          <DialogTitle className="flex items-center gap-3 text-xl font-bold text-slate-900 dark:text-slate-100">
+            <div className="p-2 rounded-lg bg-blue-100 dark:bg-blue-900/50">
+              <SettingsIcon className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            </div>
             Application Settings
           </DialogTitle>
-          <DialogDescription>
+          <DialogDescription className="text-slate-600 dark:text-slate-400 text-base">
             Configure your download preferences and application behavior.
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-6 py-4">
           {/* Download Path */}
-          <Card>
+          <Card className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border-slate-200 dark:border-slate-700 shadow-lg">
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg flex items-center gap-2">
-                <FolderIcon className="w-4 h-4" />
+              <CardTitle className="text-lg flex items-center gap-3 font-semibold text-slate-900 dark:text-slate-100">
+                <div className="p-1.5 rounded-md bg-green-100 dark:bg-green-900/50">
+                  <FolderIcon className="w-4 h-4 text-green-600 dark:text-green-400" />
+                </div>
                 Download Location
               </CardTitle>
-              <CardDescription>Choose where downloaded files will be saved</CardDescription>
+              <CardDescription className="text-slate-600 dark:text-slate-400">
+                Choose where downloaded files will be saved
+              </CardDescription>
             </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="flex gap-2">
+            <CardContent className="space-y-4">
+              <div className="flex gap-3">
                 <Input
                   value={localSettings.downloadPath}
                   onChange={e =>
                     setLocalSettings(prev => ({ ...prev, downloadPath: e.target.value }))
                   }
                   placeholder="Enter download path"
-                  className="flex-1"
+                  className="flex-1 bg-slate-50 dark:bg-slate-700/50 border-slate-300 dark:border-slate-600 focus:border-blue-500 dark:focus:border-blue-400"
                 />
-                <Button onClick={handleDownloadFolderSelect} variant="outline" size="default">
-                  <FolderIcon className="w-4 h-4 mr-2" />
+                <Button
+                  onClick={handleDownloadFolderSelect}
+                  variant="outline"
+                  size="default"
+                  className="bg-slate-50 dark:bg-slate-700/50 border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-600/50"
+                >
+                  <FolderIcon className="w-4 h-4 mr-2 text-slate-600 dark:text-slate-400" />
                   Browse
                 </Button>
               </div>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
+              <p className="text-sm text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 px-3 py-2 rounded-md">
                 Default: {localSettings.downloadPath || 'System Downloads folder'}
               </p>
             </CardContent>
           </Card>
 
           {/* Quality Preferences */}
-          <Card>
+          <Card className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border-slate-200 dark:border-slate-700 shadow-lg">
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg flex items-center gap-2">
-                <QualityIcon className="w-4 h-4" />
+              <CardTitle className="text-lg flex items-center gap-3 font-semibold text-slate-900 dark:text-slate-100">
+                <div className="p-1.5 rounded-md bg-purple-100 dark:bg-purple-900/50">
+                  <QualityIcon className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                </div>
                 Preferred Quality
               </CardTitle>
-              <CardDescription>Set your default video quality preference</CardDescription>
+              <CardDescription className="text-slate-600 dark:text-slate-400">
+                Set your default video quality preference
+              </CardDescription>
             </CardHeader>
             <CardContent>
               <Select
@@ -134,12 +153,16 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSettingsChange }
                   setLocalSettings(prev => ({ ...prev, preferredQuality: value }))
                 }
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger className="w-full bg-slate-50 dark:bg-slate-700/50 border-slate-300 dark:border-slate-600 focus:border-purple-500 dark:focus:border-purple-400">
                   <SelectValue placeholder="Select quality" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700">
                   {qualityOptions.map(option => (
-                    <SelectItem key={option.value} value={option.value}>
+                    <SelectItem
+                      key={option.value}
+                      value={option.value}
+                      className="hover:bg-slate-100 dark:hover:bg-slate-700 focus:bg-slate-100 dark:focus:bg-slate-700"
+                    >
                       {option.label}
                     </SelectItem>
                   ))}
@@ -149,23 +172,28 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSettingsChange }
           </Card>
 
           {/* Auto Convert */}
-          <Card>
+          <Card className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border-slate-200 dark:border-slate-700 shadow-lg">
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg flex items-center gap-2">
-                <ConvertIcon className="w-4 h-4" />
+              <CardTitle className="text-lg flex items-center gap-3 font-semibold text-slate-900 dark:text-slate-100">
+                <div className="p-1.5 rounded-md bg-orange-100 dark:bg-orange-900/50">
+                  <ConvertIcon className="w-4 h-4 text-orange-600 dark:text-orange-400" />
+                </div>
                 Auto Convert
               </CardTitle>
-              <CardDescription>
+              <CardDescription className="text-slate-600 dark:text-slate-400">
                 Automatically convert downloaded videos to MP4 format
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="flex items-center justify-between">
-                <div className="space-y-0.5">
-                  <Label htmlFor="auto-convert" className="text-sm font-medium">
+              <div className="flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-700/30 rounded-lg">
+                <div className="space-y-1">
+                  <Label
+                    htmlFor="auto-convert"
+                    className="text-sm font-semibold text-slate-900 dark:text-slate-100"
+                  >
                     Enable auto-conversion
                   </Label>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                  <p className="text-sm text-slate-600 dark:text-slate-400">
                     Converts WebM videos to MP4 for better compatibility
                   </p>
                 </div>
@@ -175,35 +203,61 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSettingsChange }
                   onCheckedChange={checked =>
                     setLocalSettings(prev => ({ ...prev, autoConvert: checked }))
                   }
+                  className="data-[state=checked]:bg-orange-500"
                 />
               </div>
             </CardContent>
           </Card>
 
           {/* Application Info */}
-          <Card>
+          <Card className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border-slate-200 dark:border-slate-700 shadow-lg">
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg">About</CardTitle>
+              <CardTitle className="text-lg font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-3">
+                <div className="p-1.5 rounded-md bg-slate-100 dark:bg-slate-700/50">
+                  <SettingsIcon className="w-4 h-4 text-slate-600 dark:text-slate-400" />
+                </div>
+                About
+              </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
-              <div className="flex justify-between text-sm">
-                <span className="text-slate-500 dark:text-slate-400">Version:</span>
-                <span className="font-mono">0.1.0</span>
+            <CardContent className="space-y-3">
+              <div className="flex justify-between items-center py-2 px-3 bg-slate-50 dark:bg-slate-700/30 rounded-md">
+                <span className="text-slate-600 dark:text-slate-400 font-medium">Version:</span>
+                <span className="font-mono text-slate-900 dark:text-slate-100 bg-slate-200 dark:bg-slate-600 px-2 py-1 rounded text-sm">
+                  0.1.0
+                </span>
               </div>
-              <div className="flex justify-between text-sm">
-                <span className="text-slate-500 dark:text-slate-400">Built with:</span>
-                <span>Tauri + React + TypeScript</span>
+              <div className="flex justify-between items-center py-2 px-3 bg-slate-50 dark:bg-slate-700/30 rounded-md">
+                <span className="text-slate-600 dark:text-slate-400 font-medium">Built with:</span>
+                <span className="text-slate-900 dark:text-slate-100 text-sm">
+                  Tauri + React + TypeScript
+                </span>
               </div>
             </CardContent>
           </Card>
         </div>
 
-        <div className="flex justify-end gap-3 pt-4 border-t">
-          <Button variant="outline" onClick={handleCancel} disabled={isLoading}>
+        <div className="flex justify-end gap-3 pt-6 border-t border-slate-200 dark:border-slate-700">
+          <Button
+            variant="outline"
+            onClick={handleCancel}
+            disabled={isLoading}
+            className="bg-slate-50 dark:bg-slate-700/50 border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-600/50"
+          >
             Cancel
           </Button>
-          <Button onClick={handleSave} disabled={isLoading}>
-            {isLoading ? 'Saving...' : 'Save Settings'}
+          <Button
+            onClick={handleSave}
+            disabled={isLoading}
+            className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+          >
+            {isLoading ? (
+              <>
+                <div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent mr-2"></div>
+                Saving...
+              </>
+            ) : (
+              'Save Settings'
+            )}
           </Button>
         </div>
       </DialogContent>
