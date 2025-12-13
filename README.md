@@ -327,6 +327,93 @@ Built applications are saved in:
 - 🔄 **Windows**: Ready for cross-compilation
 - 🔄 **Linux**: Ready for cross-compilation
 
+## 🚀 Releases
+
+### **Automated Release Process**
+
+TubeGrab follows [Tauri release guidelines](https://tauri.app/v1/guides/building/cross-platform#github-actions) using GitHub Actions for automated cross-platform builds.
+
+When you push a version tag (e.g., `v1.0.1`), the CI/CD pipeline automatically:
+
+1. **Builds** the application for all supported platforms:
+   - **macOS** (Intel `x86_64` & Apple Silicon `aarch64`)
+   - **Windows** (`x86_64`)
+   - **Linux** (`x86_64`)
+
+2. **Creates** a draft GitHub release with:
+   - Auto-generated release notes
+   - Download links for all platform binaries
+   - Proper asset organization
+
+### **Creating a Release**
+
+#### **Using the Release Script** (Recommended)
+
+The included `release.sh` script automates the entire release process:
+
+```bash
+# Ensure you're on main branch with clean working directory
+git checkout main && git pull origin main
+
+# Run the interactive release script
+./release.sh
+
+# Follow prompts to select version bump type:
+# 1) patch (1.0.0 → 1.0.1)
+# 2) minor (1.0.0 → 1.1.0)
+# 3) major (1.0.0 → 2.0.0)
+# 4) custom version
+```
+
+#### **What the Script Does**
+
+1. **Validates** git state and branch
+2. **Updates** versions in `package.json` and `src-tauri/tauri.conf.json`
+3. **Creates** annotated git tag with release notes
+4. **Pushes** changes and tag to trigger GitHub Actions
+
+#### **Manual Release Process**
+
+If you prefer manual control:
+
+```bash
+# Update versions
+npm version patch --no-git-tag-version
+# Edit src-tauri/tauri.conf.json version manually
+
+# Commit and tag
+git add . && git commit -m "chore: bump version to x.y.z"
+git tag -a v1.0.1 -m "Release v1.0.1"
+git push origin main && git push origin v1.0.1
+```
+
+### **Release Assets**
+
+Each release includes platform-specific installers:
+
+| Platform    | Format      | Description                      |
+| ----------- | ----------- | -------------------------------- |
+| **macOS**   | `.dmg`      | Drag-and-drop installer          |
+| **Windows** | `.msi`      | MSI installer (with uninstaller) |
+| **Windows** | `.exe`      | Portable executable              |
+| **Linux**   | `.deb`      | Debian package                   |
+| **Linux**   | `.AppImage` | Portable AppImage                |
+
+### **Release Types**
+
+- **Stable**: Tags like `v1.0.0` create standard releases
+- **Pre-release**: Tags like `v1.0.0-beta.1` create pre-releases
+- **Draft**: All releases start as drafts for review before publishing
+
+### **Post-Release**
+
+After GitHub Actions completes:
+
+1. **Review** the draft release
+2. **Edit** release notes if needed
+3. **Publish** the release to make it available to users
+4. **Monitor** for any build issues or user feedback
+
 ## 🤝 Contributing
 
 We welcome contributions! Please follow these steps:
