@@ -1,6 +1,6 @@
 {
-  "name": "tubegrab",
-  "version": "0.1.0",
+  "name": "@mralaminahamed/tubegrab",
+  "version": "1.0.0",
   "description": "A modern, cross-platform desktop application for downloading high-quality videos from YouTube",
   "main": "dist/main.js",
   "private": true,

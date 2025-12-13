@@ -21,7 +21,7 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({ isOpen, onClose }) => 
             TubeGrab
           </DialogTitle>
           <DialogDescription className="text-slate-600 dark:text-slate-400">
-            Version 0.1.0
+            Version 1.0.0
           </DialogDescription>
         </DialogHeader>
 

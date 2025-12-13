@@ -255,7 +255,7 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSettingsChange }
               <div className="flex justify-between items-center py-2 px-3 bg-slate-50 dark:bg-slate-700/30 rounded-md">
                 <span className="text-slate-600 dark:text-slate-400 font-medium">Version:</span>
                 <span className="font-mono text-slate-900 dark:text-slate-100 bg-slate-200 dark:bg-slate-600 px-2 py-1 rounded text-sm">
-                  0.1.0
+                  1.0.0
                 </span>
               </div>
               <div className="flex justify-between items-center py-2 px-3 bg-slate-50 dark:bg-slate-700/30 rounded-md">
