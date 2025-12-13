@@ -11,16 +11,20 @@ interface VideoInfoDisplayProps {
   videoInfo: VideoInfo;
   selectedFormat: string | null;
   onFormatSelect: (formatId: string) => void;
+  onDownload: () => void;
+  isDownloading?: boolean;
+  downloadPath: string;
 }
 
 export const VideoInfoDisplay: React.FC<VideoInfoDisplayProps> = ({
   videoInfo,
   selectedFormat,
   onFormatSelect,
+  onDownload,
+  isDownloading = false,
+  downloadPath,
 }) => {
   const [qualityFilter, setQualityFilter] = useState<string>('all');
-
-
 
   const formatVideoQuality = (format: VideoFormat): string => {
     if (format.resolution && format.fps) {
@@ -29,17 +33,25 @@ export const VideoInfoDisplay: React.FC<VideoInfoDisplayProps> = ({
     return format.format_note || format.quality;
   };
 
-
-
   const qualityPresets = ['all', '4K', '1080p', '720p', '480p', 'SD', 'audio'];
 
   const filteredFormats = videoInfo.formats.filter(format => {
     if (qualityFilter === 'audio') return format.vcodec === 'none';
-    if (qualityFilter === '4K') return format.resolution?.includes('2160') || format.quality.includes('2160');
-    if (qualityFilter === '1080p') return format.resolution?.includes('1920') || format.quality.includes('1080');
-    if (qualityFilter === '720p') return format.resolution?.includes('1280') || format.quality.includes('720');
-    if (qualityFilter === '480p') return format.resolution?.includes('854') || format.quality.includes('480');
-    if (qualityFilter === 'SD') return format.resolution && !format.resolution.includes('1920') && !format.resolution.includes('1280') && !format.resolution.includes('854');
+    if (qualityFilter === '4K')
+      return format.resolution?.includes('2160') || format.quality.includes('2160');
+    if (qualityFilter === '1080p')
+      return format.resolution?.includes('1920') || format.quality.includes('1080');
+    if (qualityFilter === '720p')
+      return format.resolution?.includes('1280') || format.quality.includes('720');
+    if (qualityFilter === '480p')
+      return format.resolution?.includes('854') || format.quality.includes('480');
+    if (qualityFilter === 'SD')
+      return (
+        format.resolution &&
+        !format.resolution.includes('1920') &&
+        !format.resolution.includes('1280') &&
+        !format.resolution.includes('854')
+      );
     return true;
   });
 
@@ -86,8 +98,7 @@ export const VideoInfoDisplay: React.FC<VideoInfoDisplayProps> = ({
               <CardDescription className="text-slate-600 dark:text-slate-400 leading-relaxed">
                 {videoInfo.description.length > 200
                   ? `${videoInfo.description.substring(0, 200)}...`
-                  : videoInfo.description
-                }
+                  : videoInfo.description}
               </CardDescription>
             )}
           </div>
@@ -100,12 +111,16 @@ export const VideoInfoDisplay: React.FC<VideoInfoDisplayProps> = ({
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 bg-gradient-to-r from-purple-500 to-purple-600 rounded-lg flex items-center justify-center">
                 <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M14.23 12.004a2.236 2.236 0 0 0 .406-1.046 2.226 2.226 0 0 0-2.23-2.23 2.236 2.236 0 0 0-1.046.406L12 10.066l-.36-.932a2.236 2.236 0 0 0-1.046-.406 2.226 2.226 0 0 0-2.23 2.23 2.236 2.236 0 0 0 .406 1.046L10.066 12l-.932.36a2.236 2.236 0 0 0-.406 1.046 2.226 2.226 0 0 0 2.23 2.23 2.236 2.236 0 0 0 1.046-.406L12 13.934l.36.932a2.236 2.236 0 0 0 1.046.406 2.226 2.226 0 0 0 2.23-2.23 2.236 2.236 0 0 0-.406-1.046L13.934 12l.932-.36z"/>
+                  <path d="M14.23 12.004a2.236 2.236 0 0 0 .406-1.046 2.226 2.226 0 0 0-2.23-2.23 2.236 2.236 0 0 0-1.046.406L12 10.066l-.36-.932a2.236 2.236 0 0 0-1.046-.406 2.226 2.226 0 0 0-2.23 2.23 2.236 2.236 0 0 0 .406 1.046L10.066 12l-.932.36a2.236 2.236 0 0 0-.406 1.046 2.226 2.226 0 0 0 2.23 2.23 2.236 2.236 0 0 0 1.046-.406L12 13.934l.36.932a2.236 2.236 0 0 0 1.046.406 2.226 2.226 0 0 0 2.23-2.23 2.236 2.236 0 0 0-.406-1.046L13.934 12l.932-.36z" />
                 </svg>
               </div>
               <div>
-                <h4 className="text-xl font-bold text-slate-900 dark:text-slate-100">Choose Quality</h4>
-                <p className="text-sm text-slate-600 dark:text-slate-400">Select your preferred format and quality</p>
+                <h4 className="text-xl font-bold text-slate-900 dark:text-slate-100">
+                  Choose Quality
+                </h4>
+                <p className="text-sm text-slate-600 dark:text-slate-400">
+                  Select your preferred format and quality
+                </p>
               </div>
             </div>
 
@@ -130,7 +145,7 @@ export const VideoInfoDisplay: React.FC<VideoInfoDisplayProps> = ({
 
             {/* Format List */}
             <div className="space-y-3">
-              {filteredFormats.slice(0, 8).map((format) => (
+              {filteredFormats.slice(0, 8).map(format => (
                 <div
                   key={format.format_id}
                   className={`p-4 border-2 rounded-xl cursor-pointer transition-all duration-200 hover:shadow-md ${
@@ -142,11 +157,13 @@ export const VideoInfoDisplay: React.FC<VideoInfoDisplayProps> = ({
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
-                      <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
-                        selectedFormat === format.format_id
-                          ? 'border-blue-500 bg-blue-500'
-                          : 'border-slate-300 dark:border-slate-600'
-                      }`}>
+                      <div
+                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
+                          selectedFormat === format.format_id
+                            ? 'border-blue-500 bg-blue-500'
+                            : 'border-slate-300 dark:border-slate-600'
+                        }`}
+                      >
                         {selectedFormat === format.format_id && (
                           <CheckIcon className="w-3 h-3 text-white" />
                         )}
@@ -155,7 +172,9 @@ export const VideoInfoDisplay: React.FC<VideoInfoDisplayProps> = ({
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-1">
                           <span className="font-semibold text-slate-900 dark:text-slate-100">
-                            {format.vcodec === 'none' ? '🎵 Audio Only' : `📺 ${formatVideoQuality(format)}`}
+                            {format.vcodec === 'none'
+                              ? '🎵 Audio Only'
+                              : `📺 ${formatVideoQuality(format)}`}
                           </span>
                           <Badge variant="outline" className="text-xs">
                             .{format.ext.toUpperCase()}
@@ -191,6 +210,41 @@ export const VideoInfoDisplay: React.FC<VideoInfoDisplayProps> = ({
                 </Button>
               </div>
             )}
+          </div>
+
+          {/* Download Section */}
+          <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-700">
+            <div className="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-4">
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <h4 className="font-semibold text-slate-900 dark:text-slate-100">
+                    Download Location
+                  </h4>
+                  <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">{downloadPath}</p>
+                </div>
+              </div>
+
+              <div className="flex justify-center">
+                <Button
+                  onClick={onDownload}
+                  disabled={!selectedFormat || isDownloading}
+                  size="lg"
+                  className="px-12 py-4 text-lg font-semibold bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 disabled:from-slate-400 disabled:to-slate-500 shadow-lg hover:shadow-xl transform hover:scale-105 disabled:hover:scale-100 transition-all duration-200"
+                >
+                  {isDownloading ? (
+                    <>
+                      <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent mr-3"></div>
+                      Downloading...
+                    </>
+                  ) : (
+                    <>
+                      <CheckIcon className="w-5 h-5 mr-3" />
+                      Start Download
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
           </div>
         </div>
       </CardContent>

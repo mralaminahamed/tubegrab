@@ -6,7 +6,7 @@ import { DownloadProgressBar } from './components/DownloadProgressBar';
 import { Settings } from './components/Settings';
 import { YoutubeService } from './services/youtubeService';
 import { VideoInfo, PlaylistInfo, PlaylistVideo, DownloadProgress, AppSettings } from './types';
-import { Button } from './components/ui/button';
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from './components/ui/alert';
 import { Badge } from './components/ui/badge';
@@ -34,7 +34,6 @@ function App() {
     preferredQuality: 'best',
     autoConvert: false,
   });
-  const [downloadPath, setDownloadPath] = useState<string>(settings.downloadPath);
 
   // Load settings on mount
   useEffect(() => {
@@ -50,15 +49,12 @@ function App() {
         };
 
         setSettings(finalSettings);
-        setDownloadPath(finalSettings.downloadPath);
       } catch (err) {
         // Failed to load settings, use default path
         try {
           const defaultPath = await YoutubeService.selectDownloadFolder();
-          setDownloadPath(defaultPath);
           setSettings(prev => ({ ...prev, downloadPath: defaultPath }));
         } catch (fallbackErr) {
-          setDownloadPath('./Downloads');
           setSettings(prev => ({ ...prev, downloadPath: './Downloads' }));
         }
       }
@@ -101,29 +97,6 @@ function App() {
     }
   };
 
-  const handleDownloadAllFromPlaylist = async (playlistUrl: string) => {
-    try {
-      setDownloadProgress({
-        status: 'downloading',
-        progress: 0,
-        speed: undefined,
-        eta: undefined,
-        error: undefined,
-      });
-
-      await YoutubeService.downloadPlaylistVideos(playlistUrl, downloadPath);
-      monitorDownloadProgress();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
-      setDownloadProgress(null);
-    }
-  };
-
-  const handleError = (errorMsg: string) => {
-    setError(errorMsg);
-    setVideoInfo(null);
-  };
-
   const handleDownload = async () => {
     if (!videoInfo || !selectedFormat) return;
 
@@ -140,7 +113,7 @@ function App() {
       const options = {
         url: `https://youtu.be/${videoInfo.id}`,
         format_id: selectedFormat,
-        output_path: downloadPath,
+        output_path: settings.downloadPath,
       };
 
       await YoutubeService.downloadVideo(options);
@@ -150,6 +123,29 @@ function App() {
       setDownloadProgress(null); // Clear progress on error
       addToHistory(videoInfo.title, videoInfo.id, 'failed');
     }
+  };
+
+  const handleDownloadAllFromPlaylist = async (playlistUrl: string) => {
+    try {
+      setDownloadProgress({
+        status: 'downloading',
+        progress: 0,
+        speed: undefined,
+        eta: undefined,
+        error: undefined,
+      });
+
+      await YoutubeService.downloadPlaylistVideos(playlistUrl, settings.downloadPath);
+      monitorDownloadProgress();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+      setDownloadProgress(null);
+    }
+  };
+
+  const handleError = (errorMsg: string) => {
+    setError(errorMsg);
+    setVideoInfo(null);
   };
 
   const monitorDownloadProgress = () => {
@@ -195,18 +191,6 @@ function App() {
       if (videoInfo) {
         addToHistory(videoInfo.title, videoInfo.id, 'cancelled');
       }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
-    }
-  };
-
-  const selectDownloadFolder = async () => {
-    try {
-      const path = await YoutubeService.selectDownloadFolder();
-      setDownloadPath(path);
-      const newSettings = { ...settings, downloadPath: path };
-      setSettings(newSettings);
-      await YoutubeService.saveAppSettings(newSettings);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     }
@@ -269,6 +253,9 @@ function App() {
               videoInfo={videoInfo}
               selectedFormat={selectedFormat}
               onFormatSelect={setSelectedFormat}
+              onDownload={handleDownload}
+              isDownloading={!!downloadProgress}
+              downloadPath={settings.downloadPath}
             />
           )}
 
@@ -280,58 +267,6 @@ function App() {
               onDownloadAll={handleDownloadAllFromPlaylist}
               selectedVideoIds={[]}
             />
-          )}
-
-          {/* Download Controls */}
-          {videoInfo && selectedFormat && (
-            <Card className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border-0 shadow-xl">
-              <CardHeader>
-                <CardTitle className="text-2xl font-bold text-slate-900 dark:text-slate-100">
-                  Welcome to YouTube Downloader
-                </CardTitle>
-                <CardDescription className="text-slate-600 dark:text-slate-400 text-base">
-                  Paste a YouTube URL below to get started. We support videos, playlists, and more!
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-6">
-                  <div className="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-4">
-                    <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">
-                      📁 Download Location
-                    </label>
-                    <div className="flex gap-3">
-                      <input
-                        type="text"
-                        value={downloadPath}
-                        onChange={e => setDownloadPath(e.target.value)}
-                        placeholder="~/Downloads"
-                        className="flex-1 px-4 py-2 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                      />
-                      <Button
-                        onClick={selectDownloadFolder}
-                        variant="outline"
-                        size="default"
-                        className="px-6"
-                      >
-                        Browse
-                      </Button>
-                    </div>
-                  </div>
-
-                  <div className="flex justify-center pt-4">
-                    <Button
-                      onClick={handleDownload}
-                      disabled={!!downloadProgress}
-                      size="lg"
-                      className="px-12 py-4 text-lg font-semibold bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
-                    >
-                      <span className="mr-3 text-xl">🚀</span>
-                      {downloadProgress ? 'Downloading...' : 'Start Download'}
-                    </Button>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
           )}
 
           {/* Download Progress */}
