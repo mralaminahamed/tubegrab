@@ -25,6 +25,3 @@ const Toaster = ({ ...props }: ToasterProps) => {
 };
 
 export { Toaster };
-
-// Helper functions for using toasts
-export { toast } from 'sonner';

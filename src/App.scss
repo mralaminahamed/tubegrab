@@ -5,6 +5,13 @@
   /* Hide scrollbars but keep functionality */
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE and Edge */
+
+  /* Global transitions */
+  transition-property:
+    color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow,
+    transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
 }
 
 *::-webkit-scrollbar {
@@ -21,72 +28,65 @@
   display: none; /* Chrome, Safari, and Opera */
 }
 
-// Global Animations and Transitions
-* {
-  transition-property:
-    color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow,
-    transform, filter, backdrop-filter;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
-}
-
 // Page transitions
 .page-enter {
-  opacity: 0;
   transform: translateY(10px);
+  opacity: 0;
 }
 
 .page-enter-active {
-  opacity: 1;
-  transform: translateY(0);
   transition:
     opacity 300ms ease-out,
     transform 300ms ease-out;
+  transform: translateY(0);
+  opacity: 1;
 }
 
 .page-exit {
-  opacity: 1;
   transform: translateY(0);
+  opacity: 1;
 }
 
 .page-exit-active {
-  opacity: 0;
-  transform: translateY(-10px);
   transition:
     opacity 200ms ease-in,
     transform 200ms ease-in;
+  transform: translateY(-10px);
+  opacity: 0;
 }
 
 // Fade in animation
-@keyframes fadeIn {
+@keyframes fade-in {
   from {
-    opacity: 0;
     transform: translateY(20px);
+    opacity: 0;
   }
+
   to {
-    opacity: 1;
     transform: translateY(0);
+    opacity: 1;
   }
 }
 
 .fade-in {
-  animation: fadeIn 0.5s ease-out;
+  animation: fade-in 0.5s ease-out;
 }
 
 // Slide in from right
-@keyframes slideInRight {
+@keyframes slide-in-right {
   from {
-    opacity: 0;
     transform: translateX(30px);
+    opacity: 0;
   }
+
   to {
-    opacity: 1;
     transform: translateX(0);
+    opacity: 1;
   }
 }
 
 .slide-in-right {
-  animation: slideInRight 0.4s ease-out;
+  animation: slide-in-right 0.5s ease-out;
 }
 
 // Pulse animation for loading states
@@ -95,6 +95,7 @@
   100% {
     opacity: 1;
   }
+
   50% {
     opacity: 0.5;
   }
@@ -113,13 +114,16 @@
   100% {
     transform: translate3d(0, 0, 0);
   }
+
   40%,
   43% {
     transform: translate3d(0, -30px, 0);
   }
+
   70% {
     transform: translate3d(0, -15px, 0);
   }
+
   90% {
     transform: translate3d(0, -4px, 0);
   }
@@ -130,45 +134,36 @@
 }
 
 // Scale animation
-@keyframes scaleIn {
+@keyframes scale-in {
   from {
-    opacity: 0;
     transform: scale(0.9);
+    opacity: 0;
   }
+
   to {
-    opacity: 1;
     transform: scale(1);
+    opacity: 1;
   }
 }
 
 .scale-in {
-  animation: scaleIn 0.3s ease-out;
+  animation: scale-in 0.3s ease-out;
 }
 
 // Simplified hover effects
 .hover-lift {
-  transition: background-color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .hover-lift:hover {
-  background-color: rgba(0, 0, 0, 0.05);
-}
-
-// Simplified button animations
-.btn-hover {
-  transition: background-color 0.2s ease;
-}
-
-// Simplified card animations
-.card-hover {
-  transition: background-color 0.2s ease;
-}
-
-.hover-lift:hover {
+  background-color: rgb(0 0 0 / 5%);
   transform: translateY(-2px);
   box-shadow:
-    0 10px 25px -5px rgba(0, 0, 0, 0.1),
-    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    0 10px 25px -5px rgb(0 0 0 / 10%),
+    0 10px 10px -5px rgb(0 0 0 / 4%);
 }
 
 // Button animations
@@ -178,7 +173,7 @@
 
 .btn-hover:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
 }
 
 .btn-hover:active {
@@ -194,8 +189,8 @@
 .card-hover:hover {
   transform: translateY(-4px);
   box-shadow:
-    0 20px 25px -5px rgba(0, 0, 0, 0.1),
-    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    0 20px 25px -5px rgb(0 0 0 / 10%),
+    0 10px 10px -5px rgb(0 0 0 / 4%);
 }
 
 // Loading spinner
@@ -214,6 +209,7 @@
   0% {
     width: 0%;
   }
+
   100% {
     width: 100%;
   }
@@ -224,24 +220,25 @@
 }
 
 // Notification slide in
-@keyframes slideInFromTop {
+@keyframes slide-in-from-top {
   from {
-    opacity: 0;
     transform: translateY(-100%);
+    opacity: 0;
   }
+
   to {
-    opacity: 1;
     transform: translateY(0);
+    opacity: 1;
   }
 }
 
 .slide-in-top {
-  animation: slideInFromTop 0.3s ease-out;
+  animation: slide-in-from-top 0.3s ease-out;
 }
 
 // Modal backdrop fade
 .modal-backdrop {
-  animation: fadeIn 0.2s ease-out;
+  animation: fade-in 0.2s ease-out;
 }
 
 // Adjust main content to account for custom titlebar
@@ -251,34 +248,34 @@
 
 /* macOS Traffic Lights */
 .window-control-button.macos-style {
+  position: relative;
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1) inset;
-  position: relative;
   overflow: hidden;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 10%) inset;
 }
 
 .macos-icon {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  z-index: 1;
+  color: rgb(255 255 255 / 80%);
   font-size: 12px;
   font-weight: 600;
   line-height: 1;
-  color: rgba(255, 255, 255, 0.8);
+  transform: translate(-50%, -50%);
   pointer-events: none;
   user-select: none;
-  z-index: 1;
 }
 
 .window-control-button.macos-style:hover .macos-icon {
-  color: rgba(255, 255, 255, 1);
+  color: rgb(255 255 255 / 100%);
 }
 
 .window-control-button.macos-style:active .macos-icon {
-  color: rgba(255, 255, 255, 0.9);
+  color: rgb(255 255 255 / 90%);
 }
 
 /* Close button (red) */
@@ -295,7 +292,7 @@
 .window-control-button.macos-style:nth-child(1):active,
 .window-control-button.close-button:active {
   background: linear-gradient(to bottom, #ff3b30 0%, #ff1f1f 100%);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2) inset;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 20%) inset;
 }
 
 /* Minimize button (yellow) */
@@ -312,7 +309,7 @@
 .window-control-button.macos-style:nth-child(2):active,
 .window-control-button.minimize-button:active {
   background: linear-gradient(to bottom, #ff9500 0%, #ff8000 100%);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2) inset;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 20%) inset;
 }
 
 /* Maximize button (green) */
@@ -329,19 +326,19 @@
 .window-control-button.macos-style:nth-child(3):active,
 .window-control-button.maximize-button:active {
   background: linear-gradient(to bottom, #00b32c 0%, #009624 100%);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2) inset;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 20%) inset;
 }
 
 /* Windows/Linux style buttons */
 .window-control-button.windows-style {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
   width: 44px;
   height: 32px;
+  border-radius: 0;
   background-color: transparent;
   color: rgb(100 116 139);
-  border-radius: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   transition: all 0.15s ease;
 }
 
@@ -378,7 +375,7 @@
 
 .window-control-button:nth-child(1):active {
   background: linear-gradient(to bottom, #ff3b30 0%, #ff1f1f 100%);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2) inset;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 20%) inset;
 }
 
 /* Minimize button (yellow) - second button */
@@ -392,7 +389,7 @@
 
 .window-control-button:nth-child(2):active {
   background: linear-gradient(to bottom, #ff9500 0%, #ff8000 100%);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2) inset;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 20%) inset;
 }
 
 /* Maximize button (green) - third button */
@@ -406,10 +403,5 @@
 
 .window-control-button:nth-child(3):active {
   background: linear-gradient(to bottom, #00b32c 0%, #009624 100%);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2) inset;
-}
-
-// Adjust main content to account for custom titlebar
-.pt-10 {
-  padding-top: 2.5rem;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 20%) inset;
 }
