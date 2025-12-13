@@ -29,6 +29,26 @@ pub struct VideoInfo {
     pub description: Option<String>,
 }
 
+#[derive(Serialize, Deserialize, Clone)]
+pub struct PlaylistInfo {
+    pub id: String,
+    pub title: String,
+    pub description: Option<String>,
+    pub uploader: String,
+    pub video_count: u32,
+    pub videos: Vec<PlaylistVideo>,
+}
+
+#[derive(Serialize, Deserialize, Clone)]
+pub struct PlaylistVideo {
+    pub id: String,
+    pub title: String,
+    pub duration: u32,
+    pub thumbnail: String,
+    pub uploader: String,
+    pub url: String,
+}
+
 #[derive(Serialize, Deserialize)]
 pub struct DownloadOptions {
     pub url: String,
@@ -109,6 +129,67 @@ pub async fn get_video_info(url: &str) -> Result<VideoInfo, String> {
         upload_date: video_info["upload_date"].as_str().map(|s| s.to_string()),
         description: video_info["description"].as_str().map(|s| s.to_string()),
     })
+}
+
+#[tauri::command]
+pub async fn get_playlist_info(url: &str) -> Result<PlaylistInfo, String> {
+    // Use yt-dlp to get playlist information
+    let output = Command::new("yt-dlp")
+        .args(&["--flat-playlist", "--dump-json", url])
+        .output()
+        .map_err(|e| format!("Failed to execute yt-dlp: {}", e))?;
+
+    if !output.status.success() {
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        return Err(format!("yt-dlp error: {}", stderr));
+    }
+
+    let json_str = String::from_utf8_lossy(&output.stdout);
+    let playlist_data: Vec<serde_json::Value> = serde_json::from_str(&json_str)
+        .map_err(|e| format!("Failed to parse playlist info: {}", e))?;
+
+    if playlist_data.is_empty() {
+        return Err("No videos found in playlist".to_string());
+    }
+
+    // Get playlist metadata from the first video
+    let first_video = &playlist_data[0];
+    let playlist_id = first_video["playlist_id"].as_str().unwrap_or("").to_string();
+    let playlist_title = first_video["playlist_title"].as_str().unwrap_or("Unknown Playlist").to_string();
+    let playlist_uploader = first_video["playlist_uploader"].as_str().unwrap_or("").to_string();
+
+    // Parse individual videos
+    let videos: Vec<PlaylistVideo> = playlist_data.iter().enumerate().map(|(index, video)| {
+        let video_id = video["id"].as_str().unwrap_or("").to_string();
+        let video_title = video["title"].as_str().unwrap_or(&format!("Video {}", index + 1)).to_string();
+        let duration = video["duration"].as_u64().unwrap_or(0) as u32;
+        let thumbnail = video["thumbnail"].as_str().unwrap_or("").to_string();
+        let uploader = video["uploader"].as_str().unwrap_or("").to_string();
+        let url = format!("https://www.youtube.com/watch?v={}", video_id);
+
+        PlaylistVideo {
+            id: video_id,
+            title: video_title,
+            duration,
+            thumbnail,
+            uploader,
+            url,
+        }
+    }).collect();
+
+    Ok(PlaylistInfo {
+        id: playlist_id,
+        title: playlist_title,
+        description: None, // yt-dlp doesn't provide playlist description in flat mode
+        uploader: playlist_uploader,
+        video_count: videos.len() as u32,
+        videos,
+    })
+}
+
+#[tauri::command]
+pub fn is_playlist_url(url: &str) -> bool {
+    url.contains("list=") && (url.contains("youtube.com") || url.contains("youtu.be"))
 }
 
 #[tauri::command]

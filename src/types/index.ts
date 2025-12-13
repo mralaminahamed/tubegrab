@@ -39,10 +39,27 @@ export interface DownloadProgress {
   error?: string;
 }
 
+export interface PlaylistInfo {
+  id: string;
+  title: string;
+  description?: string;
+  uploader: string;
+  video_count: number;
+  videos: PlaylistVideo[];
+}
+
+export interface PlaylistVideo {
+  id: string;
+  title: string;
+  duration: number;
+  thumbnail: string;
+  uploader: string;
+  url: string;
+}
+
 export interface AppSettings {
   downloadPath: string;
   preferredQuality: string;
   autoConvert: boolean;
   concurrentDownloads: number;
 }
-
