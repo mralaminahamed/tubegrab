@@ -61,8 +61,17 @@ export interface PlaylistVideo {
   formats?: VideoFormat[];
 }
 
+export interface DownloadHistoryItem {
+  id: string;
+  title: string;
+  url: string;
+  timestamp: Date;
+  status: 'completed' | 'failed' | 'cancelled';
+}
+
 export interface AppSettings {
   downloadPath: string;
   preferredQuality: string;
   autoConvert: boolean;
+  downloadHistory: DownloadHistoryItem[];
 }
