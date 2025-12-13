@@ -1,25 +1,27 @@
 import { useState, useEffect } from 'react';
+import { listen } from '@tauri-apps/api/event';
 import { UrlInput } from './components/UrlInput';
 import { VideoInfoDisplay } from './components/VideoInfoDisplay';
 import { PlaylistDisplay } from './components/PlaylistDisplay';
 import { DownloadProgressBar } from './components/DownloadProgressBar';
-import { Settings } from './components/Settings';
+import { Toolbar } from './components/Toolbar';
+import { Sidebar } from './components/Sidebar';
+import { AboutDialog } from './components/AboutDialog';
+import { HelpDialog } from './components/HelpDialog';
 import { YoutubeService } from './services/youtubeService';
-import { VideoInfo, PlaylistInfo, PlaylistVideo, DownloadProgress, AppSettings } from './types';
+import {
+  VideoInfo,
+  PlaylistInfo,
+  PlaylistVideo,
+  DownloadProgress,
+  AppSettings,
+  DownloadHistoryItem,
+} from './types';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from './components/ui/alert';
-import { Badge } from './components/ui/badge';
-import { AlertIcon, RefreshIcon } from './components/ui/icons';
+import { AlertIcon, DownloadIcon } from './components/ui/icons';
 import './App.scss';
-
-interface DownloadHistoryItem {
-  id: string;
-  title: string;
-  url: string;
-  timestamp: Date;
-  status: 'completed' | 'failed' | 'cancelled';
-}
 
 function App() {
   // Main state
@@ -33,11 +35,16 @@ function App() {
     downloadPath: '',
     preferredQuality: 'best',
     autoConvert: false,
+    downloadHistory: [],
   });
 
-  // Load settings on mount
+  // Dialog states
+  const [isAboutOpen, setIsAboutOpen] = useState(false);
+  const [isHelpOpen, setIsHelpOpen] = useState(false);
+
+  // Load settings and history on mount
   useEffect(() => {
-    const loadSettings = async () => {
+    const loadSettingsAndHistory = async () => {
       try {
         // Get default download path
         const defaultPath = await YoutubeService.selectDownloadFolder();
@@ -46,21 +53,150 @@ function App() {
         const finalSettings = {
           ...savedSettings,
           downloadPath: savedSettings.downloadPath || defaultPath,
+          downloadHistory: savedSettings.downloadHistory || [],
         };
 
         setSettings(finalSettings);
+        setDownloadHistory(finalSettings.downloadHistory);
       } catch (err) {
-        // Failed to load settings, use default path
+        // Failed to load settings, use defaults
         try {
           const defaultPath = await YoutubeService.selectDownloadFolder();
-          setSettings(prev => ({ ...prev, downloadPath: defaultPath }));
+          const defaultSettings: AppSettings = {
+            downloadPath: defaultPath,
+            preferredQuality: 'best',
+            autoConvert: false,
+            downloadHistory: [],
+          };
+          setSettings(defaultSettings);
+          setDownloadHistory([]);
         } catch (fallbackErr) {
-          setSettings(prev => ({ ...prev, downloadPath: './Downloads' }));
+          const fallbackSettings: AppSettings = {
+            downloadPath: './Downloads',
+            preferredQuality: 'best',
+            autoConvert: false,
+            downloadHistory: [],
+          };
+          setSettings(fallbackSettings);
+          setDownloadHistory([]);
         }
       }
     };
-    loadSettings();
+    loadSettingsAndHistory();
   }, []);
+
+  // Menu event listeners
+  useEffect(() => {
+    let unlisteners: (() => void)[] = [];
+
+    const setupListeners = async () => {
+      try {
+        // Listen for menu events from Rust backend
+        const unlistenNewDownload = await listen('menu-new-download', () => {
+          setVideoInfo(null);
+          setPlaylistInfo(null);
+          setError('');
+          const urlInput = document.querySelector('input[type="url"]') as HTMLInputElement;
+          if (urlInput) {
+            urlInput.focus();
+          }
+        });
+
+        const unlistenOpenDownloads = await listen('menu-open-downloads', () => {
+          YoutubeService.selectDownloadFolder().catch(() => {});
+        });
+
+        const unlistenShowSettings = await listen('menu-show-settings', () => {
+          const settingsButton = document.querySelector('[data-settings-trigger]') as HTMLElement;
+          if (settingsButton) {
+            settingsButton.click();
+          }
+        });
+
+        const unlistenShowHelp = await listen('menu-show-help', () => {
+          setIsHelpOpen(true);
+        });
+
+        const unlistenShowAbout = await listen('menu-show-about', () => {
+          setIsAboutOpen(true);
+        });
+
+        unlisteners = [
+          unlistenNewDownload,
+          unlistenOpenDownloads,
+          unlistenShowSettings,
+          unlistenShowHelp,
+          unlistenShowAbout,
+        ];
+      } catch (error) {
+        // Silently handle listener setup errors
+      }
+    };
+
+    setupListeners();
+
+    return () => {
+      unlisteners.forEach(unlisten => unlisten());
+    };
+  }, []);
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Ctrl+N or Cmd+N: New download (focus URL input)
+      if ((e.ctrlKey || e.metaKey) && e.key === 'n') {
+        e.preventDefault();
+        setVideoInfo(null);
+        setPlaylistInfo(null);
+        setError('');
+        // Focus URL input if it exists
+        const urlInput = document.querySelector('input[type="url"]') as HTMLInputElement;
+        if (urlInput) {
+          urlInput.focus();
+        }
+      }
+
+      // Ctrl+O or Cmd+O: Open downloads folder
+      if ((e.ctrlKey || e.metaKey) && e.key === 'o') {
+        e.preventDefault();
+        YoutubeService.selectDownloadFolder().catch(() => {
+          // Silently handle folder selection errors
+        });
+      }
+
+      // Ctrl+, or Cmd+, : Open settings
+      if ((e.ctrlKey || e.metaKey) && e.key === ',') {
+        e.preventDefault();
+        // Settings is handled by the Settings component, but we could trigger it
+        const settingsButton = document.querySelector('[data-settings-trigger]') as HTMLElement;
+        if (settingsButton) {
+          settingsButton.click();
+        }
+      }
+
+      // Escape: Clear current state
+      if (e.key === 'Escape') {
+        if (downloadProgress && downloadProgress.status === 'downloading') {
+          // Don't clear if downloading, let user cancel explicitly
+          return;
+        }
+        setVideoInfo(null);
+        setPlaylistInfo(null);
+        setError('');
+      }
+
+      // Ctrl+R or Cmd+R: Refresh/clear (alternative to Escape)
+      if ((e.ctrlKey || e.metaKey) && e.key === 'r') {
+        e.preventDefault();
+        setVideoInfo(null);
+        setPlaylistInfo(null);
+        setError('');
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [downloadProgress]);
 
   const handleVideoInfo = (info: VideoInfo) => {
     setVideoInfo(info);
@@ -121,7 +257,7 @@ function App() {
     } catch (err) {
       setError(err as string);
       setDownloadProgress(null); // Clear progress on error
-      addToHistory(videoInfo.title, videoInfo.id, 'failed');
+      await addToHistory(videoInfo.title, videoInfo.id, 'failed');
     }
   };
 
@@ -157,13 +293,13 @@ function App() {
         if (progress.status === 'completed') {
           clearInterval(interval);
           if (videoInfo) {
-            addToHistory(videoInfo.title, videoInfo.id, 'completed');
+            await addToHistory(videoInfo.title, videoInfo.id, 'completed');
           }
           setTimeout(() => setDownloadProgress(null), 3000);
         } else if (progress.status === 'error') {
           clearInterval(interval);
           if (videoInfo) {
-            addToHistory(videoInfo.title, videoInfo.id, 'failed');
+            await addToHistory(videoInfo.title, videoInfo.id, 'failed');
           }
         }
       } catch (err) {
@@ -173,7 +309,11 @@ function App() {
     }, 1000);
   };
 
-  const addToHistory = (title: string, url: string, status: DownloadHistoryItem['status']) => {
+  const addToHistory = async (
+    title: string,
+    url: string,
+    status: DownloadHistoryItem['status']
+  ) => {
     const newItem: DownloadHistoryItem = {
       id: Date.now().toString(),
       title,
@@ -181,7 +321,19 @@ function App() {
       timestamp: new Date(),
       status,
     };
-    setDownloadHistory(prev => [newItem, ...prev.slice(0, 9)]); // Keep last 10 items
+    const updatedHistory = [newItem, ...downloadHistory];
+    setDownloadHistory(updatedHistory);
+
+    // Update settings with new history
+    const updatedSettings = { ...settings, downloadHistory: updatedHistory };
+    setSettings(updatedSettings);
+
+    // Save to persistent storage
+    try {
+      await YoutubeService.saveDownloadHistory(updatedHistory);
+    } catch (err) {
+      // Silently handle save errors
+    }
   };
 
   const handleCancelDownload = async () => {
@@ -189,163 +341,113 @@ function App() {
       await YoutubeService.cancelDownload();
       setDownloadProgress(null);
       if (videoInfo) {
-        addToHistory(videoInfo.title, videoInfo.id, 'cancelled');
+        await addToHistory(videoInfo.title, videoInfo.id, 'cancelled');
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     }
   };
 
+  const handleClearHistory = async () => {
+    setDownloadHistory([]);
+    const updatedSettings = { ...settings, downloadHistory: [] };
+    setSettings(updatedSettings);
+
+    try {
+      await YoutubeService.clearDownloadHistory();
+    } catch (err) {
+      // Silently handle clear errors
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-slate-800 text-slate-900 dark:text-slate-100">
-      {/* Header */}
-      <header className="relative z-10 pt-16 pb-8">
-        <div className="container mx-auto px-6 text-center">
-          <h1 className="text-5xl font-bold mb-4 bg-gradient-to-r from-red-500 via-blue-600 to-purple-600 bg-clip-text text-transparent">
-            YouTube Video Downloader
-          </h1>
-          <p className="text-slate-600 dark:text-slate-400 text-xl max-w-2xl mx-auto leading-relaxed">
-            Download YouTube videos in high quality with our fast and secure downloader
-          </p>
-        </div>
-      </header>
+    <div className="h-screen flex flex-col bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-system antialiased">
+      <Toolbar
+        settings={settings}
+        onSettingsChange={setSettings}
+        onNewDownload={() => {
+          setVideoInfo(null);
+          setPlaylistInfo(null);
+          setError('');
+        }}
+        onOpenFolder={async () => {
+          try {
+            await YoutubeService.selectDownloadFolder();
+          } catch (err) {
+            // Silently handle folder selection errors
+          }
+        }}
+      />
 
-      {/* Main Content */}
-      <div className="grid grid-cols-1 xl:grid-cols-[1fr_320px] gap-6 xl:gap-8 items-start">
-        {/* Main Content Area */}
-        <div className="flex flex-col gap-6">
-          {/* URL Input Section */}
-          <Card className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border-0 shadow-xl">
-            <CardHeader>
-              <CardTitle className="text-2xl font-bold text-slate-900 dark:text-slate-100">
-                Start Your Download
-              </CardTitle>
-              <CardDescription className="text-slate-600 dark:text-slate-400 text-base">
-                Paste a YouTube URL below and choose your preferred quality
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <UrlInput
-                onVideoInfo={handleVideoInfo}
-                onPlaylistInfo={handlePlaylistInfo}
-                onError={handleError}
-              />
+      <div className="flex flex-1 overflow-hidden">
+        <Sidebar
+          downloadHistory={downloadHistory}
+          onHistoryItemClick={() => {}}
+          onClearHistory={handleClearHistory}
+        />
 
-              {/* Error Alert */}
-              {error && (
-                <Alert
-                  variant="destructive"
-                  className="border-red-200 bg-red-50 dark:bg-red-900/20 dark:border-red-800"
-                >
-                  <AlertIcon className="w-5 h-5" />
-                  <AlertTitle className="text-red-800 dark:text-red-200">Download Error</AlertTitle>
-                  <AlertDescription className="text-red-700 dark:text-red-300">
-                    {error}
-                  </AlertDescription>
-                </Alert>
+        <div className="flex-1 flex flex-col overflow-hidden">
+          <div className="flex-1 p-6 overflow-y-auto">
+            <div className="max-w-4xl mx-auto space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <DownloadIcon className="w-5 h-5" />
+                    Download Videos
+                  </CardTitle>
+                  <CardDescription>Enter a YouTube URL to get started</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <UrlInput
+                    onVideoInfo={handleVideoInfo}
+                    onPlaylistInfo={handlePlaylistInfo}
+                    onError={handleError}
+                  />
+
+                  {error && (
+                    <Alert variant="destructive">
+                      <AlertIcon className="h-4 w-4" />
+                      <AlertTitle>Download Error</AlertTitle>
+                      <AlertDescription>{error}</AlertDescription>
+                    </Alert>
+                  )}
+                </CardContent>
+              </Card>
+
+              {videoInfo && (
+                <VideoInfoDisplay
+                  videoInfo={videoInfo}
+                  selectedFormat={selectedFormat}
+                  onFormatSelect={setSelectedFormat}
+                  onDownload={handleDownload}
+                  isDownloading={!!downloadProgress}
+                  downloadPath={settings.downloadPath}
+                />
               )}
-            </CardContent>
-          </Card>
 
-          {/* Video Info Display */}
-          {videoInfo && (
-            <VideoInfoDisplay
-              videoInfo={videoInfo}
-              selectedFormat={selectedFormat}
-              onFormatSelect={setSelectedFormat}
-              onDownload={handleDownload}
-              isDownloading={!!downloadProgress}
-              downloadPath={settings.downloadPath}
-            />
-          )}
+              {playlistInfo && (
+                <PlaylistDisplay
+                  playlistInfo={playlistInfo}
+                  onVideoSelect={handlePlaylistVideoSelect}
+                  onDownloadAll={handleDownloadAllFromPlaylist}
+                  selectedVideoIds={[]}
+                />
+              )}
 
-          {/* Playlist Display */}
-          {playlistInfo && (
-            <PlaylistDisplay
-              playlistInfo={playlistInfo}
-              onVideoSelect={handlePlaylistVideoSelect}
-              onDownloadAll={handleDownloadAllFromPlaylist}
-              selectedVideoIds={[]}
-            />
-          )}
-
-          {/* Download Progress */}
-          {downloadProgress && (
-            <DownloadProgressBar
-              progress={downloadProgress}
-              onCancel={handleCancelDownload}
-              videoInfo={videoInfo}
-            />
-          )}
-        </div>
-
-        {/* Sidebar */}
-        <div className="flex flex-col gap-6 sticky top-6">
-          <Card className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border-0 shadow-xl">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <RefreshIcon className="w-5 h-5 text-blue-600" />
-                Recent Downloads
-              </CardTitle>
-              <CardDescription>Your download history</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3 max-h-80 overflow-y-auto">
-                {downloadHistory.length === 0 ? (
-                  <div className="text-center py-8">
-                    <svg
-                      className="w-12 h-12 text-slate-400 mx-auto mb-3"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={1.5}
-                        d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                      />
-                    </svg>
-                    <p className="text-slate-500 dark:text-slate-400 text-sm">No downloads yet</p>
-                  </div>
-                ) : (
-                  downloadHistory.map(item => (
-                    <div
-                      key={item.id}
-                      className="flex items-center justify-between p-3 rounded-lg bg-slate-50 dark:bg-slate-700/50 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
-                    >
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium truncate text-slate-900 dark:text-slate-100">
-                          {item.title}
-                        </p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
-                          {item.timestamp.toLocaleDateString()} at{' '}
-                          {item.timestamp.toLocaleTimeString()}
-                        </p>
-                      </div>
-                      <Badge
-                        variant={
-                          item.status === 'completed'
-                            ? 'default'
-                            : item.status === 'failed'
-                              ? 'destructive'
-                              : 'secondary'
-                        }
-                        className="ml-2 text-xs"
-                      >
-                        {item.status}
-                      </Badge>
-                    </div>
-                  ))
-                )}
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Settings */}
-          <Settings settings={settings} onSettingsChange={setSettings} />
+              {downloadProgress && (
+                <DownloadProgressBar
+                  progress={downloadProgress}
+                  onCancel={handleCancelDownload}
+                  videoInfo={videoInfo}
+                />
+              )}
+            </div>
+          </div>
         </div>
       </div>
+
+      <AboutDialog isOpen={isAboutOpen} onClose={() => setIsAboutOpen(false)} />
+      <HelpDialog isOpen={isHelpOpen} onClose={() => setIsHelpOpen(false)} />
     </div>
   );
 }
