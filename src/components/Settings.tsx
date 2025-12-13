@@ -13,7 +13,16 @@ import { Label } from './ui/label';
 import { Switch } from './ui/switch';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
-import { SettingsIcon, FolderIcon, QualityIcon, ConvertIcon } from './ui/icons';
+import { Alert, AlertDescription } from './ui/alert';
+import { Separator } from './ui/separator';
+import {
+  SettingsIcon,
+  FolderIcon,
+  QualityIcon,
+  ConvertIcon,
+  AlertIcon,
+  CheckIcon,
+} from './ui/icons';
 import { YoutubeService } from '../services/youtubeService';
 import { AppSettings } from '../types';
 import { cn } from '../lib/utils';
@@ -52,6 +61,11 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSettingsChange }
     setSuccess(null);
 
     try {
+      // Basic validation
+      if (!localSettings.downloadPath || localSettings.downloadPath.trim() === '') {
+        throw new Error('Download path cannot be empty');
+      }
+
       await YoutubeService.saveAppSettings(localSettings);
       onSettingsChange(localSettings);
       setSuccess('Settings saved successfully!');
@@ -271,24 +285,22 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSettingsChange }
 
         {/* Status Messages */}
         {error && (
-          <div className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md">
-            <p className="text-sm text-red-700 dark:text-red-300 flex items-center gap-2">
-              <span className="text-red-500">⚠️</span>
-              {error}
-            </p>
-          </div>
+          <Alert variant="destructive">
+            <AlertIcon className="h-4 w-4" />
+            <AlertDescription>{error}</AlertDescription>
+          </Alert>
         )}
 
         {success && (
-          <div className="p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-md">
-            <p className="text-sm text-green-700 dark:text-green-300 flex items-center gap-2">
-              <span className="text-green-500">✅</span>
-              {success}
-            </p>
-          </div>
+          <Alert>
+            <CheckIcon className="h-4 w-4" />
+            <AlertDescription>{success}</AlertDescription>
+          </Alert>
         )}
 
-        <div className="flex justify-between items-center pt-6 border-t border-slate-200 dark:border-slate-700">
+        <Separator className="my-6" />
+
+        <div className="flex justify-between items-center">
           <div className="text-sm text-slate-500 dark:text-slate-400">
             {hasUnsavedChanges() && (
               <span className="flex items-center gap-1 text-orange-600 dark:text-orange-400">

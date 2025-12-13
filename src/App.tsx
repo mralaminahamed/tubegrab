@@ -244,6 +244,12 @@ function App() {
       return;
     }
 
+    // Validate download path
+    if (!settings.downloadPath || settings.downloadPath.trim() === '') {
+      setError('Download path is not configured. Please set a valid download path in settings.');
+      return;
+    }
+
     try {
       // Initialize progress to show download has started
       setDownloadProgress({
@@ -270,11 +276,19 @@ function App() {
   };
 
   const handleDownloadAllFromPlaylist = async (playlistUrl: string) => {
+    if (!playlistInfo) return;
+
     // Prevent concurrent downloads
     if (downloadProgress && downloadProgress.status === 'downloading') {
       setError(
         'A download is already in progress. Please wait for it to complete or cancel it first.'
       );
+      return;
+    }
+
+    // Validate download path
+    if (!settings.downloadPath || settings.downloadPath.trim() === '') {
+      setError('Download path is not configured. Please set a valid download path in settings.');
       return;
     }
 
@@ -303,6 +317,12 @@ function App() {
       setError(
         'A download is already in progress. Please wait for it to complete or cancel it first.'
       );
+      return;
+    }
+
+    // Validate download path
+    if (!settings.downloadPath || settings.downloadPath.trim() === '') {
+      setError('Download path is not configured. Please set a valid download path in settings.');
       return;
     }
 

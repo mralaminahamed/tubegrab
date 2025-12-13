@@ -104,6 +104,7 @@ pub struct DownloadHistoryItem {
 }
 
 #[derive(Serialize, Deserialize, Clone)]
+#[serde(rename_all = "camelCase")]
 pub struct AppSettings {
     pub download_path: String,
     pub preferred_quality: String,
