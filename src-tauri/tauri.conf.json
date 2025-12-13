@@ -15,11 +15,17 @@
       {
         "label": "main",
         "title": "YouTube Video Downloader",
-        "width": 800,
-        "height": 600,
-        "center": false,
+        "width": 1200,
+        "height": 800,
+        "minWidth": 900,
+        "minHeight": 600,
+        "center": true,
         "decorations": true,
-        "transparent": false
+        "transparent": false,
+        "resizable": true,
+        "maximizable": true,
+        "closable": true,
+        "skipTaskbar": false
       }
     ]
   },
