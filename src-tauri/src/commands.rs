@@ -209,6 +209,11 @@ pub async fn get_playlist_info(url: &str) -> Result<PlaylistInfo, String> {
         let uploader = video["uploader"].as_str().unwrap_or("").to_string();
         let url = format!("https://www.youtube.com/watch?v={}", video_id);
 
+        // Extract additional information if available
+        let view_count = video["view_count"].as_u64();
+        let upload_date = video["upload_date"].as_str().map(|s| s.to_string());
+        let description = video["description"].as_str().map(|s| s.to_string());
+
         videos.push(PlaylistVideo {
             id: video_id,
             title: video_title,
@@ -216,6 +221,10 @@ pub async fn get_playlist_info(url: &str) -> Result<PlaylistInfo, String> {
             thumbnail,
             uploader,
             url,
+            view_count,
+            upload_date,
+            description,
+            formats: None, // Not available in flat playlist mode
         });
     }
 

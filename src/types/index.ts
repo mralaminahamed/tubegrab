@@ -55,6 +55,10 @@ export interface PlaylistVideo {
   thumbnail: string;
   uploader: string;
   url: string;
+  view_count?: number;
+  upload_date?: string;
+  description?: string;
+  formats?: VideoFormat[];
 }
 
 export interface AppSettings {

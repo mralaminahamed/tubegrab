@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import { PlaylistInfo, PlaylistVideo } from '../types';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
+import { Badge } from './ui/badge';
 import { Checkbox } from './ui/checkbox';
-import { PlayIcon, UserIcon, ClockIcon, CheckCircleIcon } from './ui/icons';
+import { PlayIcon, UserIcon, ClockIcon, CheckCircleIcon, EyeIcon, CalendarIcon } from './ui/icons';
 
 interface PlaylistDisplayProps {
   playlistInfo: PlaylistInfo;
@@ -78,10 +79,10 @@ export const PlaylistDisplay: React.FC<PlaylistDisplayProps> = ({
             {playlistInfo.videos.map((video, index) => (
               <div
                 key={video.id}
-                className={`flex items-center gap-3 p-3 rounded-lg border transition-colors cursor-pointer ${
+                className={`flex gap-3 p-4 rounded-lg border transition-all cursor-pointer ${
                   selectedVideos.includes(video.id)
-                    ? 'bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800'
-                    : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'
+                    ? 'bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800 shadow-sm'
+                    : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:shadow-sm'
                 }`}
                 onClick={() => handleVideoToggle(video.id)}
               >
@@ -94,7 +95,7 @@ export const PlaylistDisplay: React.FC<PlaylistDisplayProps> = ({
                 <img
                   src={video.thumbnail}
                   alt={video.title}
-                  className="w-16 h-12 object-cover rounded flex-shrink-0"
+                  className="w-20 h-14 object-cover rounded-md flex-shrink-0 shadow-sm"
                   onError={e => {
                     // Fallback to hqdefault if maxresdefault fails
                     const img = e.target as HTMLImageElement;
@@ -111,24 +112,51 @@ export const PlaylistDisplay: React.FC<PlaylistDisplayProps> = ({
                 />
 
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-sm font-medium text-slate-500 dark:text-slate-400">
+                  <div className="flex items-start gap-2 mb-2">
+                    <span className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-0.5">
                       #{index + 1}
                     </span>
-                    <h5 className="font-medium text-slate-900 dark:text-slate-100 truncate">
-                      {video.title}
-                    </h5>
+                    <div className="flex-1 min-w-0">
+                      <h5 className="font-medium text-slate-900 dark:text-slate-100 truncate leading-tight">
+                        {video.title}
+                      </h5>
+                      <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 line-clamp-2">
+                        {video.description || 'No description available'}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400">
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
                     <div className="flex items-center gap-1">
                       <UserIcon className="w-3 h-3" />
-                      <span className="truncate max-w-32">{video.uploader}</span>
+                      <span className="truncate max-w-24">{video.uploader}</span>
                     </div>
                     <div className="flex items-center gap-1">
                       <ClockIcon className="w-3 h-3" />
                       {formatDuration(video.duration)}
                     </div>
+                    {video.view_count && (
+                      <div className="flex items-center gap-1">
+                        <EyeIcon className="w-3 h-3" />
+                        {video.view_count.toLocaleString()}
+                      </div>
+                    )}
+                    {video.upload_date && (
+                      <div className="flex items-center gap-1">
+                        <CalendarIcon className="w-3 h-3" />
+                        {new Date(video.upload_date).toLocaleDateString()}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Quality badges */}
+                  <div className="flex gap-1 mt-2">
+                    <Badge variant="secondary" className="text-xs px-1.5 py-0.5">
+                      HD
+                    </Badge>
+                    <Badge variant="outline" className="text-xs px-1.5 py-0.5">
+                      MP4
+                    </Badge>
                   </div>
                 </div>
 
