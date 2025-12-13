@@ -533,5 +533,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 **For contribution guidelines, see [CONTRIBUTING.md](../CONTRIBUTING.md).**
 
-_Last updated: December 2025_</content>
-<parameter name="filePath">docs/RELEASE_PROCESS.md
+_Last updated: December 2025_
