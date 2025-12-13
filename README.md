@@ -1,0 +1,388 @@
+# 🎥 YouTube Video Downloader
+
+A modern, cross-platform desktop application for downloading YouTube videos with a beautiful glassmorphism UI. Built with Tauri 2.0, React 19, TypeScript, and Tailwind CSS 4.0.
+
+![YouTube Video Downloader](https://img.shields.io/badge/YouTube-Downloader-blue?style=for-the-badge&logo=youtube)
+![Tauri](https://img.shields.io/badge/Tauri-2.0-24C8DB?style=for-the-badge&logo=tauri)
+![React](https://img.shields.io/badge/React-19.1.0-61DAFB?style=for-the-badge&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8.3-3178C6?style=for-the-badge&logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0.0-38B2AC?style=for-the-badge&logo=tailwind-css)
+
+## ✨ Features
+
+### 🎨 **Modern UI/UX**
+
+- **Glassmorphism Design**: Beautiful backdrop blur effects and modern aesthetics
+- **Dark/Light Mode**: Automatic theme switching based on system preferences
+- **Responsive Layout**: Optimized for desktop, tablet, and mobile devices
+- **Smooth Animations**: Polished transitions and hover effects
+
+### 📥 **Download Capabilities**
+
+- **Multiple Formats**: Support for MP4, WebM, M4A, and other formats
+- **Quality Selection**: Choose from various resolutions (4K, 1080p, 720p, etc.)
+- **Audio Extraction**: Download audio-only files in high quality
+- **Progress Tracking**: Real-time download progress with status updates
+
+### 🔧 **Advanced Features**
+
+- **URL Input**: Support for YouTube video URLs
+- **Video Information**: Display video details before downloading
+- **Download History**: Track and manage your download history (last 10 downloads)
+- **Settings**: Basic settings including auto-convert toggle
+- **Error Handling**: Error messages and recovery
+
+### 🖥️ **Cross-Platform**
+
+- **macOS**: Native macOS application
+- **Windows**: Native Windows application
+- **Linux**: Native Linux application
+- **System Integration**: Native file dialogs and system notifications
+
+## 🛠️ Technology Stack
+
+### **Frontend**
+
+- **React 19.1.0** - Modern React with concurrent features
+- **TypeScript 5.8.3** - Type-safe JavaScript
+- **Tailwind CSS 4.0.0** - Utility-first CSS framework
+- **shadcn/ui** - Beautiful, accessible UI components
+- **Radix UI** - Unstyled, accessible UI primitives
+
+### **Backend**
+
+- **Tauri 2.0** - Modern desktop app framework
+- **Rust 2021** - High-performance systems programming
+- **yt-dlp** - Powerful YouTube downloader
+
+### **Development Tools**
+
+- **Vite 7.0.4** - Fast build tool and dev server
+- **ESLint 8.57.0** - Code linting
+- **Stylelint 16.2.0** - CSS linting
+- **Prettier 3.2.5** - Code formatting
+- **TypeScript 5.8.3** - Type checking
+
+## 📋 Prerequisites
+
+Before you begin, ensure you have the following installed:
+
+### **System Requirements**
+
+- **Node.js** 18+ and **Yarn** 4.12.0+ package manager
+- **Rust** 1.70+ (for Tauri development)
+- **yt-dlp** (must be installed separately)
+
+### **Platform-Specific Requirements**
+
+#### **macOS**
+
+```bash
+# Install Xcode Command Line Tools
+xcode-select --install
+
+# Install yt-dlp
+brew install yt-dlp
+
+# Install Homebrew (if not already installed)
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+#### **Windows**
+
+- Install [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)
+- Enable "Desktop development with C++" workload
+- Install yt-dlp from https://github.com/yt-dlp/yt-dlp#installation
+
+#### **Linux**
+
+```bash
+# Ubuntu/Debian
+sudo apt update
+sudo apt install libwebkit2gtk-4.0-dev libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+sudo apt install yt-dlp
+
+# Fedora
+sudo dnf install webkit2gtk4.0-devel libappindicator-gtk3-devel librsvg2-devel patchelf
+sudo dnf install yt-dlp
+```
+
+#### **Windows**
+
+- Install [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)
+- Enable "Desktop development with C++" workload
+
+#### **Linux**
+
+```bash
+# Ubuntu/Debian
+sudo apt update
+sudo apt install libwebkit2gtk-4.0-dev libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+
+# Fedora
+sudo dnf install webkit2gtk4.0-devel libappindicator-gtk3-devel librsvg2-devel patchelf
+```
+
+## 🚀 Installation & Setup
+
+### **1. Clone the Repository**
+
+```bash
+git clone https://github.com/alamin/youtube-video-downloader.git
+cd youtube-video-downloader
+```
+
+### **2. Install Dependencies**
+
+```bash
+# Install Node.js dependencies
+yarn install
+
+# Install Rust dependencies (automatically handled by Tauri)
+yarn tauri dev
+```
+
+### **3. Development**
+
+```bash
+# Start development server
+yarn dev
+
+# Start Tauri development (opens native app)
+yarn tauri:dev
+```
+
+### **4. Production Build**
+
+```bash
+# Build for your current platform
+yarn tauri:build
+
+# Build for all platforms (requires additional setup)
+yarn tauri:build --bundles all
+```
+
+## 📖 Usage
+
+### **Basic Download**
+
+1. **Launch the application**
+2. **Paste a YouTube URL** or drag it into the input field
+3. **Select your preferred quality** from the available formats
+4. **Choose output location** (optional)
+5. **Click "Download"** and monitor progress
+
+### **Advanced Features**
+
+#### **URL Input Methods**
+
+```bash
+# Direct URL
+https://www.youtube.com/watch?v=dQw4w9WgXcQ
+
+# Short URL
+https://youtu.be/dQw4w9WgXcQ
+```
+
+#### **Format Selection**
+
+- **Video + Audio**: Combined formats (MP4, WebM)
+- **Audio Only**: High-quality audio extraction (M4A)
+- **Quality Options**: 4K, 1080p, 720p, 480p, SD
+
+#### **Format Selection**
+
+- **Video + Audio**: Combined formats (MP4, WebM)
+- **Audio Only**: High-quality audio extraction (M4A)
+- **Quality Options**: 4K, 1080p, 720p, 480p, SD
+
+#### **Batch Downloads**
+
+```bash
+# Multiple URLs (one per line)
+https://youtu.be/video1
+https://youtu.be/video2
+https://youtu.be/video3
+```
+
+### **Keyboard Shortcuts**
+
+- `Ctrl+V` / `Cmd+V` - Paste URL
+- `Enter` - Start download
+- `Escape` - Cancel download
+
+## 🏗️ Development
+
+### **Project Structure**
+
+```
+src/
+├── assets/           # Static assets
+├── components/       # React components
+│   ├── ui/          # shadcn/ui components
+│   ├── UrlInput.tsx
+│   ├── VideoInfoDisplay.tsx
+│   └── DownloadProgressBar.tsx
+├── lib/             # Utility functions
+├── services/        # API services
+├── types/           # TypeScript definitions
+└── utils/           # Helper functions
+
+src-tauri/
+├── src/             # Rust backend code
+├── Cargo.toml       # Rust dependencies
+└── tauri.conf.json  # Tauri configuration
+```
+
+### **Available Scripts**
+
+```bash
+# Development
+yarn dev              # Start Vite dev server
+yarn tauri:dev        # Start Tauri development
+
+# Code Quality
+yarn lint             # Run ESLint
+yarn lint:fix         # Fix ESLint issues
+yarn stylelint        # Run Stylelint
+yarn stylelint:fix    # Fix Stylelint issues
+yarn typecheck        # Run TypeScript type checking
+yarn format           # Format code with Prettier
+yarn format:check     # Check code formatting
+yarn check            # Run all quality checks
+yarn fix              # Fix all auto-fixable issues
+
+# Building
+yarn build            # Build for web
+yarn tauri:build      # Build native application
+yarn preview          # Preview production build
+```
+
+### **Code Quality**
+
+This project uses strict code quality standards:
+
+- **ESLint**: JavaScript/TypeScript linting
+- **Stylelint**: CSS/SCSS linting with SCSS support
+- **Prettier**: Code formatting
+- **TypeScript**: Strict type checking
+- **Husky**: Git hooks for quality checks
+
+### **Adding New Features**
+
+1. **Frontend**: Add components in `src/components/`
+2. **Backend**: Add commands in `src-tauri/src/commands.rs`
+3. **Types**: Define interfaces in `src/types/`
+4. **Styling**: Use Tailwind utilities (no custom CSS)
+
+## 📦 Building & Deployment
+
+### **Development Build**
+
+```bash
+yarn tauri:dev
+```
+
+### **Production Build**
+
+```bash
+# Build for current platform
+yarn tauri:build
+
+# Build for specific platforms
+yarn tauri:build --bundles dmg     # macOS
+yarn tauri:build --bundles msi     # Windows
+yarn tauri:build --bundles deb     # Linux
+```
+
+### **Distribution**
+
+Built applications are saved in:
+
+- **macOS**: `src-tauri/target/release/bundle/dmg/`
+- **Windows**: `src-tauri/target/release/bundle/msi/`
+- **Linux**: `src-tauri/target/release/bundle/deb/`
+
+## 🤝 Contributing
+
+We welcome contributions! Please follow these steps:
+
+### **1. Fork the Repository**
+
+```bash
+git clone https://github.com/alamin/youtube-video-downloader.git
+cd youtube-video-downloader
+```
+
+### **2. Create a Feature Branch**
+
+```bash
+git checkout -b feature/amazing-feature
+```
+
+### **3. Make Changes**
+
+- Follow the existing code style
+- Add tests for new features
+- Update documentation as needed
+- Ensure all checks pass: `yarn check`
+
+### **4. Commit Changes**
+
+```bash
+git add .
+git commit -m "Add amazing feature"
+```
+
+### **5. Push and Create PR**
+
+```bash
+git push origin feature/amazing-feature
+# Create Pull Request on GitHub
+```
+
+### **Development Guidelines**
+
+- **TypeScript**: Strict typing required
+- **Components**: Use functional components with hooks
+- **Styling**: Tailwind utilities only (no custom CSS)
+- **Commits**: Use conventional commit format
+- **Tests**: Add tests for new functionality
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- **Tauri Team** - For the amazing desktop app framework
+- **yt-dlp** - For the powerful YouTube downloading capabilities
+- **shadcn/ui** - For the beautiful UI components
+- **Tailwind CSS** - For the utility-first CSS framework
+
+## 📞 Support
+
+If you encounter any issues or have questions:
+
+1. **Check the Issues** on GitHub
+2. **Read the Documentation** in this README
+3. **Create an Issue** with detailed information
+4. **Join the Discussion** for community support
+
+## 🔄 Changelog
+
+### **v0.1.0** (Current)
+
+- Initial release with basic YouTube downloading capabilities
+- Modern glassmorphism UI with dark/light mode
+- Cross-platform support (macOS, Windows, Linux)
+- URL input with video information display
+- Real-time download progress tracking
+- Multiple format and quality options
+- Download history tracking
+- Basic settings (auto-convert toggle)
+
+---
+
+**Made with ❤️ using Tauri, React, and TypeScript**</content>
+<parameter name="filePath">README.md
