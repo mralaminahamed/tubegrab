@@ -52,13 +52,13 @@ export const DownloadProgressBar: React.FC<DownloadProgressBarProps> = ({
               )}
             >
               {progress.status === 'completed' ? (
-                <CheckIcon className="w-5 h-5 text-white" />
+                <CheckIcon className="w-4 h-4 text-white" />
               ) : progress.status === 'error' ? (
-                <AlertIcon className="w-5 h-5 text-white" />
+                <AlertIcon className="w-4 h-4 text-white" />
               ) : progress.status === 'cancelled' ? (
-                <CancelIcon className="w-5 h-5 text-white" />
+                <CancelIcon className="w-4 h-4 text-white" />
               ) : (
-                <LoadingIcon className="w-5 h-5 text-white" />
+                <LoadingIcon className="w-4 h-4 text-white" />
               )}
             </div>
             <div>

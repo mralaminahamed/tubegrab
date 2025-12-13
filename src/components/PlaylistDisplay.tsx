@@ -7,7 +7,6 @@ import { Checkbox } from './ui/checkbox';
 import {
   PlayIcon,
   UserIcon,
-  ClockIcon,
   CheckCircleIcon,
   EyeIcon,
   CalendarIcon,
@@ -164,18 +163,12 @@ export const PlaylistDisplay: React.FC<PlaylistDisplayProps> = ({
                   <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
                     <div className="flex items-center gap-1">
                       <UserIcon className="w-3 h-3" />
-                      <span className="truncate max-w-24">{video.uploader}</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <ClockIcon className="w-3 h-3" />
                       {formatDuration(video.duration)}
                     </div>
-                    {video.view_count && (
-                      <div className="flex items-center gap-1">
-                        <EyeIcon className="w-3 h-3" />
-                        {video.view_count.toLocaleString()}
-                      </div>
-                    )}
+                    <div className="flex items-center gap-1">
+                      <EyeIcon className="w-3 h-3" />
+                      {video.view_count?.toLocaleString() || 'N/A'}
+                    </div>
                     {video.upload_date && (
                       <div className="flex items-center gap-1">
                         <CalendarIcon className="w-3 h-3" />

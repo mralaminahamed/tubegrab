@@ -75,7 +75,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
             aria-label="Minimize window"
           >
             <svg
-              className="w-3 h-3"
+              className="w-4 h-4"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -93,7 +93,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
             aria-label="Maximize window"
           >
             <svg
-              className="w-3 h-3"
+              className="w-4 h-4"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -111,7 +111,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
             aria-label="Close window"
           >
             <svg
-              className="w-3 h-3"
+              className="w-4 h-4"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"

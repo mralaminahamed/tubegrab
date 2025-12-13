@@ -45,7 +45,7 @@ export const StatusBar: React.FC<StatusBarProps> = ({
           <span className="font-medium">
             {downloadProgress ? (
               <>
-                <DownloadIcon className="w-3 h-3 inline mr-1" />
+                <DownloadIcon className="w-4 h-4 inline mr-1" />
                 {downloadProgress.status === 'downloading' && 'Downloading'}
                 {downloadProgress.status === 'completed' && 'Completed'}
                 {downloadProgress.status === 'error' && 'Error'}
@@ -77,7 +77,7 @@ export const StatusBar: React.FC<StatusBarProps> = ({
 
       <div className="flex items-center space-x-6">
         <div className="flex items-center space-x-1">
-          <FolderIcon className="w-3 h-3" />
+          <FolderIcon className="w-4 h-4" />
           <span className="truncate max-w-48" title={settings.downloadPath}>
             {settings.downloadPath.split('/').pop() || settings.downloadPath}
           </span>

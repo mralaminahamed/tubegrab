@@ -233,7 +233,7 @@ export const VideoInfoDisplay: React.FC<VideoInfoDisplayProps> = ({
                   onClick={onDownload}
                   disabled={!selectedFormat || isDownloading}
                   size="lg"
-                  className="px-12 py-4 text-lg font-semibold bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 disabled:from-slate-400 disabled:to-slate-500 shadow-lg hover:shadow-xl transform hover:scale-105 disabled:hover:scale-100 transition-all duration-200"
+                  className="px-12 py-4 text-lg font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 disabled:bg-slate-50 disabled:text-slate-400 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-600 disabled:border-slate-200 disabled:dark:border-slate-700 shadow-sm hover:shadow-md disabled:shadow-none transition-all duration-150 focus:ring-2 focus:ring-slate-400 focus:ring-offset-1 dark:focus:ring-offset-slate-800 disabled:focus:ring-0"
                 >
                   {isDownloading ? (
                     <>

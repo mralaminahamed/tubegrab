@@ -119,7 +119,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               {downloadHistory.length === 0 ? (
                 <div className="text-center py-8">
                   <div className="w-12 h-12 bg-slate-100 dark:bg-slate-700 rounded-full flex items-center justify-center mx-auto mb-3">
-                    <ClockIcon className="w-6 h-6 text-slate-400 dark:text-slate-500" />
+                    <ClockIcon className="w-4 h-4 text-slate-400 dark:text-slate-500" />
                   </div>
                   <p className="text-slate-500 dark:text-slate-400 text-sm">No downloads yet</p>
                   <p className="text-slate-400 dark:text-slate-500 text-xs mt-1">
