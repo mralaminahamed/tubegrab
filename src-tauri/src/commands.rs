@@ -117,11 +117,17 @@ pub struct AppState {
 
 #[tauri::command]
 pub async fn get_video_info(url: &str) -> Result<VideoInfo, String> {
-    // Use yt-dlp to get video information
+    // Use yt-dlp from system PATH
     let output = Command::new("yt-dlp")
         .args(&["--dump-json", url])
         .output()
-        .map_err(|e| format!("Failed to execute yt-dlp: {}", e))?;
+        .map_err(|e| {
+            if e.kind() == std::io::ErrorKind::NotFound {
+                format!("yt-dlp is not installed or not found in PATH. Please install yt-dlp:\n\n• macOS: brew install yt-dlp\n• Windows: winget install yt-dlp.yt-dlp\n• Linux: pip install yt-dlp\n\nOr download from: https://github.com/yt-dlp/yt-dlp/releases")
+            } else {
+                format!("Failed to execute yt-dlp: {}", e)
+            }
+        })?;
 
     if !output.status.success() {
         let stderr = String::from_utf8_lossy(&output.stderr);
@@ -173,7 +179,13 @@ pub async fn get_playlist_info(url: &str) -> Result<PlaylistInfo, String> {
     let output = Command::new("yt-dlp")
         .args(&["--flat-playlist", "--dump-json", url])
         .output()
-        .map_err(|e| format!("Failed to execute yt-dlp: {}", e))?;
+        .map_err(|e| {
+            if e.kind() == std::io::ErrorKind::NotFound {
+                format!("yt-dlp is not installed or not found in PATH. Please install yt-dlp:\n\n• macOS: brew install yt-dlp\n• Windows: winget install yt-dlp.yt-dlp\n• Linux: pip install yt-dlp\n\nOr download from: https://github.com/yt-dlp/yt-dlp/releases")
+            } else {
+                format!("Failed to execute yt-dlp: {}", e)
+            }
+        })?;
 
     if !output.status.success() {
         let stderr = String::from_utf8_lossy(&output.stderr);
@@ -285,7 +297,13 @@ pub fn download_playlist_videos(
     cmd.arg(playlist_url);
 
     let output = cmd.output()
-        .map_err(|e| format!("Failed to start playlist download: {}", e))?;
+        .map_err(|e| {
+            if e.kind() == std::io::ErrorKind::NotFound {
+                format!("yt-dlp is not installed or not found in PATH. Please install yt-dlp:\n\n• macOS: brew install yt-dlp\n• Windows: winget install yt-dlp.yt-dlp\n• Linux: pip install yt-dlp\n\nOr download from: https://github.com/yt-dlp/yt-dlp/releases")
+            } else {
+                format!("Failed to start playlist download: {}", e)
+            }
+        })?;
 
     if output.status.success() {
         let mut progress = state.download_progress.lock().unwrap();
@@ -344,7 +362,13 @@ pub fn download_selected_playlist_videos(
     }
 
     let output = cmd.output()
-        .map_err(|e| format!("Failed to start selected videos download: {}", e))?;
+        .map_err(|e| {
+            if e.kind() == std::io::ErrorKind::NotFound {
+                format!("yt-dlp is not installed or not found in PATH. Please install yt-dlp:\n\n• macOS: brew install yt-dlp\n• Windows: winget install yt-dlp.yt-dlp\n• Linux: pip install yt-dlp\n\nOr download from: https://github.com/yt-dlp/yt-dlp/releases")
+            } else {
+                format!("Failed to start selected videos download: {}", e)
+            }
+        })?;
 
     if output.status.success() {
         let mut progress = state.download_progress.lock().unwrap();
@@ -407,7 +431,13 @@ pub fn download_video(
     cmd.arg(&options.url);
 
     let output = cmd.output()
-        .map_err(|e| format!("Failed to start download: {}", e))?;
+        .map_err(|e| {
+            if e.kind() == std::io::ErrorKind::NotFound {
+                format!("yt-dlp is not installed or not found in PATH. Please install yt-dlp:\n\n• macOS: brew install yt-dlp\n• Windows: winget install yt-dlp.yt-dlp\n• Linux: pip install yt-dlp\n\nOr download from: https://github.com/yt-dlp/yt-dlp/releases")
+            } else {
+                format!("Failed to start download: {}", e)
+            }
+        })?;
 
     if output.status.success() {
         let mut progress = state.download_progress.lock().unwrap();
