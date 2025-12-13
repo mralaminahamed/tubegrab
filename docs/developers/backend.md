@@ -688,5 +688,4 @@ pub mod services {
 
 **For frontend development patterns, see the [Frontend Guide](frontend.md).**
 
-_Last updated: December 2025_</content>
-<parameter name="filePath">docs/developers/BACKEND.md
+_Last updated: December 2025_

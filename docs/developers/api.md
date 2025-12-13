@@ -591,5 +591,4 @@ const monitorProgress = async () => {
 
 **For implementation details, see the source code in `src/` and `src-tauri/src/`.**
 
-_Last updated: December 2025_</content>
-<parameter name="filePath">docs/developers/API.md
+_Last updated: December 2025_

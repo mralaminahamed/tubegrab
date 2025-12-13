@@ -262,5 +262,4 @@ yarn tauri:build --bundles all
 
 **Happy coding!** 🎉
 
-_Last updated: December 2025_</content>
-<parameter name="filePath">docs/developers/README.md
+_Last updated: December 2025_
