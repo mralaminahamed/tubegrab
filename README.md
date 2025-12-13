@@ -2,27 +2,47 @@
 
 <div align="center">
   <img src="app-icon.svg" alt="TubeGrab Logo" width="120" height="120" />
-  <br />
-  <strong>A modern, cross-platform desktop application for downloading YouTube videos with a beautiful glassmorphism UI.</strong>
-  <br />
-  Built with Tauri 2.0, React 19, TypeScript, and Tailwind CSS 4.0.
+
+  <h1 style="font-size: 2.5rem; font-weight: bold; margin: 1rem 0; color: #1f2937;">
+    TubeGrab
+  </h1>
+
+  <p style="font-size: 1.25rem; color: #6b7280; margin-bottom: 2rem; max-width: 600px;">
+    A modern, cross-platform desktop application for downloading YouTube videos with a beautiful glassmorphism UI.
+  </p>
+
+  <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-bottom: 2rem;">
+    <a href="#installation--setup" style="background: linear-gradient(135deg, #dc2626, #b91c1c); color: white; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600; transition: transform 0.2s;">
+      🚀 Get Started
+    </a>
+    <a href="docs/users/guide.md" style="background: #f3f4f6; color: #374151; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600; border: 1px solid #d1d5db; transition: background-color 0.2s;">
+      📖 User Guide
+    </a>
+    <a href="https://github.com/mralaminahamed/tubegrab/releases" style="background: #10b981; color: white; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600; transition: transform 0.2s;">
+      ⬇️ Download
+    </a>
+  </div>
+
+  <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-bottom: 2rem;">
+    ![TubeGrab](https://img.shields.io/badge/TubeGrab-v1.0.0-red?style=for-the-badge&logo=youtube)
+    ![Tauri](https://img.shields.io/badge/Tauri-2.0-24C8DB?style=for-the-badge&logo=tauri)
+    ![React](https://img.shields.io/badge/React-19.1.0-61DAFB?style=for-the-badge&logo=react)
+    ![TypeScript](https://img.shields.io/badge/TypeScript-5.8.3-3178C6?style=for-the-badge&logo=typescript)
+    ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0.0-38B2AC?style=for-the-badge&logo=tailwind-css)
+    ![Build](https://img.shields.io/badge/Build-Passing-green?style=for-the-badge&logo=github)
+  </div>
+
+  <div style="background: linear-gradient(135deg, #f8fafc, #e2e8f0); border: 1px solid #cbd5e1; border-radius: 0.75rem; padding: 1.5rem; margin-bottom: 2rem; max-width: 500px;">
+    <h3 style="font-size: 1.125rem; font-weight: 600; color: #1f2937; margin-bottom: 0.5rem;">✨ Key Highlights</h3>
+    <ul style="list-style: none; padding: 0; margin: 0; color: #4b5563;">
+      <li style="margin-bottom: 0.25rem;">🎬 Download videos in any quality (4K, 1080p, 720p)</li>
+      <li style="margin-bottom: 0.25rem;">📋 Full playlist support with batch downloads</li>
+      <li style="margin-bottom: 0.25rem;">🎵 Extract audio in high quality (MP3, M4A)</li>
+      <li style="margin-bottom: 0.25rem;">🖥️ Cross-platform: macOS, Windows, Linux</li>
+      <li>🎨 Beautiful glassmorphism UI with dark mode</li>
+    </ul>
+  </div>
 </div>
-
-<div align="center">
-
-![TubeGrab](https://img.shields.io/badge/TubeGrab-v1.0.0-red?style=for-the-badge&logo=youtube)
-![Tauri](https://img.shields.io/badge/Tauri-2.0-24C8DB?style=for-the-badge&logo=tauri)
-![React](https://img.shields.io/badge/React-19.1.0-61DAFB?style=for-the-badge&logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.8.3-3178C6?style=for-the-badge&logo=typescript)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0.0-38B2AC?style=for-the-badge&logo=tailwind-css)
-![Build](https://img.shields.io/badge/Build-Passing-green?style=for-the-badge&logo=github)
-
-</div>
-![Tauri](https://img.shields.io/badge/Tauri-2.0-24C8DB?style=for-the-badge&logo=tauri)
-![React](https://img.shields.io/badge/React-19.1.0-61DAFB?style=for-the-badge&logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.8.3-3178C6?style=for-the-badge&logo=typescript)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0.0-38B2AC?style=for-the-badge&logo=tailwind-css)
-![Build](https://img.shields.io/badge/Build-Passing-green?style=for-the-badge&logo=github)
 
 ## 📚 Documentation
 
