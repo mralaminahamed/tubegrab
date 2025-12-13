@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import { CheckIcon, AlertIcon, LoadingIcon, CancelIcon, XIcon } from './ui/icons';
+import { cn } from '../lib/utils';
 
 interface DownloadProgressBarProps {
   progress: DownloadProgress;
@@ -39,7 +40,8 @@ export const DownloadProgressBar: React.FC<DownloadProgressBarProps> = ({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div
-              className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+              className={cn(
+                'w-10 h-10 rounded-xl flex items-center justify-center',
                 progress.status === 'completed'
                   ? 'bg-green-500'
                   : progress.status === 'error'
@@ -47,7 +49,7 @@ export const DownloadProgressBar: React.FC<DownloadProgressBarProps> = ({
                     : progress.status === 'cancelled'
                       ? 'bg-gray-500'
                       : 'bg-blue-500'
-              }`}
+              )}
             >
               {progress.status === 'completed' ? (
                 <CheckIcon className="w-5 h-5 text-white" />
@@ -111,13 +113,14 @@ export const DownloadProgressBar: React.FC<DownloadProgressBarProps> = ({
           <div className="relative">
             <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-3 overflow-hidden">
               <div
-                className={`h-full transition-all duration-300 ${
+                className={cn(
+                  'h-full transition-all duration-300',
                   progress.status === 'completed'
                     ? 'bg-green-500'
                     : progress.status === 'error'
                       ? 'bg-red-500'
                       : 'bg-blue-500'
-                }`}
+                )}
                 style={{ width: `${progress.progress}%` }}
               />
             </div>

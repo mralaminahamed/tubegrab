@@ -5,6 +5,7 @@ import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { formatDuration, formatFileSize } from '../utils/helpers';
+import { cn } from '../lib/utils';
 import { UserIcon, EyeIcon, CheckIcon } from './ui/icons';
 
 interface VideoInfoDisplayProps {
@@ -132,11 +133,12 @@ export const VideoInfoDisplay: React.FC<VideoInfoDisplayProps> = ({
                   variant={qualityFilter === preset ? 'default' : 'outline'}
                   size="sm"
                   onClick={() => setQualityFilter(preset)}
-                  className={`transition-all ${
+                  className={cn(
+                    'transition-all',
                     qualityFilter === preset
                       ? 'bg-blue-600 hover:bg-blue-700 shadow-md'
                       : 'hover:bg-slate-100 dark:hover:bg-slate-700'
-                  }`}
+                  )}
                 >
                   {preset === 'all' ? '🎯 All' : preset === 'audio' ? '🎵 Audio' : `📺 ${preset}`}
                 </Button>
@@ -148,21 +150,23 @@ export const VideoInfoDisplay: React.FC<VideoInfoDisplayProps> = ({
               {filteredFormats.slice(0, 8).map(format => (
                 <div
                   key={format.format_id}
-                  className={`p-4 border-2 rounded-xl cursor-pointer transition-all duration-200 hover:shadow-md ${
+                  className={cn(
+                    'p-4 border-2 rounded-xl cursor-pointer transition-all duration-200 hover:shadow-md',
                     selectedFormat === format.format_id
                       ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 ring-2 ring-blue-500/20'
                       : 'border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600'
-                  }`}
+                  )}
                   onClick={() => onFormatSelect(format.format_id)}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
                       <div
-                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
+                        className={cn(
+                          'w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors',
                           selectedFormat === format.format_id
                             ? 'border-blue-500 bg-blue-500'
                             : 'border-slate-300 dark:border-slate-600'
-                        }`}
+                        )}
                       >
                         {selectedFormat === format.format_id && (
                           <CheckIcon className="w-3 h-3 text-white" />

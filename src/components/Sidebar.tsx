@@ -91,7 +91,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {isHistoryExpanded && (
-          <div className="flex-1 overflow-y-auto">
+          <div className="flex-1 overflow-y-auto scrollbar-hide">
             {/* Status Summary */}
             <div className="p-3 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-700/30">
               <div className="grid grid-cols-3 gap-2 text-xs">

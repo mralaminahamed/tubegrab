@@ -16,6 +16,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/
 import { SettingsIcon, FolderIcon, QualityIcon, ConvertIcon } from './ui/icons';
 import { YoutubeService } from '../services/youtubeService';
 import { AppSettings } from '../types';
+import { cn } from '../lib/utils';
 
 interface SettingsProps {
   settings: AppSettings;
@@ -100,16 +101,16 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSettingsChange }
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
         <Button
-          variant="outline"
+          variant="ghost"
           size="sm"
           data-settings-trigger
-          className="gap-2 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-all duration-200"
+          className="gap-2 h-8 px-3 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border-0 transition-colors duration-100"
         >
           <SettingsIcon className="w-4 h-4 text-slate-600 dark:text-slate-400" />
           <span className="text-slate-700 dark:text-slate-300">Settings</span>
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[600px] max-h-[80vh] overflow-y-auto bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-slate-200 dark:border-slate-700">
+      <DialogContent className="sm:max-w-[600px] max-h-[80vh] overflow-y-auto scrollbar-hide bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-slate-200 dark:border-slate-700 modal-backdrop scale-in">
         <DialogHeader className="pb-4">
           <DialogTitle className="flex items-center gap-3 text-xl font-bold text-slate-900 dark:text-slate-100">
             <div className="p-2 rounded-lg bg-blue-100 dark:bg-blue-900/50">
@@ -302,11 +303,12 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSettingsChange }
               variant="outline"
               onClick={handleCancel}
               disabled={isLoading}
-              className={`${
+              className={cn(
+                'transition-all duration-200',
                 hasUnsavedChanges()
                   ? 'bg-orange-50 dark:bg-orange-900/20 border-orange-300 dark:border-orange-700 text-orange-700 dark:text-orange-200 hover:bg-orange-100 dark:hover:bg-orange-800/30'
                   : 'bg-slate-50 dark:bg-slate-700/50 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600/50'
-              } transition-all duration-200`}
+              )}
             >
               {hasUnsavedChanges() ? 'Discard Changes' : 'Cancel'}
             </Button>

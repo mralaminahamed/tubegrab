@@ -413,7 +413,7 @@ function App() {
   };
 
   return (
-    <div className="h-screen flex flex-col bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-system antialiased">
+    <div className="h-screen flex flex-col bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-system antialiased pt-10">
       <Toolbar
         settings={settings}
         onSettingsChange={setSettings}
@@ -454,7 +454,7 @@ function App() {
         />
 
         <div className="flex-1 flex flex-col overflow-hidden">
-          <div className="flex-1 p-6 overflow-y-auto">
+          <div className="flex-1 p-6 overflow-y-auto scrollbar-hide">
             <div className="max-w-4xl mx-auto space-y-6">
               <Card>
                 <CardHeader>

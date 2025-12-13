@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { isTauri } from '@tauri-apps/api/core';
 import { VideoInfo, PlaylistInfo } from '../types';
 import { YoutubeService } from '../services/youtubeService';
+import { cn } from '../lib/utils';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { XIcon, UploadIcon, LoadingIcon, DownloadIcon, InfoIcon } from './ui/icons';
@@ -237,11 +238,12 @@ export const UrlInput: React.FC<UrlInputProps> = ({ onVideoInfo, onPlaylistInfo,
           onKeyDown={handleKeyDown}
           placeholder="https://www.youtube.com/watch?v=..."
           disabled={loading}
-          className={`pr-12 text-lg py-4 border-2 rounded-xl transition-all duration-300 ${
+          className={cn(
+            'pr-12 text-lg py-4 border-2 rounded-xl transition-all duration-300',
             pasteHighlight
               ? 'border-green-500 bg-green-50 dark:bg-green-900/20 shadow-lg shadow-green-500/25'
               : 'border-slate-200 dark:border-slate-600 focus:border-blue-500 dark:focus:border-blue-400'
-          }`}
+          )}
         />
         {url && (
           <button
@@ -255,11 +257,12 @@ export const UrlInput: React.FC<UrlInputProps> = ({ onVideoInfo, onPlaylistInfo,
 
       {/* Drag & Drop Zone */}
       <div
-        className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all duration-200 ${
+        className={cn(
+          'border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all duration-200',
           isDragOver
             ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 scale-105'
             : 'border-slate-300 dark:border-slate-600 hover:border-slate-400 dark:hover:border-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800/50'
-        }`}
+        )}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
@@ -267,17 +270,26 @@ export const UrlInput: React.FC<UrlInputProps> = ({ onVideoInfo, onPlaylistInfo,
       >
         <div className="flex flex-col items-center space-y-3">
           <div
-            className={`w-16 h-16 rounded-full flex items-center justify-center ${
+            className={cn(
+              'w-16 h-16 rounded-full flex items-center justify-center transition-colors',
               isDragOver ? 'bg-blue-500' : 'bg-slate-200 dark:bg-slate-700'
-            } transition-colors`}
+            )}
           >
             <UploadIcon
-              className={`w-8 h-8 ${isDragOver ? 'text-white' : 'text-slate-500 dark:text-slate-400'}`}
+              className={cn(
+                'w-8 h-8',
+                isDragOver ? 'text-white' : 'text-slate-500 dark:text-slate-400'
+              )}
             />
           </div>
           <div>
             <p
-              className={`font-semibold text-lg ${isDragOver ? 'text-blue-700 dark:text-blue-300' : 'text-slate-700 dark:text-slate-300'}`}
+              className={cn(
+                'font-semibold text-lg',
+                isDragOver
+                  ? 'text-blue-700 dark:text-blue-300'
+                  : 'text-slate-700 dark:text-slate-300'
+              )}
             >
               {isDragOver ? 'Drop your URL here!' : 'Drop YouTube URL or click to browse'}
             </p>
@@ -311,7 +323,7 @@ export const UrlInput: React.FC<UrlInputProps> = ({ onVideoInfo, onPlaylistInfo,
           type="submit"
           onClick={handleSubmit}
           disabled={loading || !url.trim()}
-          className="flex-1 py-3 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700"
+          className="flex-1 py-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-600 shadow-sm hover:shadow-md transition-all duration-200 focus:ring-2 focus:ring-slate-400 focus:ring-offset-1 dark:focus:ring-offset-slate-800 btn-hover disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? (
             <>
