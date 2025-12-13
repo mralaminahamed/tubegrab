@@ -39,7 +39,16 @@ export const UrlInput: React.FC<UrlInputProps> = ({ onVideoInfo, onPlaylistInfo,
     checkTauri();
   }, []);
 
+  const isValidYouTubeUrl = (url: string): boolean => {
+    return url.includes('youtube.com') || url.includes('youtu.be');
+  };
+
   const extractUrlFromText = (text: string): string | null => {
+    // First check if it's a YouTube URL
+    if (!isValidYouTubeUrl(text)) {
+      return null;
+    }
+
     // YouTube URL patterns - supports regular videos, shorts, live streams, embeds, and youtu.be
     const patterns = [
       // Standard watch URLs with parameters
@@ -58,10 +67,11 @@ export const UrlInput: React.FC<UrlInputProps> = ({ onVideoInfo, onPlaylistInfo,
 
     for (const pattern of patterns) {
       const match = text.match(pattern);
-      if (match) {
-        return match[1] ? `https://youtu.be/${match[1]}` : null;
+      if (match && match[1]) {
+        return `https://youtu.be/${match[1]}`;
       }
     }
+
     return null;
   };
 
@@ -81,24 +91,32 @@ export const UrlInput: React.FC<UrlInputProps> = ({ onVideoInfo, onPlaylistInfo,
       return;
     }
 
-    // Try to extract YouTube URL from text
-    const youtubeUrl = extractUrlFromText(trimmedUrl) || trimmedUrl;
+    // Validate and extract YouTube URL from text
+    if (!isValidYouTubeUrl(trimmedUrl)) {
+      const errorMsg = 'Please enter a valid YouTube URL';
+      setErrorMessage(errorMsg);
+      onError(errorMsg);
+      return;
+    }
 
     setLoading(true);
     try {
-      // Check if it's a playlist URL
-      const isPlaylist: boolean = await YoutubeService.isPlaylistUrl(youtubeUrl);
+      // PRIORITY: Check if it's a playlist URL FIRST (before URL extraction)
+      // This ensures URLs like https://www.youtube.com/watch?v=...&list=... are detected as playlists
+      const isPlaylist: boolean = await YoutubeService.isPlaylistUrl(trimmedUrl);
 
       if (isPlaylist) {
-        const playlistInfo: PlaylistInfo = await YoutubeService.getPlaylistInfo(youtubeUrl);
+        // Use the original URL with playlist parameters for playlist processing
+        const playlistInfo: PlaylistInfo = await YoutubeService.getPlaylistInfo(trimmedUrl);
         onPlaylistInfo(playlistInfo);
         setUrl(''); // Clear input on success
       } else {
+        // Extract/normalize URL for single video processing
+        const youtubeUrl = extractUrlFromText(trimmedUrl) || trimmedUrl;
         const videoInfo: VideoInfo = await YoutubeService.getVideoInfo(youtubeUrl);
         onVideoInfo(videoInfo);
         setUrl(''); // Clear input on success
       }
-      // Info display is the success feedback - no need for additional message
     } catch (error) {
       const errorMsg = error instanceof Error ? error.message : String(error);
       setErrorMessage(errorMsg);
