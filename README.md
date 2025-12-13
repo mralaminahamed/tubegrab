@@ -167,20 +167,50 @@ yarn tauri:build --bundles all
 ### **Basic Download**
 
 1. **Launch the application**
-2. **Paste a YouTube URL** or drag it into the input field
-3. **Select your preferred quality** from the available formats
-4. **Choose output location** (optional)
-5. **Click "Download"** and monitor progress
+2. **Paste a YouTube URL** or drag it into the input field\*\*
+3. **Automatic Detection**:
+   - **Playlist URLs** (containing `list=`): Shows playlist with "Download All Videos" option
+   - **Single Video URLs**: Shows video info with quality selection
+4. **Download Options**:
+   - **Playlists**: Click "Download All Videos" to download entire playlist
+   - **Single Videos**: Select quality and click "Download"
+5. **Choose output location** (optional)
+6. **Monitor progress** in real-time
 
 ### **Advanced Features**
 
-#### **URL Input Methods**
+#### **Supported YouTube URL Formats**
+
+The application automatically detects and handles different types of YouTube URLs:
+
+##### **🎵 Playlist Downloads (Download All Videos)**
 
 ```bash
-# Direct URL
-https://www.youtube.com/watch?v=dQw4w9WgXcQ
+# Dedicated Playlist URLs
+https://www.youtube.com/playlist?list=PLUsN1_MYZboluwBd3m-sWUUVoDp6AaP0a
 
-# Short URL
+# Video URLs with Playlist Parameters (Auto-detected as playlists)
+https://www.youtube.com/watch?v=fXkh3VufNe8&list=RDURqm9IrHX-A&index=5
+https://youtu.be/dQw4w9WgXcQ&list=PLrAXtmRdnEQy8W9z9fGj8XWJ5XWJ5XWJ5
+```
+
+##### **🎬 Single Video Downloads**
+
+```bash
+# Standard YouTube Watch URLs
+https://www.youtube.com/watch?v=dQw4w9WgXcQ
+https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=30s
+
+# YouTube Shorts
+https://www.youtube.com/shorts/dQw4w9WgXcQ
+
+# YouTube Live Streams
+https://www.youtube.com/live/dQw4w9WgXcQ
+
+# Embed URLs
+https://www.youtube.com/embed/dQw4w9WgXcQ
+
+# Shortened youtu.be URLs
 https://youtu.be/dQw4w9WgXcQ
 ```
 
@@ -189,21 +219,6 @@ https://youtu.be/dQw4w9WgXcQ
 - **Video + Audio**: Combined formats (MP4, WebM)
 - **Audio Only**: High-quality audio extraction (M4A)
 - **Quality Options**: 4K, 1080p, 720p, 480p, SD
-
-#### **Format Selection**
-
-- **Video + Audio**: Combined formats (MP4, WebM)
-- **Audio Only**: High-quality audio extraction (M4A)
-- **Quality Options**: 4K, 1080p, 720p, 480p, SD
-
-#### **Batch Downloads**
-
-```bash
-# Multiple URLs (one per line)
-https://youtu.be/video1
-https://youtu.be/video2
-https://youtu.be/video3
-```
 
 ### **Keyboard Shortcuts**
 
