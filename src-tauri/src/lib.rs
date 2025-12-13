@@ -66,12 +66,12 @@ pub fn run() {
                 let open_downloads = MenuItem::with_id(app, "open_downloads", "Open Downloads Folder", true, Some("CmdOrCtrl+O"))?;
                 let settings = MenuItem::with_id(app, "show_settings", "Settings...", true, Some("CmdOrCtrl+,"))?;
                 let help = MenuItem::with_id(app, "show_help", "Help", true, Some("F1"))?;
-                let about = MenuItem::with_id(app, "show_about", "About YouTube Video Downloader", true, None::<&str>)?;
+                let about = MenuItem::with_id(app, "show_about", "About TubeGrab", true, None::<&str>)?;
                 let reload = MenuItem::with_id(app, "reload", "Reload", true, Some("CmdOrCtrl+R"))?;
                 let quit = MenuItem::with_id(app, "quit", "Quit", true, Some("CmdOrCtrl+Q"))?;
 
                 // Create submenus
-                let app_menu = Submenu::with_items(app, "YouTube Video Downloader", true, &[&about, &quit])?;
+                let app_menu = Submenu::with_items(app, "TubeGrab", true, &[&about, &quit])?;
                 let file_menu = Submenu::with_items(app, "File", true, &[&new_download, &open_downloads])?;
                 let edit_menu = Submenu::with_items(app, "Edit", true, &[&settings])?;
                 let view_menu = Submenu::with_items(app, "View", true, &[&reload])?;

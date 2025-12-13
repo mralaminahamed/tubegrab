@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Icon generation script for YouTube Video Downloader
+# Icon generation script for TubeGrab
 # This script converts the SVG icon to various formats needed by Tauri
 
 set -e

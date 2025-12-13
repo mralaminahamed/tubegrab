@@ -19,7 +19,7 @@ export const HelpDialog: React.FC<HelpDialogProps> = ({ isOpen, onClose }) => {
             Help & Getting Started
           </DialogTitle>
           <DialogDescription className="text-slate-600 dark:text-slate-400">
-            Learn how to use YouTube Video Downloader effectively
+            Learn how to use TubeGrab effectively
           </DialogDescription>
         </DialogHeader>
 
@@ -31,8 +31,8 @@ export const HelpDialog: React.FC<HelpDialogProps> = ({ isOpen, onClose }) => {
             </h3>
             <div className="space-y-3 text-sm text-slate-600 dark:text-slate-400">
               <p>
-                YouTube Video Downloader allows you to download high-quality videos and playlists
-                from YouTube. Simply paste a YouTube URL and choose your preferred format.
+                TubeGrab allows you to download high-quality videos and playlists from YouTube.
+                Simply paste a YouTube URL and choose your preferred format.
               </p>
             </div>
           </div>

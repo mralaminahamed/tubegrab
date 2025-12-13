@@ -21,7 +21,7 @@ export const AppLogo: React.FC<AppLogoProps> = ({ className = '', size, width, h
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       role="img"
-      aria-label="YouTube Video Downloader Logo"
+      aria-label="TubeGrab Logo"
     >
       <defs>
         {/* Gradient for background */}

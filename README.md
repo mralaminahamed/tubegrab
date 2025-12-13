@@ -1,8 +1,8 @@
-# 🎥 YouTube Video Downloader
+# 🎥 TubeGrab
 
 A modern, cross-platform desktop application for downloading YouTube videos with a beautiful glassmorphism UI. Built with Tauri 2.0, React 19, TypeScript, and Tailwind CSS 4.0.
 
-![YouTube Video Downloader](https://img.shields.io/badge/YouTube-Downloader-blue?style=for-the-badge&logo=youtube)
+![TubeGrab](https://img.shields.io/badge/YouTube-Downloader-blue?style=for-the-badge&logo=youtube)
 ![Tauri](https://img.shields.io/badge/Tauri-2.0-24C8DB?style=for-the-badge&logo=tauri)
 ![React](https://img.shields.io/badge/React-19.1.0-61DAFB?style=for-the-badge&logo=react)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8.3-3178C6?style=for-the-badge&logo=typescript)

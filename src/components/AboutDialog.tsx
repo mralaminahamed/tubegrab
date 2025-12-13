@@ -18,7 +18,7 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({ isOpen, onClose }) => 
             <AppLogo size={80} className="w-20 h-20" />
           </div>
           <DialogTitle className="text-2xl font-bold text-slate-900 dark:text-slate-100">
-            YouTube Video Downloader
+            TubeGrab
           </DialogTitle>
           <DialogDescription className="text-slate-600 dark:text-slate-400">
             Version 0.1.0
@@ -64,9 +64,7 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({ isOpen, onClose }) => 
 
           <div className="border-t border-slate-200 dark:border-slate-700 pt-4">
             <div className="flex items-center justify-between">
-              <span className="text-sm text-slate-600 dark:text-slate-400">
-                © 2024 YouTube Video Downloader
-              </span>
+              <span className="text-sm text-slate-600 dark:text-slate-400">© 2024 TubeGrab</span>
               <Button
                 variant="ghost"
                 size="sm"
