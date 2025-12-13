@@ -1,0 +1,252 @@
+import React, { useState, useRef } from 'react';
+import { invoke } from '@tauri-apps/api/core';
+import { VideoInfo } from '../types';
+import { Button } from './ui/button';
+import { Input } from './ui/input';
+import { XIcon, UploadIcon, LoadingIcon, DownloadIcon, InfoIcon } from './ui/icons';
+
+interface UrlInputProps {
+  onVideoInfo: (info: VideoInfo) => void;
+  onError: (error: string) => void;
+}
+
+export const UrlInput: React.FC<UrlInputProps> = ({ onVideoInfo, onError }) => {
+  const [url, setUrl] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [isDragOver, setIsDragOver] = useState(false);
+  const [pasteHighlight, setPasteHighlight] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const extractUrlFromText = (text: string): string | null => {
+    // YouTube URL patterns
+    const patterns = [
+      /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:[^/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?/\\s]{11})/i,
+      /(?:https?:\/\/)?(?:www\.)?youtube\.com\/watch\?v=([^"&?/\\s]{11})/i,
+      /(?:https?:\/\/)?youtu\.be\/([^"&?/\\s]{11})/i
+    ];
+
+    for (const pattern of patterns) {
+      const match = text.match(pattern);
+      if (match) {
+        return match[1] ? `https://youtu.be/${match[1]}` : null;
+      }
+    }
+    return null;
+  };
+
+  const processUrl = async (inputUrl: string) => {
+    const trimmedUrl = inputUrl.trim();
+    if (!trimmedUrl) return;
+
+    // Try to extract YouTube URL from text
+    const youtubeUrl = extractUrlFromText(trimmedUrl) || trimmedUrl;
+
+    setLoading(true);
+    try {
+      const videoInfo: VideoInfo = await invoke('get_video_info', { url: youtubeUrl });
+      onVideoInfo(videoInfo);
+      setUrl(''); // Clear input on success
+    } catch (error) {
+      onError(error instanceof Error ? error.message : String(error));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await processUrl(url);
+  };
+
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragOver(true);
+  };
+
+  const handleDragLeave = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragOver(false);
+  };
+
+  const handleDrop = async (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragOver(false);
+
+    const files = Array.from(e.dataTransfer.files);
+    const text = e.dataTransfer.getData('text');
+
+    if (text) {
+      await processUrl(text);
+    } else if (files.length > 0) {
+      // Handle file drop (could be a .txt file with URLs)
+      const file = files[0];
+      if (file.type === 'text/plain') {
+        const content = await file.text();
+        await processUrl(content);
+      }
+    }
+  };
+
+  const handlePaste = async (e: React.ClipboardEvent) => {
+    const pastedText = e.clipboardData.getData('text').trim();
+
+    if (pastedText) {
+      const youtubeUrl = extractUrlFromText(pastedText);
+
+      // Process if it's a YouTube URL or input is empty
+      if (youtubeUrl || !url.trim()) {
+        e.preventDefault();
+        setPasteHighlight(true);
+        setTimeout(() => setPasteHighlight(false), 300);
+        await processUrl(pastedText);
+      }
+      // If it's not a URL and there's existing text, let default paste happen
+    }
+  };
+
+  const handleKeyDown = async (e: React.KeyboardEvent) => {
+    // Handle Ctrl+V / Cmd+V for paste
+    if ((e.ctrlKey || e.metaKey) && e.key === 'v') {
+      try {
+        const clipboardText = await navigator.clipboard.readText();
+        const trimmedText = clipboardText.trim();
+
+        if (trimmedText) {
+          const youtubeUrl = extractUrlFromText(trimmedText);
+          if (youtubeUrl || !url.trim()) {
+            e.preventDefault();
+            setPasteHighlight(true);
+            setTimeout(() => setPasteHighlight(false), 300);
+            await processUrl(trimmedText);
+          }
+        }
+      } catch (error) {
+        // Fallback to default paste behavior if clipboard access fails
+        // Silently fail - browser will handle the paste normally
+      }
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* URL Input */}
+      <div className="relative">
+        <Input
+          type="url"
+          value={url}
+          onChange={(e) => setUrl(e.target.value)}
+          onPaste={handlePaste}
+          onKeyDown={handleKeyDown}
+          placeholder="https://www.youtube.com/watch?v=..."
+          disabled={loading}
+          className={`pr-12 text-lg py-4 border-2 rounded-xl transition-all duration-300 ${
+            pasteHighlight
+              ? 'border-green-500 bg-green-50 dark:bg-green-900/20 shadow-lg shadow-green-500/25'
+              : 'border-slate-200 dark:border-slate-600 focus:border-blue-500 dark:focus:border-blue-400'
+          }`}
+        />
+        {url && (
+          <button
+            onClick={() => setUrl('')}
+            className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+          >
+            <XIcon className="w-5 h-5" />
+          </button>
+        )}
+      </div>
+
+      {/* Drag & Drop Zone */}
+      <div
+        className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all duration-200 ${
+          isDragOver
+            ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20 scale-105'
+            : 'border-slate-300 dark:border-slate-600 hover:border-slate-400 dark:hover:border-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800/50'
+        }`}
+        onDragOver={handleDragOver}
+        onDragLeave={handleDragLeave}
+        onDrop={handleDrop}
+        onClick={() => fileInputRef.current?.click()}
+      >
+        <div className="flex flex-col items-center space-y-3">
+          <div className={`w-16 h-16 rounded-full flex items-center justify-center ${
+            isDragOver ? 'bg-blue-500' : 'bg-slate-200 dark:bg-slate-700'
+          } transition-colors`}>
+            <UploadIcon className={`w-8 h-8 ${isDragOver ? 'text-white' : 'text-slate-500 dark:text-slate-400'}`} />
+          </div>
+          <div>
+            <p className={`font-semibold text-lg ${isDragOver ? 'text-blue-700 dark:text-blue-300' : 'text-slate-700 dark:text-slate-300'}`}>
+              {isDragOver ? 'Drop your URL here!' : 'Drop YouTube URL or click to browse'}
+            </p>
+            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+              Supports YouTube links, playlists, and text files
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Action Buttons */}
+      <div className="flex gap-3">
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => setUrl('')}
+          disabled={loading || !url}
+          className="flex-1 py-3"
+        >
+          <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+          Clear
+        </Button>
+        <Button
+          type="submit"
+          onClick={handleSubmit}
+          disabled={loading || !url.trim()}
+          className="flex-1 py-3 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700"
+        >
+          {loading ? (
+            <>
+              <LoadingIcon className="w-4 h-4 mr-2" />
+              Analyzing...
+            </>
+          ) : (
+            <>
+          <DownloadIcon className="w-4 h-4 mr-2" />
+              Get Video Info
+            </>
+          )}
+        </Button>
+      </div>
+
+      {/* Hidden file input */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept=".txt"
+        className="hidden"
+        onChange={async (e) => {
+          const file = e.target.files?.[0];
+          if (file) {
+            const content = await file.text();
+            await processUrl(content);
+          }
+        }}
+      />
+
+      {/* Tips */}
+      <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
+        <div className="flex items-start gap-3">
+          <InfoIcon className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+          <div>
+            <h4 className="font-semibold text-blue-900 dark:text-blue-100 mb-1">Pro Tips</h4>
+            <ul className="text-sm text-blue-800 dark:text-blue-200 space-y-1">
+              <li>• Paste any YouTube URL (video, playlist, or channel)</li>
+              <li>• Drag and drop URLs or text files</li>
+              <li>• Use keyboard shortcuts for faster workflow</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
