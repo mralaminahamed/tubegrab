@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import { Checkbox } from './ui/checkbox';
+import { ScrollArea } from './ui/scroll-area';
 import {
   PlayIcon,
   UserIcon,
@@ -108,92 +109,94 @@ export const PlaylistDisplay: React.FC<PlaylistDisplayProps> = ({
             </Button>
           </div>
 
-          <div className="space-y-3 max-h-96 overflow-y-auto scrollbar-hide">
-            {playlistInfo.videos.map((video, index) => (
-              <div
-                key={video.id}
-                className={cn(
-                  'flex gap-3 p-4 rounded-lg border transition-all cursor-pointer',
-                  selectedVideos.includes(video.id)
-                    ? 'bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800 shadow-sm'
-                    : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:shadow-sm'
-                )}
-                onClick={() => handleVideoToggle(video.id)}
-              >
-                <Checkbox
-                  checked={selectedVideos.includes(video.id)}
-                  onChange={() => handleVideoToggle(video.id)}
-                  className="flex-shrink-0"
-                />
+          <ScrollArea className="h-96">
+            <div className="space-y-3">
+              {playlistInfo.videos.map((video, index) => (
+                <div
+                  key={video.id}
+                  className={cn(
+                    'flex gap-3 p-4 rounded-lg border transition-all cursor-pointer',
+                    selectedVideos.includes(video.id)
+                      ? 'bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800 shadow-sm'
+                      : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 hover:shadow-sm'
+                  )}
+                  onClick={() => handleVideoToggle(video.id)}
+                >
+                  <Checkbox
+                    checked={selectedVideos.includes(video.id)}
+                    onChange={() => handleVideoToggle(video.id)}
+                    className="flex-shrink-0"
+                  />
 
-                <img
-                  src={video.thumbnail}
-                  alt={video.title}
-                  className="w-20 h-14 object-cover rounded-md flex-shrink-0 shadow-sm"
-                  onError={e => {
-                    // Fallback to hqdefault if maxresdefault fails
-                    const img = e.target as HTMLImageElement;
-                    if (img.src.includes('maxresdefault')) {
-                      img.src = video.thumbnail.replace('maxresdefault.jpg', 'hqdefault.jpg');
-                    } else if (img.src.includes('hqdefault')) {
-                      img.src = video.thumbnail.replace('hqdefault.jpg', 'mqdefault.jpg');
-                    } else if (img.src.includes('mqdefault')) {
-                      img.src = video.thumbnail.replace('mqdefault.jpg', 'default.jpg');
-                    }
-                    // If all fallbacks fail, hide the image
-                    img.style.display = 'none';
-                  }}
-                />
+                  <img
+                    src={video.thumbnail}
+                    alt={video.title}
+                    className="w-20 h-14 object-cover rounded-md flex-shrink-0 shadow-sm"
+                    onError={e => {
+                      // Fallback to hqdefault if maxresdefault fails
+                      const img = e.target as HTMLImageElement;
+                      if (img.src.includes('maxresdefault')) {
+                        img.src = video.thumbnail.replace('maxresdefault.jpg', 'hqdefault.jpg');
+                      } else if (img.src.includes('hqdefault')) {
+                        img.src = video.thumbnail.replace('hqdefault.jpg', 'mqdefault.jpg');
+                      } else if (img.src.includes('mqdefault')) {
+                        img.src = video.thumbnail.replace('mqdefault.jpg', 'default.jpg');
+                      }
+                      // If all fallbacks fail, hide the image
+                      img.style.display = 'none';
+                    }}
+                  />
 
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-start gap-2 mb-2">
-                    <span className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-0.5">
-                      #{index + 1}
-                    </span>
-                    <div className="flex-1 min-w-0">
-                      <h5 className="font-medium text-slate-900 dark:text-slate-100 truncate leading-tight">
-                        {video.title}
-                      </h5>
-                      <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 line-clamp-2">
-                        {video.description || 'No description available'}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
-                    <div className="flex items-center gap-1">
-                      <UserIcon className="w-3 h-3" />
-                      {formatDuration(video.duration)}
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <EyeIcon className="w-3 h-3" />
-                      {video.view_count?.toLocaleString() || 'N/A'}
-                    </div>
-                    {video.upload_date && (
-                      <div className="flex items-center gap-1">
-                        <CalendarIcon className="w-3 h-3" />
-                        {new Date(video.upload_date).toLocaleDateString()}
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-start gap-2 mb-2">
+                      <span className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-0.5">
+                        #{index + 1}
+                      </span>
+                      <div className="flex-1 min-w-0">
+                        <h5 className="font-medium text-slate-900 dark:text-slate-100 truncate leading-tight">
+                          {video.title}
+                        </h5>
+                        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 line-clamp-2">
+                          {video.description || 'No description available'}
+                        </p>
                       </div>
-                    )}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                      <div className="flex items-center gap-1">
+                        <UserIcon className="w-3 h-3" />
+                        {formatDuration(video.duration)}
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <EyeIcon className="w-3 h-3" />
+                        {video.view_count?.toLocaleString() || 'N/A'}
+                      </div>
+                      {video.upload_date && (
+                        <div className="flex items-center gap-1">
+                          <CalendarIcon className="w-3 h-3" />
+                          {new Date(video.upload_date).toLocaleDateString()}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Quality badges */}
+                    <div className="flex gap-1 mt-2">
+                      <Badge variant="secondary" className="text-xs px-1.5 py-0.5">
+                        HD
+                      </Badge>
+                      <Badge variant="outline" className="text-xs px-1.5 py-0.5">
+                        MP4
+                      </Badge>
+                    </div>
                   </div>
 
-                  {/* Quality badges */}
-                  <div className="flex gap-1 mt-2">
-                    <Badge variant="secondary" className="text-xs px-1.5 py-0.5">
-                      HD
-                    </Badge>
-                    <Badge variant="outline" className="text-xs px-1.5 py-0.5">
-                      MP4
-                    </Badge>
-                  </div>
+                  {selectedVideos.includes(video.id) && (
+                    <CheckCircleIcon className="w-5 h-5 text-blue-600 flex-shrink-0" />
+                  )}
                 </div>
-
-                {selectedVideos.includes(video.id) && (
-                  <CheckCircleIcon className="w-5 h-5 text-blue-600 flex-shrink-0" />
-                )}
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          </ScrollArea>
         </div>
 
         <div className="flex justify-center gap-3 pt-6 border-t border-slate-200 dark:border-slate-700">

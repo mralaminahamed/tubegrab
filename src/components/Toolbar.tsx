@@ -3,7 +3,8 @@ import { getCurrentWindow } from '@tauri-apps/api/window';
 import { Button } from './ui/button';
 import { Settings } from './Settings';
 import { AppSettings } from '../types';
-import { DownloadIcon, FolderIcon } from './ui/icons';
+import { DownloadIcon, FolderIcon, MinusIcon, MaximizeIcon, XIcon } from './ui/icons';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/tooltip';
 
 interface ToolbarProps {
   settings: AppSettings;
@@ -74,17 +75,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
             onClick={handleMinimize}
             aria-label="Minimize window"
           >
-            <svg
-              className="w-4 h-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <line x1="5" y1="12" x2="19" y2="12" />
-            </svg>
+            <MinusIcon className="w-4 h-4" />
           </button>
           <button
             className="window-control-button windows-style maximize-button"
@@ -92,17 +83,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
             onClick={handleMaximize}
             aria-label="Maximize window"
           >
-            <svg
-              className="w-4 h-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-            </svg>
+            <MaximizeIcon className="w-4 h-4" />
           </button>
           <button
             className="window-control-button windows-style close-button"
@@ -110,18 +91,7 @@ export const Toolbar: React.FC<ToolbarProps> = ({
             onClick={handleClose}
             aria-label="Close window"
           >
-            <svg
-              className="w-4 h-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
+            <XIcon className="w-4 h-4" />
           </button>
         </div>
       );
@@ -129,43 +99,60 @@ export const Toolbar: React.FC<ToolbarProps> = ({
   };
 
   return (
-    <div className="h-10 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex fixed top-0 left-0 right-0 z-50 select-none">
-      {isMacOS && renderWindowControls()}
+    <TooltipProvider>
+      <div className="h-10 bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex fixed top-0 left-0 right-0 z-50 select-none">
+        {isMacOS && renderWindowControls()}
 
-      <div data-tauri-drag-region className="flex-1 flex items-center justify-between px-4 h-full">
-        <div className="flex items-center gap-3">
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-8 w-8 p-0 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-400 transition-colors duration-150"
-            onClick={onOpenFolder}
-            title="Open Downloads Folder"
-            aria-label="Open Downloads Folder"
-          >
-            <FolderIcon className="w-4 h-4" />
-          </Button>
+        <div
+          data-tauri-drag-region
+          className="flex-1 flex items-center justify-between px-4 h-full"
+        >
+          <div className="flex items-center gap-3">
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="h-8 w-8 p-0 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-400 transition-colors duration-150"
+                  onClick={onOpenFolder}
+                  aria-label="Open Downloads Folder"
+                >
+                  <FolderIcon className="w-4 h-4" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Open Downloads Folder</p>
+              </TooltipContent>
+            </Tooltip>
 
-          <div className="h-4 w-px bg-slate-300 dark:bg-slate-600" />
+            <div className="h-4 w-px bg-slate-300 dark:bg-slate-600" />
 
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-8 px-3 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors duration-150"
-            onClick={onNewDownload}
-            title="New Download"
-            aria-label="Start New Download"
-          >
-            <DownloadIcon className="w-4 h-4 mr-2" />
-            New Download
-          </Button>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="h-8 px-3 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors duration-150"
+                  onClick={onNewDownload}
+                  aria-label="Start New Download"
+                >
+                  <DownloadIcon className="w-4 h-4 mr-2" />
+                  New Download
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Start New Download</p>
+              </TooltipContent>
+            </Tooltip>
+          </div>
+
+          <div className="flex items-center">
+            <Settings settings={settings} onSettingsChange={onSettingsChange} />
+          </div>
         </div>
 
-        <div className="flex items-center">
-          <Settings settings={settings} onSettingsChange={onSettingsChange} />
-        </div>
+        {!isMacOS && renderWindowControls()}
       </div>
-
-      {!isMacOS && renderWindowControls()}
-    </div>
+    </TooltipProvider>
   );
 };

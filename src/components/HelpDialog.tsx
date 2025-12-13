@@ -1,7 +1,8 @@
 import React from 'react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './ui/dialog';
 import { Badge } from './ui/badge';
-import { DownloadIcon, SettingsIcon, FolderIcon } from './ui/icons';
+import { DownloadIcon, SettingsIcon, FolderIcon, KeyboardIcon } from './ui/icons';
+import { Separator } from './ui/separator';
 import { AppLogo } from './AppLogo';
 
 interface HelpDialogProps {
@@ -37,7 +38,7 @@ export const HelpDialog: React.FC<HelpDialogProps> = ({ isOpen, onClose }) => {
             </div>
           </div>
 
-          <div className="border-t border-slate-200 dark:border-slate-700" />
+          <Separator />
 
           {/* How to Use */}
           <div className="space-y-3">
@@ -86,15 +87,12 @@ export const HelpDialog: React.FC<HelpDialogProps> = ({ isOpen, onClose }) => {
             </div>
           </div>
 
-          <div className="border-t border-slate-200 dark:border-slate-700" />
+          <Separator />
 
           {/* Keyboard Shortcuts */}
           <div className="space-y-3">
             <h3 className="font-semibold text-lg text-slate-900 dark:text-slate-100 flex items-center gap-2">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
-                <path d="m6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"></path>
-              </svg>
+              <KeyboardIcon className="w-5 h-5" />
               Keyboard Shortcuts
             </h3>
             <div className="grid grid-cols-1 gap-2">
@@ -133,7 +131,7 @@ export const HelpDialog: React.FC<HelpDialogProps> = ({ isOpen, onClose }) => {
             </div>
           </div>
 
-          <div className="border-t border-slate-200 dark:border-slate-700" />
+          <Separator />
 
           {/* Supported Formats */}
           <div className="space-y-3">
@@ -168,7 +166,7 @@ export const HelpDialog: React.FC<HelpDialogProps> = ({ isOpen, onClose }) => {
             </div>
           </div>
 
-          <div className="border-t border-slate-200 dark:border-slate-700" />
+          <Separator />
 
           {/* Settings */}
           <div className="space-y-3">
