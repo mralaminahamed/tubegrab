@@ -30,10 +30,9 @@ function App() {
   const [error, setError] = useState<string>('');
   const [downloadHistory, setDownloadHistory] = useState<DownloadHistoryItem[]>([]);
   const [settings, setSettings] = useState<AppSettings>({
-    downloadPath: '~/Downloads',
+    downloadPath: '',
     preferredQuality: 'best',
     autoConvert: false,
-    concurrentDownloads: 1,
   });
   const [downloadPath, setDownloadPath] = useState<string>(settings.downloadPath);
 
@@ -41,11 +40,27 @@ function App() {
   useEffect(() => {
     const loadSettings = async () => {
       try {
+        // Get default download path
+        const defaultPath = await YoutubeService.selectDownloadFolder();
+
         const savedSettings = await YoutubeService.getAppSettings();
-        setSettings(savedSettings);
-        setDownloadPath(savedSettings.downloadPath);
+        const finalSettings = {
+          ...savedSettings,
+          downloadPath: savedSettings.downloadPath || defaultPath,
+        };
+
+        setSettings(finalSettings);
+        setDownloadPath(finalSettings.downloadPath);
       } catch (err) {
-        // Failed to load settings, using defaults
+        // Failed to load settings, use default path
+        try {
+          const defaultPath = await YoutubeService.selectDownloadFolder();
+          setDownloadPath(defaultPath);
+          setSettings(prev => ({ ...prev, downloadPath: defaultPath }));
+        } catch (fallbackErr) {
+          setDownloadPath('./Downloads');
+          setSettings(prev => ({ ...prev, downloadPath: './Downloads' }));
+        }
       }
     };
     loadSettings();
@@ -189,7 +204,9 @@ function App() {
     try {
       const path = await YoutubeService.selectDownloadFolder();
       setDownloadPath(path);
-      setSettings(prev => ({ ...prev, downloadPath: path }));
+      const newSettings = { ...settings, downloadPath: path };
+      setSettings(newSettings);
+      await YoutubeService.saveAppSettings(newSettings);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     }
@@ -412,9 +429,15 @@ function App() {
                   </div>
                   <Switch
                     checked={settings.autoConvert}
-                    onCheckedChange={checked =>
-                      setSettings(prev => ({ ...prev, autoConvert: checked }))
-                    }
+                    onCheckedChange={async checked => {
+                      const newSettings = { ...settings, autoConvert: checked };
+                      setSettings(newSettings);
+                      try {
+                        await YoutubeService.saveAppSettings(newSettings);
+                      } catch (err) {
+                        console.error('Failed to save settings:', err);
+                      }
+                    }}
                   />
                 </div>
               </div>
