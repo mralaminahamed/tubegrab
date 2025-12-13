@@ -2,13 +2,107 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tauri + React + Typescript</title>
+
+    <!-- Primary Meta Tags -->
+    <title>YouTube Video Downloader</title>
+    <meta name="title" content="YouTube Video Downloader" />
+    <meta
+      name="description"
+      content="A modern, cross-platform desktop application for downloading high-quality videos from YouTube with playlist support and batch downloads."
+    />
+    <meta
+      name="keywords"
+      content="youtube,video,downloader,desktop,tauri,react,typescript,cross-platform"
+    />
+    <meta name="author" content="YouTube Video Downloader Team" />
+    <meta name="robots" content="noindex,nofollow" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://github.com/alamin/youtube-video-downloader" />
+    <meta property="og:title" content="YouTube Video Downloader" />
+    <meta
+      property="og:description"
+      content="A modern, cross-platform desktop application for downloading high-quality videos from YouTube with playlist support and batch downloads."
+    />
+    <meta property="og:image" content="/app-icon.svg" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://github.com/alamin/youtube-video-downloader" />
+    <meta property="twitter:title" content="YouTube Video Downloader" />
+    <meta
+      property="twitter:description"
+      content="A modern, cross-platform desktop application for downloading high-quality videos from YouTube with playlist support and batch downloads."
+    />
+    <meta property="twitter:image" content="/app-icon.svg" />
+
+    <!-- Theme and App Icons -->
+    <link rel="icon" type="image/svg+xml" href="/app-icon.svg" />
+    <link rel="apple-touch-icon" href="/app-icon.svg" />
+
+    <!-- Theme Colors -->
+    <meta name="theme-color" content="#1f2937" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Preload critical resources -->
+    <link rel="preload" href="/src/main.tsx" as="script" crossorigin />
+
+    <!-- Security -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-Frame-Options" content="DENY" />
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+
+    <!-- Performance -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
   </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Loading fallback -->
+      <div
+        style="
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          height: 100vh;
+          font-family:
+            system-ui,
+            -apple-system,
+            sans-serif;
+          background: #1f2937;
+          color: #f9fafb;
+        "
+      >
+        <div
+          style="
+            width: 40px;
+            height: 40px;
+            border: 4px solid #374151;
+            border-top: 4px solid #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 16px;
+          "
+        ></div>
+        <h2 style="margin: 0 0 8px 0; font-size: 18px">YouTube Video Downloader</h2>
+        <p style="margin: 0; opacity: 0.8; font-size: 14px">Loading application...</p>
+        <style>
+          @keyframes spin {
+            0% {
+              transform: rotate(0deg);
+            }
+            100% {
+              transform: rotate(360deg);
+            }
+          }
+        </style>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
