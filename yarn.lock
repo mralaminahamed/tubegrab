@@ -742,6 +742,54 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@mralaminahamed/tubegrab@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "@mralaminahamed/tubegrab@workspace:."
+  dependencies:
+    "@eslint/js": "npm:^9.17.0"
+    "@radix-ui/react-checkbox": "npm:^1.3.3"
+    "@radix-ui/react-dialog": "npm:^1.1.15"
+    "@radix-ui/react-label": "npm:^2.1.8"
+    "@radix-ui/react-progress": "npm:^1.1.8"
+    "@radix-ui/react-select": "npm:^2.2.6"
+    "@radix-ui/react-slot": "npm:^1.2.4"
+    "@radix-ui/react-switch": "npm:^1.2.6"
+    "@tailwindcss/postcss": "npm:^4.1.18"
+    "@tailwindcss/vite": "npm:^4.1.18"
+    "@tauri-apps/api": "npm:^2.9.1"
+    "@tauri-apps/cli": "npm:^2.9.6"
+    "@tauri-apps/plugin-opener": "npm:^2.5.2"
+    "@types/node": "npm:^25.0.1"
+    "@types/react": "npm:^19.2.7"
+    "@types/react-dom": "npm:^19.2.3"
+    "@typescript-eslint/eslint-plugin": "npm:^8.49.0"
+    "@typescript-eslint/parser": "npm:^8.49.0"
+    "@vitejs/plugin-react": "npm:^5.1.2"
+    autoprefixer: "npm:^10.4.22"
+    class-variance-authority: "npm:^0.7.1"
+    clsx: "npm:^2.1.1"
+    eslint: "npm:^9.39.2"
+    eslint-plugin-react: "npm:^7.37.5"
+    eslint-plugin-react-hooks: "npm:^7.0.1"
+    eslint-plugin-react-refresh: "npm:^0.4.24"
+    globals: "npm:^15.14.0"
+    lucide-react: "npm:^0.561.0"
+    postcss: "npm:^8.5.6"
+    prettier: "npm:^3.7.4"
+    react: "npm:^19.2.3"
+    react-dom: "npm:^19.2.3"
+    sass: "npm:^1.96.0"
+    stylelint: "npm:^16.26.1"
+    stylelint-config-standard: "npm:^39.0.1"
+    stylelint-config-standard-scss: "npm:^16.0.0"
+    stylelint-order: "npm:^7.0.0"
+    tailwind-merge: "npm:^3.4.0"
+    tailwindcss: "npm:^4.1.18"
+    typescript: "npm:~5.9.3"
+    vite: "npm:^7.2.7"
+  languageName: unknown
+  linkType: soft
+
 "@napi-rs/wasm-runtime@npm:^1.1.0":
   version: 1.1.0
   resolution: "@napi-rs/wasm-runtime@npm:1.1.0"
@@ -6065,54 +6113,6 @@ __metadata:
   checksum: 10c0/9c4759110a19c53f992d9aae23aac5ced636e99887b51b9e61def52611732872ff7668757d4e4c61f19691e36f4da981cd9485e869b4a7408d689f6bf1f14e62
   languageName: node
   linkType: hard
-
-"tubegrab@workspace:.":
-  version: 0.0.0-use.local
-  resolution: "tubegrab@workspace:."
-  dependencies:
-    "@eslint/js": "npm:^9.17.0"
-    "@radix-ui/react-checkbox": "npm:^1.3.3"
-    "@radix-ui/react-dialog": "npm:^1.1.15"
-    "@radix-ui/react-label": "npm:^2.1.8"
-    "@radix-ui/react-progress": "npm:^1.1.8"
-    "@radix-ui/react-select": "npm:^2.2.6"
-    "@radix-ui/react-slot": "npm:^1.2.4"
-    "@radix-ui/react-switch": "npm:^1.2.6"
-    "@tailwindcss/postcss": "npm:^4.1.18"
-    "@tailwindcss/vite": "npm:^4.1.18"
-    "@tauri-apps/api": "npm:^2.9.1"
-    "@tauri-apps/cli": "npm:^2.9.6"
-    "@tauri-apps/plugin-opener": "npm:^2.5.2"
-    "@types/node": "npm:^25.0.1"
-    "@types/react": "npm:^19.2.7"
-    "@types/react-dom": "npm:^19.2.3"
-    "@typescript-eslint/eslint-plugin": "npm:^8.49.0"
-    "@typescript-eslint/parser": "npm:^8.49.0"
-    "@vitejs/plugin-react": "npm:^5.1.2"
-    autoprefixer: "npm:^10.4.22"
-    class-variance-authority: "npm:^0.7.1"
-    clsx: "npm:^2.1.1"
-    eslint: "npm:^9.39.2"
-    eslint-plugin-react: "npm:^7.37.5"
-    eslint-plugin-react-hooks: "npm:^7.0.1"
-    eslint-plugin-react-refresh: "npm:^0.4.24"
-    globals: "npm:^15.14.0"
-    lucide-react: "npm:^0.561.0"
-    postcss: "npm:^8.5.6"
-    prettier: "npm:^3.7.4"
-    react: "npm:^19.2.3"
-    react-dom: "npm:^19.2.3"
-    sass: "npm:^1.96.0"
-    stylelint: "npm:^16.26.1"
-    stylelint-config-standard: "npm:^39.0.1"
-    stylelint-config-standard-scss: "npm:^16.0.0"
-    stylelint-order: "npm:^7.0.0"
-    tailwind-merge: "npm:^3.4.0"
-    tailwindcss: "npm:^4.1.18"
-    typescript: "npm:~5.9.3"
-    vite: "npm:^7.2.7"
-  languageName: unknown
-  linkType: soft
 
 "type-check@npm:^0.4.0, type-check@npm:~0.4.0":
   version: 0.4.0
