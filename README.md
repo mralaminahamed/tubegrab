@@ -11,7 +11,7 @@
   </p>
 
 <p align="center">
-  <img alt="TubeGrab" src="https://img.shields.io/badge/TubeGrab-v1.0.0-red?style=for-the-badge&logo=youtube" />
+  <img alt="TubeGrab" src="https://img.shields.io/badge/TubeGrab-v1.0.1-red?style=for-the-badge&logo=youtube" />
   <img alt="Tauri" src="https://img.shields.io/badge/Tauri-2.0-24C8DB?style=for-the-badge&logo=tauri" />
   <img alt="React" src="https://img.shields.io/badge/React-19.2.3-61DAFB?style=for-the-badge&logo=react" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.9.3-3178C6?style=for-the-badge&logo=typescript" />
