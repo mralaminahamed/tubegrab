@@ -15,12 +15,14 @@ interface SidebarProps {
   downloadHistory: DownloadHistoryItem[];
   onHistoryItemClick?: (item: DownloadHistoryItem) => void;
   onClearHistory?: () => void;
+  onOpenDownloadsFolder?: () => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
   downloadHistory,
   onHistoryItemClick,
   onClearHistory,
+  onOpenDownloadsFolder,
 }) => {
   const [isHistoryExpanded, setIsHistoryExpanded] = useState(true);
 
@@ -169,9 +171,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             variant="ghost"
             size="sm"
             className="w-full justify-start h-8 px-3"
-            onClick={() => {
-              // Open downloads folder
-            }}
+            onClick={onOpenDownloadsFolder}
           >
             <FolderIcon className="w-4 h-4 mr-2" />
             Open Downloads

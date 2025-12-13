@@ -415,8 +415,23 @@ function App() {
       <div className="flex flex-1 overflow-hidden">
         <Sidebar
           downloadHistory={downloadHistory}
-          onHistoryItemClick={() => {}}
+          onHistoryItemClick={item => {
+            // Handle history item click - could show details or re-download
+            // For now, copy the URL to clipboard for re-download
+            if (item.url) {
+              navigator.clipboard.writeText(item.url).catch(() => {
+                // Silently handle clipboard errors
+              });
+            }
+          }}
           onClearHistory={handleClearHistory}
+          onOpenDownloadsFolder={async () => {
+            try {
+              await YoutubeService.selectDownloadFolder();
+            } catch (err) {
+              // Silently handle folder selection errors
+            }
+          }}
         />
 
         <div className="flex-1 flex flex-col overflow-hidden">
