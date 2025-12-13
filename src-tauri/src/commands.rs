@@ -49,6 +49,7 @@ pub struct DownloadProgress {
 #[derive(Serialize, Deserialize, Clone)]
 #[serde(rename_all = "lowercase")]
 pub enum DownloadStatus {
+    Idle,
     Downloading,
     Converting,
     Completed,
@@ -106,11 +107,12 @@ pub async fn get_video_info(url: &str) -> Result<VideoInfo, String> {
         uploader: video_info["uploader"].as_str().unwrap_or("").to_string(),
         view_count: video_info["view_count"].as_u64(),
         upload_date: video_info["upload_date"].as_str().map(|s| s.to_string()),
+        description: video_info["description"].as_str().map(|s| s.to_string()),
     })
 }
 
 #[tauri::command]
-pub async fn download_video(
+pub fn download_video(
     options: DownloadOptions,
     state: State<'_, AppState>,
 ) -> Result<(), String> {
@@ -118,7 +120,7 @@ pub async fn download_video(
     {
         let mut progress = state.download_progress.lock().unwrap();
         *progress = Some(DownloadProgress {
-            status: "downloading".to_string(),
+            status: DownloadStatus::Downloading,
             progress: 0.0,
             speed: None,
             eta: None,
@@ -126,7 +128,8 @@ pub async fn download_video(
         });
     }
 
-    // Build yt-dlp command
+    // For now, execute synchronously
+    // TODO: Implement proper async downloading with progress updates
     let mut cmd = Command::new("yt-dlp");
     cmd.arg("-f").arg(&options.format_id);
 
@@ -136,36 +139,33 @@ pub async fn download_video(
         cmd.arg("-o").arg(format!("{}/%(title)s.%(ext)s", options.output_path));
     }
 
-    cmd.arg("--progress-template")
-        .arg("%(progress._percent_str)s|%(progress._speed_str)s|%(progress._eta_str)s")
-        .arg(&options.url);
+    cmd.arg(&options.url);
 
-    // Execute download
     let output = cmd.output()
         .map_err(|e| format!("Failed to start download: {}", e))?;
 
     if output.status.success() {
         let mut progress = state.download_progress.lock().unwrap();
         *progress = Some(DownloadProgress {
-            status: "completed".to_string(),
+            status: DownloadStatus::Completed,
             progress: 100.0,
             speed: None,
             eta: None,
             error: None,
         });
-        Ok(())
     } else {
         let stderr = String::from_utf8_lossy(&output.stderr);
         let mut progress = state.download_progress.lock().unwrap();
         *progress = Some(DownloadProgress {
-            status: "error".to_string(),
+            status: DownloadStatus::Error,
             progress: 0.0,
             speed: None,
             eta: None,
             error: Some(stderr.to_string()),
         });
-        Err(format!("Download failed: {}", stderr))
     }
+
+    Ok(())
 }
 
 #[tauri::command]
@@ -174,7 +174,7 @@ pub async fn get_download_progress(state: State<'_, AppState>) -> Result<Downloa
     match &*progress {
         Some(p) => Ok(p.clone()),
         None => Ok(DownloadProgress {
-            status: "idle".to_string(),
+            status: DownloadStatus::Idle,
             progress: 0.0,
             speed: None,
             eta: None,
@@ -187,7 +187,7 @@ pub async fn get_download_progress(state: State<'_, AppState>) -> Result<Downloa
 pub async fn cancel_download(state: State<'_, AppState>) -> Result<(), String> {
     let mut progress = state.download_progress.lock().unwrap();
     *progress = Some(DownloadProgress {
-        status: "cancelled".to_string(),
+        status: DownloadStatus::Cancelled,
         progress: 0.0,
         speed: None,
         eta: None,
@@ -197,8 +197,8 @@ pub async fn cancel_download(state: State<'_, AppState>) -> Result<(), String> {
 }
 
 #[tauri::command]
-pub async fn select_download_folder() -> Result<String, String> {
-    // This would typically open a folder picker dialog
+pub async fn select_download_folder(_app: tauri::AppHandle) -> Result<String, String> {
     // For now, return a default path
+    // TODO: Implement proper folder picker
     Ok("~/Downloads".to_string())
 }
