@@ -11,6 +11,7 @@ import {
   Settings,
   Download,
   AlertTriangle,
+  AlertCircle,
   XCircle,
   Info,
   RefreshCw,
@@ -24,6 +25,14 @@ import {
   Music,
   Monitor,
   Headphones,
+  ChevronDown,
+  ChevronRight,
+  Minus,
+  Maximize,
+  Trash2,
+  Keyboard,
+  Github,
+  ExternalLink,
 } from 'lucide-react';
 
 // Re-export all icons
@@ -37,6 +46,7 @@ export {
   Settings,
   Download,
   AlertTriangle,
+  AlertCircle,
   XCircle,
   Info,
   RefreshCw,
@@ -50,6 +60,14 @@ export {
   Music,
   Monitor,
   Headphones,
+  ChevronDown,
+  ChevronRight,
+  Minus,
+  Maximize,
+  Trash2,
+  Keyboard,
+  Github,
+  ExternalLink,
 };
 
 // Alias some icons for backward compatibility
@@ -62,6 +80,7 @@ export const UploadIcon = Upload;
 export const SettingsIcon = Settings;
 export const DownloadIcon = Download;
 export const AlertIcon = AlertTriangle;
+export const AlertCircleIcon = AlertCircle;
 export const CancelIcon = XCircle;
 export const InfoIcon = Info;
 export const RefreshIcon = RefreshCw;
@@ -75,6 +94,14 @@ export const TargetIcon = Target;
 export const MusicIcon = Music;
 export const MonitorIcon = Monitor;
 export const AudioIcon = Headphones;
+export const ChevronDownIcon = ChevronDown;
+export const ChevronRightIcon = ChevronRight;
+export const MinusIcon = Minus;
+export const MaximizeIcon = Maximize;
+export const TrashIcon = Trash2;
+export const KeyboardIcon = Keyboard;
+export const GithubIcon = Github;
+export const ExternalLinkIcon = ExternalLink;
 export const CalendarIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
   <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
