@@ -16,6 +16,7 @@ pub fn run() {
             commands::get_video_info,
             commands::get_playlist_info,
             commands::is_playlist_url,
+            commands::download_playlist_videos,
             commands::download_video,
             commands::get_download_progress,
             commands::cancel_download,

@@ -86,6 +86,24 @@ function App() {
     }
   };
 
+  const handleDownloadAllFromPlaylist = async (playlistUrl: string) => {
+    try {
+      setDownloadProgress({
+        status: 'downloading',
+        progress: 0,
+        speed: undefined,
+        eta: undefined,
+        error: undefined,
+      });
+
+      await YoutubeService.downloadPlaylistVideos(playlistUrl, downloadPath);
+      monitorDownloadProgress();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+      setDownloadProgress(null);
+    }
+  };
+
   const handleError = (errorMsg: string) => {
     setError(errorMsg);
     setVideoInfo(null);
@@ -242,6 +260,7 @@ function App() {
             <PlaylistDisplay
               playlistInfo={playlistInfo}
               onVideoSelect={handlePlaylistVideoSelect}
+              onDownloadAll={handleDownloadAllFromPlaylist}
               selectedVideoIds={[]}
             />
           )}

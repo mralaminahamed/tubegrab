@@ -8,12 +8,14 @@ import { PlayIcon, UserIcon, ClockIcon, CheckCircleIcon } from './ui/icons';
 interface PlaylistDisplayProps {
   playlistInfo: PlaylistInfo;
   onVideoSelect: (video: PlaylistVideo) => void;
+  onDownloadAll: (playlistUrl: string) => void;
   selectedVideoIds: string[];
 }
 
 export const PlaylistDisplay: React.FC<PlaylistDisplayProps> = ({
   playlistInfo,
   onVideoSelect,
+  onDownloadAll,
   selectedVideoIds,
 }) => {
   const [selectedVideos, setSelectedVideos] = useState<string[]>(selectedVideoIds);
@@ -139,7 +141,18 @@ export const PlaylistDisplay: React.FC<PlaylistDisplayProps> = ({
           </div>
         </div>
 
-        <div className="flex justify-center pt-4">
+        <div className="flex justify-center gap-4 pt-4">
+          <Button
+            onClick={() =>
+              onDownloadAll(`https://www.youtube.com/playlist?list=${playlistInfo.id}`)
+            }
+            size="lg"
+            className="px-8 py-3 text-lg font-semibold bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
+          >
+            <span className="mr-3 text-xl">📥</span>
+            Download All Videos ({playlistInfo.video_count})
+          </Button>
+
           <Button
             onClick={handleDownloadSelected}
             disabled={selectedVideos.length === 0}

@@ -1,13 +1,25 @@
 import { invoke } from '@tauri-apps/api/core';
-import { VideoInfo, DownloadOptions, DownloadProgress, AppSettings } from '../types';
+import { VideoInfo, PlaylistInfo, DownloadOptions, DownloadProgress, AppSettings } from '../types';
 
 export class YoutubeService {
   static async getVideoInfo(url: string): Promise<VideoInfo> {
     return await invoke('get_video_info', { url });
   }
 
+  static async getPlaylistInfo(url: string): Promise<PlaylistInfo> {
+    return await invoke('get_playlist_info', { url });
+  }
+
+  static async isPlaylistUrl(url: string): Promise<boolean> {
+    return await invoke('is_playlist_url', { url });
+  }
+
   static async downloadVideo(options: DownloadOptions): Promise<void> {
     return await invoke('download_video', { options });
+  }
+
+  static async downloadPlaylistVideos(playlistUrl: string, outputPath: string): Promise<void> {
+    return await invoke('download_playlist_videos', { playlistUrl, outputPath });
   }
 
   static async getDownloadProgress(): Promise<DownloadProgress> {

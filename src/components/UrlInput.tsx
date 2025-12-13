@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { invoke, isTauri } from '@tauri-apps/api/core';
+import { isTauri } from '@tauri-apps/api/core';
 import { VideoInfo, PlaylistInfo } from '../types';
+import { YoutubeService } from '../services/youtubeService';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { XIcon, UploadIcon, LoadingIcon, DownloadIcon, InfoIcon } from './ui/icons';
@@ -86,14 +87,14 @@ export const UrlInput: React.FC<UrlInputProps> = ({ onVideoInfo, onPlaylistInfo,
     setLoading(true);
     try {
       // Check if it's a playlist URL
-      const isPlaylist: boolean = await invoke('is_playlist_url', { url: youtubeUrl });
+      const isPlaylist: boolean = await YoutubeService.isPlaylistUrl(youtubeUrl);
 
       if (isPlaylist) {
-        const playlistInfo: PlaylistInfo = await invoke('get_playlist_info', { url: youtubeUrl });
+        const playlistInfo: PlaylistInfo = await YoutubeService.getPlaylistInfo(youtubeUrl);
         onPlaylistInfo(playlistInfo);
         setUrl(''); // Clear input on success
       } else {
-        const videoInfo: VideoInfo = await invoke('get_video_info', { url: youtubeUrl });
+        const videoInfo: VideoInfo = await YoutubeService.getVideoInfo(youtubeUrl);
         onVideoInfo(videoInfo);
         setUrl(''); // Clear input on success
       }

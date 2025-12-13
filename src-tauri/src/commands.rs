@@ -225,6 +225,58 @@ pub async fn get_playlist_info(url: &str) -> Result<PlaylistInfo, String> {
 }
 
 #[tauri::command]
+pub fn download_playlist_videos(
+    playlist_url: &str,
+    output_path: &str,
+    state: State<'_, AppState>,
+) -> Result<(), String> {
+    // Reset progress for batch download
+    {
+        let mut progress = state.download_progress.lock().unwrap();
+        *progress = Some(DownloadProgress {
+            status: DownloadStatus::Downloading,
+            progress: 0.0,
+            speed: None,
+            eta: None,
+            error: None,
+        });
+    }
+
+    // Use yt-dlp to download all videos from playlist
+    let mut cmd = Command::new("yt-dlp");
+    cmd.arg("-o").arg(format!("{}/%(title)s.%(ext)s", output_path));
+    cmd.arg("--yes-playlist"); // Download all videos in playlist
+    cmd.arg(playlist_url);
+
+    let output = cmd.output()
+        .map_err(|e| format!("Failed to start playlist download: {}", e))?;
+
+    if output.status.success() {
+        let mut progress = state.download_progress.lock().unwrap();
+        *progress = Some(DownloadProgress {
+            status: DownloadStatus::Completed,
+            progress: 100.0,
+            speed: None,
+            eta: None,
+            error: None,
+        });
+    } else {
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        let mut progress = state.download_progress.lock().unwrap();
+        *progress = Some(DownloadProgress {
+            status: DownloadStatus::Error,
+            progress: 0.0,
+            speed: None,
+            eta: None,
+            error: Some(stderr.to_string()),
+        });
+        return Err(format!("Playlist download failed: {}", stderr));
+    }
+
+    Ok(())
+}
+
+#[tauri::command]
 pub fn is_playlist_url(url: &str) -> bool {
     url.contains("list=") && (url.contains("youtube.com") || url.contains("youtu.be"))
 }
