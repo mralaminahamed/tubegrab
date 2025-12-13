@@ -20,6 +20,10 @@ import {
   Folder,
   BarChart3,
   ArrowUpDown,
+  Target,
+  Music,
+  Monitor,
+  Headphones,
 } from 'lucide-react';
 
 // Re-export all icons
@@ -42,6 +46,10 @@ export {
   Folder,
   BarChart3,
   ArrowUpDown,
+  Target,
+  Music,
+  Monitor,
+  Headphones,
 };
 
 // Alias some icons for backward compatibility
@@ -63,6 +71,10 @@ export const CheckCircleIcon = CheckCircle;
 export const FolderIcon = Folder;
 export const QualityIcon = BarChart3;
 export const ConvertIcon = ArrowUpDown;
+export const TargetIcon = Target;
+export const MusicIcon = Music;
+export const MonitorIcon = Monitor;
+export const AudioIcon = Headphones;
 export const CalendarIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
   <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>

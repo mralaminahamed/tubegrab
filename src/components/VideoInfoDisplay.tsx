@@ -6,6 +6,7 @@ import { Badge } from './ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { formatDuration, formatFileSize } from '../utils/helpers';
 import { cn } from '../lib/utils';
+import { TargetIcon, AudioIcon, MonitorIcon } from '../components/ui/icons';
 import { UserIcon, EyeIcon, CheckIcon } from './ui/icons';
 
 interface VideoInfoDisplayProps {
@@ -140,7 +141,22 @@ export const VideoInfoDisplay: React.FC<VideoInfoDisplayProps> = ({
                       : 'hover:bg-slate-100 dark:hover:bg-slate-700'
                   )}
                 >
-                  {preset === 'all' ? '🎯 All' : preset === 'audio' ? '🎵 Audio' : `📺 ${preset}`}
+                  {preset === 'all' ? (
+                    <>
+                      <TargetIcon className="w-4 h-4 mr-1" />
+                      All
+                    </>
+                  ) : preset === 'audio' ? (
+                    <>
+                      <AudioIcon className="w-4 h-4 mr-1" />
+                      Audio
+                    </>
+                  ) : (
+                    <>
+                      <MonitorIcon className="w-4 h-4 mr-1" />
+                      {preset}
+                    </>
+                  )}
                 </Button>
               ))}
             </div>
