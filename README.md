@@ -128,8 +128,8 @@ sudo dnf install webkit2gtk4.0-devel libappindicator-gtk3-devel librsvg2-devel p
 ### **1. Clone the Repository**
 
 ```bash
-git clone https://github.com/mralaminahamed/youtube-video-downloader.git
-cd youtube-video-downloader
+git clone https://github.com/mralaminahamed/tubegrab.git
+cd tubegrab
 ```
 
 ### **2. Install Dependencies**
@@ -325,8 +325,8 @@ We welcome contributions! Please follow these steps:
 ### **1. Fork the Repository**
 
 ```bash
-git clone https://github.com/mralaminahamed/youtube-video-downloader.git
-cd youtube-video-downloader
+git clone https://github.com/mralaminahamed/tubegrab.git
+cd tubegrab
 ```
 
 ### **2. Create a Feature Branch**

@@ -511,7 +511,7 @@ pub async fn select_download_folder(_app: tauri::AppHandle) -> Result<String, St
 fn get_settings_path() -> Result<PathBuf, String> {
     let mut path = dirs::data_dir()
         .ok_or("Could not find data directory")?;
-    path.push("youtube-video-downloader");
+    path.push("tubegrab");
     fs::create_dir_all(&path).map_err(|e| format!("Failed to create settings directory: {}", e))?;
     path.push("settings.json");
     Ok(path)
