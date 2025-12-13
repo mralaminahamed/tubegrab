@@ -11,11 +11,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/mralaminahamed/youtube-video-downloader.git"
+    "url": "https://github.com/mralaminahamed/tubegrab.git"
   },
-  "homepage": "https://github.com/mralaminahamed/youtube-video-downloader#readme",
+  "homepage": "https://github.com/mralaminahamed/tubegrab#readme",
   "bugs": {
-    "url": "https://github.com/mralaminahamed/youtube-video-downloader/issues"
+    "url": "https://github.com/mralaminahamed/tubegrab/issues"
   },
   "keywords": [
     "youtube",
