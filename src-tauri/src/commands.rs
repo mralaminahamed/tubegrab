@@ -1,6 +1,8 @@
 use serde::{Deserialize, Serialize};
 use std::process::Command;
 use std::sync::Mutex;
+use std::fs;
+use std::path::PathBuf;
 use tauri::State;
 
 // Helper function to generate YouTube thumbnail URL
@@ -82,6 +84,13 @@ pub enum DownloadStatus {
     Completed,
     Error,
     Cancelled,
+}
+
+#[derive(Serialize, Deserialize, Clone)]
+pub struct AppSettings {
+    pub download_path: String,
+    pub preferred_quality: String,
+    pub auto_convert: bool,
 }
 
 pub struct AppState {
@@ -368,7 +377,75 @@ pub async fn cancel_download(state: State<'_, AppState>) -> Result<(), String> {
 
 #[tauri::command]
 pub async fn select_download_folder(_app: tauri::AppHandle) -> Result<String, String> {
-    // For now, return a default path
-    // TODO: Implement proper folder picker
-    Ok("~/Downloads".to_string())
+    // Try to get the user's download directory
+    #[cfg(target_os = "windows")]
+    {
+        use std::env;
+        if let Ok(home) = env::var("USERPROFILE") {
+            return Ok(format!("{}\\Downloads", home));
+        }
+    }
+
+    #[cfg(target_os = "macos")]
+    {
+        use std::env;
+        if let Ok(home) = env::var("HOME") {
+            return Ok(format!("{}/Downloads", home));
+        }
+    }
+
+    #[cfg(target_os = "linux")]
+    {
+        use std::env;
+        if let Ok(home) = env::var("HOME") {
+            return Ok(format!("{}/Downloads", home));
+        }
+    }
+
+    // Fallback to home directory
+    use std::env;
+    if let Ok(home) = env::var("HOME") {
+        Ok(format!("{}/Downloads", home))
+    } else {
+        Ok("./Downloads".to_string())
+    }
+}
+
+fn get_settings_path() -> Result<PathBuf, String> {
+    let mut path = dirs::data_dir()
+        .ok_or("Could not find data directory")?;
+    path.push("youtube-video-downloader");
+    fs::create_dir_all(&path).map_err(|e| format!("Failed to create settings directory: {}", e))?;
+    path.push("settings.json");
+    Ok(path)
+}
+
+#[tauri::command]
+pub async fn get_app_settings() -> Result<AppSettings, String> {
+    let path = get_settings_path()?;
+
+    if path.exists() {
+        let content = fs::read_to_string(&path)
+            .map_err(|e| format!("Failed to read settings: {}", e))?;
+        let settings: AppSettings = serde_json::from_str(&content)
+            .map_err(|e| format!("Failed to parse settings: {}", e))?;
+        Ok(settings)
+    } else {
+        // Return default settings
+        Ok(AppSettings {
+            download_path: "~/Downloads".to_string(),
+            preferred_quality: "best".to_string(),
+            auto_convert: false,
+        })
+    }
+}
+
+#[tauri::command]
+pub async fn save_app_settings(settings: AppSettings) -> Result<(), String> {
+    let path = get_settings_path()?;
+    let content = serde_json::to_string_pretty(&settings)
+        .map_err(|e| format!("Failed to serialize settings: {}", e))?;
+    fs::write(&path, content)
+        .map_err(|e| format!("Failed to write settings: {}", e))?;
+    Ok(())
 }

@@ -20,7 +20,9 @@ pub fn run() {
             commands::download_video,
             commands::get_download_progress,
             commands::cancel_download,
-            commands::select_download_folder
+            commands::select_download_folder,
+            commands::get_app_settings,
+            commands::save_app_settings
         ])
         .setup(|app| {
             #[cfg(desktop)]
