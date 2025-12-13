@@ -1,6 +1,14 @@
 # 🎥 TubeGrab
 
-A modern, cross-platform desktop application for downloading YouTube videos with a beautiful glassmorphism UI. Built with Tauri 2.0, React 19, TypeScript, and Tailwind CSS 4.0.
+<div align="center">
+  <img src="app-icon.svg" alt="TubeGrab Logo" width="120" height="120" />
+  <br />
+  <strong>A modern, cross-platform desktop application for downloading YouTube videos with a beautiful glassmorphism UI.</strong>
+  <br />
+  Built with Tauri 2.0, React 19, TypeScript, and Tailwind CSS 4.0.
+</div>
+
+<div align="center">
 
 ![TubeGrab](https://img.shields.io/badge/TubeGrab-v1.0.0-red?style=for-the-badge&logo=youtube)
 ![Tauri](https://img.shields.io/badge/Tauri-2.0-24C8DB?style=for-the-badge&logo=tauri)
@@ -8,6 +16,21 @@ A modern, cross-platform desktop application for downloading YouTube videos with
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8.3-3178C6?style=for-the-badge&logo=typescript)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0.0-38B2AC?style=for-the-badge&logo=tailwind-css)
 ![Build](https://img.shields.io/badge/Build-Passing-green?style=for-the-badge&logo=github)
+
+</div>
+![Tauri](https://img.shields.io/badge/Tauri-2.0-24C8DB?style=for-the-badge&logo=tauri)
+![React](https://img.shields.io/badge/React-19.1.0-61DAFB?style=for-the-badge&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8.3-3178C6?style=for-the-badge&logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0.0-38B2AC?style=for-the-badge&logo=tailwind-css)
+![Build](https://img.shields.io/badge/Build-Passing-green?style=for-the-badge&logo=github)
+
+## 📚 Documentation
+
+- **[User Guide](docs/users/guide.md)** - Complete usage instructions
+- **[Developer Docs](docs/developers/)** - Technical documentation
+- **[Setup Guide](docs/getting-started/setup.md)** - Development environment
+- **[Contributing](docs/CONTRIBUTING.md)** - How to contribute
+- **[Troubleshooting](docs/users/troubleshooting.md)** - Common issues
 
 ## ✨ Features
 
@@ -165,10 +188,12 @@ yarn tauri:build --bundles all
 
 ## 📖 Usage
 
-### **Basic Download**
+For complete usage instructions, see our comprehensive **[User Guide](docs/users/guide.md)**.
+
+### **Quick Start**
 
 1. **Launch the application**
-2. **Paste a YouTube URL** or drag it into the input field\*\*
+2. **Paste a YouTube URL** or drag it into the input field
 3. **Automatic Detection**:
    - **Playlist URLs** (containing `list=`): Shows playlist with "Download All Videos" option
    - **Single Video URLs**: Shows video info with quality selection
@@ -178,77 +203,39 @@ yarn tauri:build --bundles all
 5. **Choose output location** (optional)
 6. **Monitor progress** in real-time
 
+### **Supported Content**
+
+- **Single Videos**: All YouTube video formats and qualities
+- **Playlists**: Full playlist support with selective downloads
+- **Audio Extraction**: High-quality audio downloads
+- **Live Streams**: Download live stream recordings
+
 ### **Advanced Features**
-
-#### **Supported YouTube URL Formats**
-
-The application automatically detects and handles different types of YouTube URLs:
-
-##### **🎵 Playlist Downloads (Download All Videos)**
-
-```bash
-# Dedicated Playlist URLs
-https://www.youtube.com/playlist?list=PLUsN1_MYZboluwBd3m-sWUUVoDp6AaP0a
-
-# Video URLs with Playlist Parameters (Auto-detected as playlists)
-https://www.youtube.com/watch?v=fXkh3VufNe8&list=RDURqm9IrHX-A&index=5
-https://youtu.be/dQw4w9WgXcQ&list=PLrAXtmRdnEQy8W9z9fGj8XWJ5XWJ5XWJ5
-```
-
-##### **🎬 Single Video Downloads**
-
-```bash
-# Standard YouTube Watch URLs
-https://www.youtube.com/watch?v=dQw4w9WgXcQ
-https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=30s
-
-# YouTube Shorts
-https://www.youtube.com/shorts/dQw4w9WgXcQ
-
-# YouTube Live Streams
-https://www.youtube.com/live/dQw4w9WgXcQ
-
-# Embed URLs
-https://www.youtube.com/embed/dQw4w9WgXcQ
-
-# Shortened youtu.be URLs
-https://youtu.be/dQw4w9WgXcQ
-```
 
 #### **Format Selection**
 
 - **Video + Audio**: Combined formats (MP4, WebM)
-- **Audio Only**: High-quality audio extraction (M4A)
+- **Audio Only**: High-quality audio extraction (M4A, MP3)
 - **Quality Options**: 4K, 1080p, 720p, 480p, SD
 
-### **Keyboard Shortcuts**
+#### **Keyboard Shortcuts**
 
 - `Ctrl+V` / `Cmd+V` - Paste URL
 - `Enter` - Start download
-- `Escape` - Cancel download
+- `Escape` - Cancel current operation
+- `Ctrl+,` / `Cmd+,` - Open settings
+
+📖 **[Complete User Guide](docs/users/guide.md)** | ❓ **[FAQ](docs/users/faq.md)** | 🔧 **[Troubleshooting](docs/users/troubleshooting.md)**
 
 ## 🏗️ Development
 
-### **Project Structure**
+For complete development documentation, see our **[Developer Guide](docs/developers/)**.
 
-```
-src/
-├── assets/           # Static assets
-├── components/       # React components
-│   ├── ui/          # shadcn/ui components
-│   ├── UrlInput.tsx
-│   ├── VideoInfoDisplay.tsx
-│   └── DownloadProgressBar.tsx
-├── lib/             # Utility functions
-├── services/        # API services
-├── types/           # TypeScript definitions
-└── utils/           # Helper functions
+### **Quick Development Setup**
 
-src-tauri/
-├── src/             # Rust backend code
-├── Cargo.toml       # Rust dependencies
-└── tauri.conf.json  # Tauri configuration
-```
+1. **Environment Setup**: Follow our **[Setup Guide](docs/getting-started/setup.md)**
+2. **Architecture Overview**: Read the **[Architecture Guide](docs/getting-started/architecture.md)**
+3. **Start Developing**: Check the **[Developer Index](docs/developers/index.md)**
 
 ### **Available Scripts**
 
@@ -274,22 +261,13 @@ yarn tauri:build      # Build native application
 yarn preview          # Preview production build
 ```
 
-### **Code Quality**
+### **Technology Stack**
 
-This project uses strict code quality standards:
+- **Frontend**: React 19, TypeScript, Tailwind CSS, shadcn/ui
+- **Backend**: Tauri 2.0, Rust, yt-dlp
+- **Quality**: ESLint, Prettier, Stylelint, TypeScript
 
-- **ESLint**: JavaScript/TypeScript linting
-- **Stylelint**: CSS/SCSS linting with SCSS support
-- **Prettier**: Code formatting
-- **TypeScript**: Strict type checking
-- **Husky**: Git hooks for quality checks
-
-### **Adding New Features**
-
-1. **Frontend**: Add components in `src/components/`
-2. **Backend**: Add commands in `src-tauri/src/commands.rs`
-3. **Types**: Define interfaces in `src/types/`
-4. **Styling**: Use Tailwind utilities (no custom CSS)
+📚 **[Complete Developer Documentation](docs/developers/)** | 🚀 **[Setup Guide](docs/getting-started/setup.md)** | 🏛️ **[Architecture](docs/getting-started/architecture.md)**
 
 ## 📦 Building & Deployment
 
@@ -416,41 +394,14 @@ After GitHub Actions completes:
 
 ## 🤝 Contributing
 
-We welcome contributions! Please follow these steps:
+We welcome contributions! Please see our **[Contributing Guide](docs/CONTRIBUTING.md)** for detailed instructions.
 
-### **1. Fork the Repository**
+### **Quick Start for Contributors**
 
-```bash
-git clone https://github.com/mralaminahamed/tubegrab.git
-cd tubegrab
-```
-
-### **2. Create a Feature Branch**
-
-```bash
-git checkout -b feature/amazing-feature
-```
-
-### **3. Make Changes**
-
-- Follow the existing code style
-- Add tests for new features
-- Update documentation as needed
-- Ensure all checks pass: `yarn check`
-
-### **4. Commit Changes**
-
-```bash
-git add .
-git commit -m "Add amazing feature"
-```
-
-### **5. Push and Create PR**
-
-```bash
-git push origin feature/amazing-feature
-# Create Pull Request on GitHub
-```
+1. **Read the Guide**: **[Contributing Guide](docs/CONTRIBUTING.md)**
+2. **Setup Environment**: **[Setup Guide](docs/getting-started/setup.md)**
+3. **Follow Guidelines**: Check our **[Code of Conduct](docs/code_of_conduct.md)**
+4. **Submit PR**: Use our detailed contribution process
 
 ### **Development Guidelines**
 
@@ -459,6 +410,8 @@ git push origin feature/amazing-feature
 - **Styling**: Tailwind utilities only (no custom CSS)
 - **Commits**: Use conventional commit format
 - **Tests**: Add tests for new functionality
+
+📋 **[Contributing Guide](docs/CONTRIBUTING.md)** | 🤝 **[Code of Conduct](docs/code_of_conduct.md)** | 🚀 **[Release Process](docs/release_process.md)**
 
 ## 📄 License
 
@@ -475,10 +428,30 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 If you encounter any issues or have questions:
 
-1. **Check the Issues** on GitHub
-2. **Read the Documentation** in this README
-3. **Create an Issue** with detailed information
-4. **Join the Discussion** for community support
+### **User Support**
+
+- 📖 **[User Guide](docs/users/guide.md)** - Complete usage instructions
+- ❓ **[FAQ](docs/users/faq.md)** - Frequently asked questions
+- 🔧 **[Troubleshooting](docs/users/troubleshooting.md)** - Common issues and solutions
+
+### **Developer Support**
+
+- 📚 **[Developer Docs](docs/developers/)** - Technical documentation
+- 🚀 **[Setup Guide](docs/getting-started/setup.md)** - Development environment
+- 🏛️ **[Architecture](docs/getting-started/architecture.md)** - System design
+
+### **Community**
+
+- 🐛 **[GitHub Issues](https://github.com/mralaminahamed/tubegrab/issues)** - Bug reports and feature requests
+- 💬 **[GitHub Discussions](https://github.com/mralaminahamed/tubegrab/discussions)** - Community support
+- 📋 **[Contributing](docs/CONTRIBUTING.md)** - How to contribute
+
+### **Getting Help**
+
+1. **Check Documentation** - Search our comprehensive docs first
+2. **Search Issues** - Look for existing solutions
+3. **Create Issue** - Provide detailed information for new problems
+4. **Community Discussion** - Ask the community for help
 
 ## 🔄 Changelog
 
