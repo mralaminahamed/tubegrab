@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect } from 'react';
 import { UrlInput } from './components/UrlInput';
 import { VideoInfoDisplay } from './components/VideoInfoDisplay';
 import { DownloadProgressBar } from './components/DownloadProgressBar';
@@ -69,8 +69,17 @@ function App() {
     if (!videoInfo || !selectedFormat) return;
 
     try {
+      // Initialize progress to show download has started
+      setDownloadProgress({
+        status: 'downloading',
+        progress: 0,
+        speed: undefined,
+        eta: undefined,
+        error: undefined,
+      });
+
       const options = {
-        url: videoInfo.id,
+        url: `https://youtu.be/${videoInfo.id}`,
         format_id: selectedFormat,
         output_path: downloadPath,
       };
@@ -79,6 +88,7 @@ function App() {
       monitorDownloadProgress();
     } catch (err) {
       setError(err as string);
+      setDownloadProgress(null); // Clear progress on error
       addToHistory(videoInfo.title, videoInfo.id, 'failed');
     }
   };
@@ -103,7 +113,7 @@ function App() {
         }
       } catch (err) {
         clearInterval(interval);
-      setError(err instanceof Error ? err.message : String(err));
+        setError(err instanceof Error ? err.message : String(err));
       }
     }, 1000);
   };

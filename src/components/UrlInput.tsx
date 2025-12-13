@@ -1,5 +1,5 @@
-import React, { useState, useRef } from 'react';
-import { invoke } from '@tauri-apps/api/core';
+import React, { useState, useRef, useEffect } from 'react';
+import { invoke, isTauri } from '@tauri-apps/api/core';
 import { VideoInfo } from '../types';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
@@ -15,14 +15,43 @@ export const UrlInput: React.FC<UrlInputProps> = ({ onVideoInfo, onError }) => {
   const [loading, setLoading] = useState(false);
   const [isDragOver, setIsDragOver] = useState(false);
   const [pasteHighlight, setPasteHighlight] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [isTauriAvailable, setIsTauriAvailable] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  useEffect(() => {
+    // Check if Tauri is available
+    const checkTauri = () => {
+      try {
+        const available = isTauri();
+        setIsTauriAvailable(available);
+        if (!available) {
+          setErrorMessage('This application must be run within the Tauri desktop app');
+        }
+      } catch (error) {
+        setIsTauriAvailable(false);
+        setErrorMessage('Tauri API is not available');
+      }
+    };
+
+    checkTauri();
+  }, []);
+
   const extractUrlFromText = (text: string): string | null => {
-    // YouTube URL patterns
+    // YouTube URL patterns - supports regular videos, shorts, live streams, embeds, and youtu.be
     const patterns = [
-      /(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:[^/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?/\\s]{11})/i,
+      // Standard watch URLs with parameters
       /(?:https?:\/\/)?(?:www\.)?youtube\.com\/watch\?v=([^"&?/\\s]{11})/i,
-      /(?:https?:\/\/)?youtu\.be\/([^"&?/\\s]{11})/i
+      // Shorts URLs
+      /(?:https?:\/\/)?(?:www\.)?youtube\.com\/shorts\/([^"&?/\\s]{11})/i,
+      // Live stream URLs
+      /(?:https?:\/\/)?(?:www\.)?youtube\.com\/live\/([^"&?/\\s]{11})/i,
+      // Embed URLs
+      /(?:https?:\/\/)?(?:www\.)?youtube\.com\/embed\/([^"&?/\\s]{11})/i,
+      // youtu.be URLs
+      /(?:https?:\/\/)?youtu\.be\/([^"&?/\\s]{11})/i,
+      // Fallback pattern for other youtube.com URLs with v= parameter
+      /(?:https?:\/\/)?(?:www\.)?youtube\.com\/.*[?&]v=([^"&?/\\s]{11})/i,
     ];
 
     for (const pattern of patterns) {
@@ -38,6 +67,18 @@ export const UrlInput: React.FC<UrlInputProps> = ({ onVideoInfo, onError }) => {
     const trimmedUrl = inputUrl.trim();
     if (!trimmedUrl) return;
 
+    // Clear any previous messages
+    setErrorMessage(null);
+
+    // Check if Tauri is available
+    if (!isTauriAvailable) {
+      const errorMsg =
+        'Tauri API is not available. Please run this application in the Tauri desktop app.';
+      setErrorMessage(errorMsg);
+      onError(errorMsg);
+      return;
+    }
+
     // Try to extract YouTube URL from text
     const youtubeUrl = extractUrlFromText(trimmedUrl) || trimmedUrl;
 
@@ -46,8 +87,11 @@ export const UrlInput: React.FC<UrlInputProps> = ({ onVideoInfo, onError }) => {
       const videoInfo: VideoInfo = await invoke('get_video_info', { url: youtubeUrl });
       onVideoInfo(videoInfo);
       setUrl(''); // Clear input on success
+      // Video info display is the success feedback - no need for additional message
     } catch (error) {
-      onError(error instanceof Error ? error.message : String(error));
+      const errorMsg = error instanceof Error ? error.message : String(error);
+      setErrorMessage(errorMsg);
+      onError(errorMsg);
     } finally {
       setLoading(false);
     }
@@ -129,12 +173,37 @@ export const UrlInput: React.FC<UrlInputProps> = ({ onVideoInfo, onError }) => {
 
   return (
     <div className="space-y-6">
+      {/* Error Message */}
+      {errorMessage && (
+        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
+          <div className="flex items-start gap-3">
+            <svg
+              className="w-5 h-5 text-red-600 mt-0.5 flex-shrink-0"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+            <div>
+              <h4 className="font-semibold text-red-900 dark:text-red-100 mb-1">Error</h4>
+              <p className="text-sm text-red-800 dark:text-red-200">{errorMessage}</p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* URL Input */}
       <div className="relative">
         <Input
           type="url"
           value={url}
-          onChange={(e) => setUrl(e.target.value)}
+          onChange={e => setUrl(e.target.value)}
           onPaste={handlePaste}
           onKeyDown={handleKeyDown}
           placeholder="https://www.youtube.com/watch?v=..."
@@ -168,13 +237,19 @@ export const UrlInput: React.FC<UrlInputProps> = ({ onVideoInfo, onError }) => {
         onClick={() => fileInputRef.current?.click()}
       >
         <div className="flex flex-col items-center space-y-3">
-          <div className={`w-16 h-16 rounded-full flex items-center justify-center ${
-            isDragOver ? 'bg-blue-500' : 'bg-slate-200 dark:bg-slate-700'
-          } transition-colors`}>
-            <UploadIcon className={`w-8 h-8 ${isDragOver ? 'text-white' : 'text-slate-500 dark:text-slate-400'}`} />
+          <div
+            className={`w-16 h-16 rounded-full flex items-center justify-center ${
+              isDragOver ? 'bg-blue-500' : 'bg-slate-200 dark:bg-slate-700'
+            } transition-colors`}
+          >
+            <UploadIcon
+              className={`w-8 h-8 ${isDragOver ? 'text-white' : 'text-slate-500 dark:text-slate-400'}`}
+            />
           </div>
           <div>
-            <p className={`font-semibold text-lg ${isDragOver ? 'text-blue-700 dark:text-blue-300' : 'text-slate-700 dark:text-slate-300'}`}>
+            <p
+              className={`font-semibold text-lg ${isDragOver ? 'text-blue-700 dark:text-blue-300' : 'text-slate-700 dark:text-slate-300'}`}
+            >
               {isDragOver ? 'Drop your URL here!' : 'Drop YouTube URL or click to browse'}
             </p>
             <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
@@ -194,7 +269,12 @@ export const UrlInput: React.FC<UrlInputProps> = ({ onVideoInfo, onError }) => {
           className="flex-1 py-3"
         >
           <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+            />
           </svg>
           Clear
         </Button>
@@ -211,7 +291,7 @@ export const UrlInput: React.FC<UrlInputProps> = ({ onVideoInfo, onError }) => {
             </>
           ) : (
             <>
-          <DownloadIcon className="w-4 h-4 mr-2" />
+              <DownloadIcon className="w-4 h-4 mr-2" />
               Get Video Info
             </>
           )}
@@ -224,7 +304,7 @@ export const UrlInput: React.FC<UrlInputProps> = ({ onVideoInfo, onError }) => {
         type="file"
         accept=".txt"
         className="hidden"
-        onChange={async (e) => {
+        onChange={async e => {
           const file = e.target.files?.[0];
           if (file) {
             const content = await file.text();
