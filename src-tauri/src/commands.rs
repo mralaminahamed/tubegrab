@@ -145,37 +145,53 @@ pub async fn get_playlist_info(url: &str) -> Result<PlaylistInfo, String> {
     }
 
     let json_str = String::from_utf8_lossy(&output.stdout);
-    let playlist_data: Vec<serde_json::Value> = serde_json::from_str(&json_str)
-        .map_err(|e| format!("Failed to parse playlist info: {}", e))?;
 
-    if playlist_data.is_empty() {
+    // Split by newlines and parse each JSON object
+    let json_lines: Vec<&str> = json_str.trim().split('\n').collect();
+    if json_lines.is_empty() {
         return Err("No videos found in playlist".to_string());
     }
 
-    // Get playlist metadata from the first video
-    let first_video = &playlist_data[0];
-    let playlist_id = first_video["playlist_id"].as_str().unwrap_or("").to_string();
-    let playlist_title = first_video["playlist_title"].as_str().unwrap_or("Unknown Playlist").to_string();
-    let playlist_uploader = first_video["playlist_uploader"].as_str().unwrap_or("").to_string();
+    let mut videos = Vec::new();
+    let mut playlist_id = String::new();
+    let mut playlist_title = String::new();
+    let mut playlist_uploader = String::new();
 
-    // Parse individual videos
-    let videos: Vec<PlaylistVideo> = playlist_data.iter().enumerate().map(|(index, video)| {
+    for line in json_lines {
+        if line.trim().is_empty() {
+            continue;
+        }
+
+        let video: serde_json::Value = serde_json::from_str(line)
+            .map_err(|e| format!("Failed to parse video JSON: {}", e))?;
+
+        // Extract playlist metadata from the first video
+        if videos.is_empty() {
+            playlist_id = video["playlist_id"].as_str().unwrap_or("").to_string();
+            playlist_title = video["playlist_title"].as_str().unwrap_or("Unknown Playlist").to_string();
+            playlist_uploader = video["playlist_uploader"].as_str().unwrap_or("").to_string();
+        }
+
         let video_id = video["id"].as_str().unwrap_or("").to_string();
-        let video_title = video["title"].as_str().unwrap_or(&format!("Video {}", index + 1)).to_string();
+        let video_title = video["title"].as_str().unwrap_or(&format!("Video {}", videos.len() + 1)).to_string();
         let duration = video["duration"].as_u64().unwrap_or(0) as u32;
         let thumbnail = video["thumbnail"].as_str().unwrap_or("").to_string();
         let uploader = video["uploader"].as_str().unwrap_or("").to_string();
         let url = format!("https://www.youtube.com/watch?v={}", video_id);
 
-        PlaylistVideo {
+        videos.push(PlaylistVideo {
             id: video_id,
             title: video_title,
             duration,
             thumbnail,
             uploader,
             url,
-        }
-    }).collect();
+        });
+    }
+
+    if videos.is_empty() {
+        return Err("No videos found in playlist".to_string());
+    }
 
     Ok(PlaylistInfo {
         id: playlist_id,
