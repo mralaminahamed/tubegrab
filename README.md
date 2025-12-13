@@ -399,5 +399,4 @@ If you encounter any issues or have questions:
 
 ---
 
-**Made with ❤️ using Tauri, React, and TypeScript**</content>
-<parameter name="filePath">README.md
+**Made with ❤️ using Tauri, React, and TypeScript**
