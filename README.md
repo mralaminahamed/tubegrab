@@ -1,4 +1,14 @@
-# 🎥 TubeGrab
+<div align="center">
+
+  <img src="app-icon.svg" alt="TubeGrab Logo" width="120" height="120" />
+
+  <h1 style="font-size: 2.5rem; font-weight: bold; margin: 1rem 0; color: #1f2937;">
+    TubeGrab
+  </h1>
+
+  <p style="font-size: 1.25rem; color: #6b7280; margin-bottom: 2rem; max-width: 600px;">
+    A modern, cross-platform desktop application for downloading YouTube videos with a beautiful glassmorphism UI.
+  </p>
 
 <p align="center">
   <img alt="TubeGrab" src="https://img.shields.io/badge/TubeGrab-v1.0.0-red?style=for-the-badge&logo=youtube" />
@@ -11,18 +21,6 @@
   <img alt="License" src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge&logo=opensource" />
   <img alt="Build" src="https://img.shields.io/badge/Build-Passing-green?style=for-the-badge&logo=github" />
 </p>
-
-<div align="center">
-
-  <img src="app-icon.svg" alt="TubeGrab Logo" width="120" height="120" />
-
-  <h1 style="font-size: 2.5rem; font-weight: bold; margin: 1rem 0; color: #1f2937;">
-    TubeGrab
-  </h1>
-
-  <p style="font-size: 1.25rem; color: #6b7280; margin-bottom: 2rem; max-width: 600px;">
-    A modern, cross-platform desktop application for downloading YouTube videos with a beautiful glassmorphism UI.
-  </p>
 
   <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-bottom: 2rem;">
     <a href="#quick-start" style="background: linear-gradient(135deg, #dc2626, #b91c1c); color: white; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 600; transition: transform 0.2s;">

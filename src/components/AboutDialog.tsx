@@ -66,7 +66,7 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({ isOpen, onClose }) => 
 
           <Separator className="my-4" />
           <div className="flex items-center justify-between">
-            <span className="text-sm text-slate-600 dark:text-slate-400">© 2024 TubeGrab</span>
+            <span className="text-sm text-slate-600 dark:text-slate-400">© 2025 TubeGrab</span>
             <Button
               variant="ghost"
               size="sm"
