@@ -279,6 +279,39 @@ function App() {
     }
   };
 
+  const handleDownloadSelectedFromPlaylist = async (videoUrls: string[]) => {
+    if (videoUrls.length === 0) return;
+
+    try {
+      setDownloadProgress({
+        status: 'downloading',
+        progress: 0,
+        speed: undefined,
+        eta: undefined,
+        error: undefined,
+      });
+
+      await YoutubeService.downloadSelectedPlaylistVideos(videoUrls, settings.downloadPath);
+      monitorDownloadProgress();
+
+      // Add to history for each downloaded video
+      // Note: We don't have individual video info here, so we'll add a generic entry
+      await addToHistory(
+        `Downloaded ${videoUrls.length} selected videos`,
+        videoUrls[0],
+        'completed'
+      );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+      setDownloadProgress(null);
+      await addToHistory(
+        `Failed to download ${videoUrls.length} selected videos`,
+        videoUrls[0],
+        'failed'
+      );
+    }
+  };
+
   const handleError = (errorMsg: string) => {
     setError(errorMsg);
     setVideoInfo(null);
@@ -430,6 +463,7 @@ function App() {
                   playlistInfo={playlistInfo}
                   onVideoSelect={handlePlaylistVideoSelect}
                   onDownloadAll={handleDownloadAllFromPlaylist}
+                  onDownloadSelected={handleDownloadSelectedFromPlaylist}
                   selectedVideoIds={[]}
                 />
               )}

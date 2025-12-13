@@ -29,6 +29,13 @@ export class YoutubeService {
     return await invoke('download_playlist_videos', { playlistUrl, outputPath });
   }
 
+  static async downloadSelectedPlaylistVideos(
+    videoUrls: string[],
+    outputPath: string
+  ): Promise<void> {
+    return await invoke('download_selected_playlist_videos', { videoUrls, outputPath });
+  }
+
   static async getDownloadProgress(): Promise<DownloadProgress> {
     return await invoke('get_download_progress');
   }

@@ -10,6 +10,7 @@ interface PlaylistDisplayProps {
   playlistInfo: PlaylistInfo;
   onVideoSelect: (video: PlaylistVideo) => void;
   onDownloadAll: (playlistUrl: string) => void;
+  onDownloadSelected: (videoUrls: string[]) => void;
   selectedVideoIds: string[];
 }
 
@@ -17,19 +18,38 @@ export const PlaylistDisplay: React.FC<PlaylistDisplayProps> = ({
   playlistInfo,
   onVideoSelect,
   onDownloadAll,
+  onDownloadSelected,
   selectedVideoIds,
 }) => {
   const [selectedVideos, setSelectedVideos] = useState<string[]>(selectedVideoIds);
 
   const handleVideoToggle = (videoId: string) => {
-    // Single selection only
-    setSelectedVideos([videoId]);
+    setSelectedVideos(prev =>
+      prev.includes(videoId) ? prev.filter(id => id !== videoId) : [...prev, videoId]
+    );
   };
 
   const handleDownloadSelected = () => {
-    const selectedVideo = playlistInfo.videos.find(v => v.id === selectedVideos[0]);
-    if (selectedVideo) {
-      onVideoSelect(selectedVideo);
+    if (selectedVideos.length === 1) {
+      // Single video selection - download as individual video
+      const selectedVideo = playlistInfo.videos.find(v => v.id === selectedVideos[0]);
+      if (selectedVideo) {
+        onVideoSelect(selectedVideo);
+      }
+    } else if (selectedVideos.length > 1) {
+      // Multiple video selection - download selected videos
+      const selectedUrls = playlistInfo.videos
+        .filter(v => selectedVideos.includes(v.id))
+        .map(v => v.url);
+      onDownloadSelected(selectedUrls);
+    }
+  };
+
+  const handleSelectAll = () => {
+    if (selectedVideos.length === playlistInfo.videos.length) {
+      setSelectedVideos([]);
+    } else {
+      setSelectedVideos(playlistInfo.videos.map(v => v.id));
     }
   };
 
@@ -71,9 +91,14 @@ export const PlaylistDisplay: React.FC<PlaylistDisplayProps> = ({
 
       <CardContent className="space-y-4">
         <div className="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-4">
-          <h4 className="font-semibold text-slate-900 dark:text-slate-100 mb-3">
-            Select a video to download individually:
-          </h4>
+          <div className="flex items-center justify-between mb-3">
+            <h4 className="font-semibold text-slate-900 dark:text-slate-100">
+              Select videos to download:
+            </h4>
+            <Button onClick={handleSelectAll} variant="outline" size="sm" className="text-xs">
+              {selectedVideos.length === playlistInfo.videos.length ? 'Deselect All' : 'Select All'}
+            </Button>
+          </div>
 
           <div className="space-y-3 max-h-96 overflow-y-auto">
             {playlistInfo.videos.map((video, index) => (
@@ -187,7 +212,8 @@ export const PlaylistDisplay: React.FC<PlaylistDisplayProps> = ({
             className="px-8 py-3 text-lg font-semibold bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
           >
             <span className="mr-3 text-xl">🚀</span>
-            Download Selected Video
+            Download Selected{' '}
+            {selectedVideos.length === 1 ? 'Video' : `Videos (${selectedVideos.length})`}
           </Button>
         </div>
       </CardContent>

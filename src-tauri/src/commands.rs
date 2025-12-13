@@ -313,6 +313,65 @@ pub fn download_playlist_videos(
 }
 
 #[tauri::command]
+pub fn download_selected_playlist_videos(
+    video_urls: Vec<String>,
+    output_path: &str,
+    state: State<'_, AppState>,
+) -> Result<(), String> {
+    if video_urls.is_empty() {
+        return Err("No videos selected for download".to_string());
+    }
+
+    // Reset progress for batch download
+    {
+        let mut progress = state.download_progress.lock().unwrap();
+        *progress = Some(DownloadProgress {
+            status: DownloadStatus::Downloading,
+            progress: 0.0,
+            speed: None,
+            eta: None,
+            error: None,
+        });
+    }
+
+    // Use yt-dlp to download selected videos
+    let mut cmd = Command::new("yt-dlp");
+    cmd.arg("-o").arg(format!("{}/%(title)s.%(ext)s", output_path));
+
+    // Add each video URL
+    for url in video_urls {
+        cmd.arg(url);
+    }
+
+    let output = cmd.output()
+        .map_err(|e| format!("Failed to start selected videos download: {}", e))?;
+
+    if output.status.success() {
+        let mut progress = state.download_progress.lock().unwrap();
+        *progress = Some(DownloadProgress {
+            status: DownloadStatus::Completed,
+            progress: 100.0,
+            speed: None,
+            eta: None,
+            error: None,
+        });
+    } else {
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        let mut progress = state.download_progress.lock().unwrap();
+        *progress = Some(DownloadProgress {
+            status: DownloadStatus::Error,
+            progress: 0.0,
+            speed: None,
+            eta: None,
+            error: Some(stderr.to_string()),
+        });
+        return Err(format!("Selected videos download failed: {}", stderr));
+    }
+
+    Ok(())
+}
+
+#[tauri::command]
 pub fn is_playlist_url(url: &str) -> bool {
     url.contains("list=") && (url.contains("youtube.com") || url.contains("youtu.be"))
 }
