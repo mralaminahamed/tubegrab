@@ -1,16 +1,16 @@
 # 🎥 TubeGrab
 
-<div align="center">
-  ![TubeGrab](https://img.shields.io/badge/TubeGrab-v1.0.0-red?style=for-the-badge&logo=youtube)
-  ![Tauri](https://img.shields.io/badge/Tauri-2.0-24C8DB?style=for-the-badge&logo=tauri)
-  ![React](https://img.shields.io/badge/React-19.2.3-61DAFB?style=for-the-badge&logo=react)
-  ![TypeScript](https://img.shields.io/badge/TypeScript-5.9.3-3178C6?style=for-the-badge&logo=typescript)
-  ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.1.18-38B2AC?style=for-the-badge&logo=tailwind-css)
-  ![Node.js](https://img.shields.io/badge/Node.js-≥18.0.0-339933?style=for-the-badge&logo=node.js)
-  ![Yarn](https://img.shields.io/badge/Yarn-≥4.0.0-2C8EBB?style=for-the-badge&logo=yarn)
-  ![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge&logo=opensource)
-  ![Build](https://img.shields.io/badge/Build-Passing-green?style=for-the-badge&logo=github)
-</div>
+<p align="center">
+  <img alt="TubeGrab" src="https://img.shields.io/badge/TubeGrab-v1.0.0-red?style=for-the-badge&logo=youtube" />
+  <img alt="Tauri" src="https://img.shields.io/badge/Tauri-2.0-24C8DB?style=for-the-badge&logo=tauri" />
+  <img alt="React" src="https://img.shields.io/badge/React-19.2.3-61DAFB?style=for-the-badge&logo=react" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.9.3-3178C6?style=for-the-badge&logo=typescript" />
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind_CSS-4.1.18-38B2AC?style=for-the-badge&logo=tailwind-css" />
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-≥18.0.0-339933?style=for-the-badge&logo=node.js" />
+  <img alt="Yarn" src="https://img.shields.io/badge/Yarn-≥4.0.0-2C8EBB?style=for-the-badge&logo=yarn" />
+  <img alt="License" src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge&logo=opensource" />
+  <img alt="Build" src="https://img.shields.io/badge/Build-Passing-green?style=for-the-badge&logo=github" />
+</p>
 
 <div align="center">
 
