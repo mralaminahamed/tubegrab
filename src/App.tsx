@@ -58,7 +58,7 @@ function App() {
 
         setSettings(finalSettings);
         setDownloadHistory(finalSettings.downloadHistory);
-      } catch (err) {
+      } catch (_err) {
         // Failed to load settings, use defaults
         try {
           const defaultPath = await YoutubeService.selectDownloadFolder();
@@ -70,7 +70,7 @@ function App() {
           };
           setSettings(defaultSettings);
           setDownloadHistory([]);
-        } catch (fallbackErr) {
+        } catch (_fallbackErr) {
           const fallbackSettings: AppSettings = {
             downloadPath: './Downloads',
             preferredQuality: 'best',
@@ -128,7 +128,7 @@ function App() {
           unlistenShowHelp,
           unlistenShowAbout,
         ];
-      } catch (error) {
+      } catch (_error) {
         // Silently handle listener setup errors
       }
     };
@@ -228,8 +228,8 @@ function App() {
         videoInfo.formats.find(f => f.quality.includes('720p')) ||
         videoInfo.formats[0];
       setSelectedFormat(bestFormat?.format_id || null);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+    } catch (_err) {
+      setError('Failed to process video information');
     }
   };
 
@@ -262,8 +262,8 @@ function App() {
 
       await YoutubeService.downloadVideo(options);
       monitorDownloadProgress();
-    } catch (err) {
-      setError(err as string);
+    } catch (_err) {
+      setError('Failed to start download');
       setDownloadProgress(null); // Clear progress on error
       await addToHistory(videoInfo.title, videoInfo.id, 'failed');
     }
@@ -289,8 +289,8 @@ function App() {
 
       await YoutubeService.downloadPlaylistVideos(playlistUrl, settings.downloadPath);
       monitorDownloadProgress();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+    } catch (_err) {
+      setError('Failed to download playlist');
       setDownloadProgress(null);
     }
   };
@@ -325,8 +325,8 @@ function App() {
         videoUrls[0],
         'completed'
       );
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+    } catch (_err) {
+      setError('Failed to download selected videos');
       setDownloadProgress(null);
       await addToHistory(
         `Failed to download ${videoUrls.length} selected videos`,
@@ -359,9 +359,9 @@ function App() {
             await addToHistory(videoInfo.title, videoInfo.id, 'failed');
           }
         }
-      } catch (err) {
+      } catch (_err) {
         clearInterval(interval);
-        setError(err instanceof Error ? err.message : String(err));
+        setError('Download monitoring failed');
       }
     }, 1000);
   };
@@ -395,8 +395,8 @@ function App() {
       if (videoInfo) {
         await addToHistory(videoInfo.title, videoInfo.id, 'cancelled');
       }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+    } catch (_err) {
+      setError('Failed to cancel download');
     }
   };
 
@@ -407,7 +407,7 @@ function App() {
 
     try {
       await YoutubeService.clearDownloadHistory();
-    } catch (err) {
+    } catch (_err) {
       // Silently handle clear errors
     }
   };
@@ -425,7 +425,7 @@ function App() {
         onOpenFolder={async () => {
           try {
             await YoutubeService.openDownloadsFolder();
-          } catch (err) {
+          } catch (_err) {
             // Silently handle folder opening errors
           }
         }}
@@ -447,7 +447,7 @@ function App() {
           onOpenDownloadsFolder={async () => {
             try {
               await YoutubeService.openDownloadsFolder();
-            } catch (err) {
+            } catch (_err) {
               // Silently handle folder opening errors
             }
           }}

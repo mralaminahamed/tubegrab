@@ -30,7 +30,7 @@ export const UrlInput: React.FC<UrlInputProps> = ({ onVideoInfo, onPlaylistInfo,
         if (!available) {
           setErrorMessage('This application must be run within the Tauri desktop app');
         }
-      } catch (error) {
+      } catch (_error) {
         setIsTauriAvailable(false);
         setErrorMessage('Tauri API is not available');
       }
@@ -193,7 +193,7 @@ export const UrlInput: React.FC<UrlInputProps> = ({ onVideoInfo, onPlaylistInfo,
             await processUrl(trimmedText);
           }
         }
-      } catch (error) {
+      } catch (_error) {
         // Fallback to default paste behavior if clipboard access fails
         // Silently fail - browser will handle the paste normally
       }

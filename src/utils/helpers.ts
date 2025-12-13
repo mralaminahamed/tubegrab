@@ -20,10 +20,14 @@ export const formatFileSize = (bytes: number): string => {
 };
 
 export const sanitizeFilename = (filename: string): string => {
-  return filename.replace(/[<>:"/\\|?*]/g, '').replace(/\s+/g, ' ').trim();
+  return filename
+    .replace(/[<>:"/\\|?*]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 };
 
 export const isValidYoutubeUrl = (url: string): boolean => {
-  const youtubeRegex = /^(https?:\/\/)?(www\.)?(youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/v\/)/;
+  const youtubeRegex =
+    /^(https?:\/\/)?(www\.)?(youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/v\/)/;
   return youtubeRegex.test(url);
 };

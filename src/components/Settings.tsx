@@ -58,8 +58,8 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSettingsChange }
         setIsOpen(false);
         setSuccess(null);
       }, 1500);
-    } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Failed to save settings';
+    } catch (_error) {
+      const errorMessage = _error instanceof Error ? _error.message : 'Failed to save settings';
       setError(errorMessage);
     } finally {
       setIsLoading(false);
@@ -83,7 +83,7 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSettingsChange }
     try {
       const path = await YoutubeService.selectDownloadFolder();
       setLocalSettings(prev => ({ ...prev, downloadPath: path }));
-    } catch (error) {
+    } catch (_error) {
       // Silently handle folder selection errors
     }
   };
