@@ -1,3 +1,5 @@
+import React from 'react';
+
 // Import and re-export Lucide icons for consistent usage
 import {
   Check,
