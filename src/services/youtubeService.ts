@@ -1,5 +1,12 @@
 import { invoke } from '@tauri-apps/api/core';
-import { VideoInfo, PlaylistInfo, DownloadOptions, DownloadProgress, AppSettings } from '../types';
+import {
+  VideoInfo,
+  PlaylistInfo,
+  DownloadOptions,
+  DownloadProgress,
+  AppSettings,
+  DownloadHistoryItem,
+} from '../types';
 
 export class YoutubeService {
   static async getVideoInfo(url: string): Promise<VideoInfo> {
@@ -40,5 +47,17 @@ export class YoutubeService {
 
   static async saveAppSettings(settings: AppSettings): Promise<void> {
     return await invoke('save_app_settings', { settings });
+  }
+
+  static async saveDownloadHistory(history: DownloadHistoryItem[]): Promise<void> {
+    return await invoke('save_download_history', { history });
+  }
+
+  static async loadDownloadHistory(): Promise<DownloadHistoryItem[]> {
+    return await invoke('load_download_history');
+  }
+
+  static async clearDownloadHistory(): Promise<void> {
+    return await invoke('clear_download_history');
   }
 }
