@@ -61,7 +61,6 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSettingsChange }
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Failed to save settings';
       setError(errorMessage);
-      console.error('Failed to save settings:', error);
     } finally {
       setIsLoading(false);
     }
@@ -85,7 +84,7 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSettingsChange }
       const path = await YoutubeService.selectDownloadFolder();
       setLocalSettings(prev => ({ ...prev, downloadPath: path }));
     } catch (error) {
-      console.error('Failed to select download folder:', error);
+      // Silently handle folder selection errors
     }
   };
 
@@ -103,6 +102,7 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSettingsChange }
         <Button
           variant="outline"
           size="sm"
+          data-settings-trigger
           className="gap-2 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-all duration-200"
         >
           <SettingsIcon className="w-4 h-4 text-slate-600 dark:text-slate-400" />
