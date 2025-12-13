@@ -26,28 +26,57 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSettingsChange }
   const [isOpen, setIsOpen] = useState(false);
   const [localSettings, setLocalSettings] = useState<AppSettings>(settings);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
 
   // Update local settings when props change
   useEffect(() => {
     setLocalSettings(settings);
-  }, [settings]);
+    setError(null);
+    setSuccess(null);
+  }, [settings, isOpen]);
+
+  // Check if settings have been modified
+  const hasUnsavedChanges = () => {
+    return (
+      localSettings.downloadPath !== settings.downloadPath ||
+      localSettings.preferredQuality !== settings.preferredQuality ||
+      localSettings.autoConvert !== settings.autoConvert
+    );
+  };
 
   const handleSave = async () => {
     setIsLoading(true);
+    setError(null);
+    setSuccess(null);
+
     try {
       await YoutubeService.saveAppSettings(localSettings);
       onSettingsChange(localSettings);
-      setIsOpen(false);
+      setSuccess('Settings saved successfully!');
+      setTimeout(() => {
+        setIsOpen(false);
+        setSuccess(null);
+      }, 1500);
     } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : 'Failed to save settings';
+      setError(errorMessage);
       console.error('Failed to save settings:', error);
-      // Could add error toast here
     } finally {
       setIsLoading(false);
     }
   };
 
   const handleCancel = () => {
+    if (hasUnsavedChanges()) {
+      const confirmCancel = window.confirm(
+        'You have unsaved changes. Are you sure you want to cancel?'
+      );
+      if (!confirmCancel) return;
+    }
     setLocalSettings(settings); // Reset to original settings
+    setError(null);
+    setSuccess(null);
     setIsOpen(false);
   };
 
@@ -115,7 +144,7 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSettingsChange }
                     setLocalSettings(prev => ({ ...prev, downloadPath: e.target.value }))
                   }
                   placeholder="Enter download path"
-                  className="flex-1 bg-slate-50 dark:bg-slate-700/50 border-slate-300 dark:border-slate-600 focus:border-blue-500 dark:focus:border-blue-400"
+                  className="flex-1 bg-slate-50 dark:bg-slate-700/50 border-slate-300 dark:border-slate-600 focus:border-blue-500 dark:focus:border-blue-400 text-slate-900 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400"
                 />
                 <Button
                   onClick={handleDownloadFolderSelect}
@@ -153,15 +182,18 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSettingsChange }
                   setLocalSettings(prev => ({ ...prev, preferredQuality: value }))
                 }
               >
-                <SelectTrigger className="w-full bg-slate-50 dark:bg-slate-700/50 border-slate-300 dark:border-slate-600 focus:border-purple-500 dark:focus:border-purple-400">
-                  <SelectValue placeholder="Select quality" />
+                <SelectTrigger className="w-full bg-slate-50 dark:bg-slate-700/50 border-slate-300 dark:border-slate-600 focus:border-purple-500 dark:focus:border-purple-400 text-slate-900 dark:text-slate-100">
+                  <SelectValue
+                    placeholder="Select quality"
+                    className="text-slate-600 dark:text-slate-300"
+                  />
                 </SelectTrigger>
                 <SelectContent className="bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700">
                   {qualityOptions.map(option => (
                     <SelectItem
                       key={option.value}
                       value={option.value}
-                      className="hover:bg-slate-100 dark:hover:bg-slate-700 focus:bg-slate-100 dark:focus:bg-slate-700"
+                      className="text-slate-900 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700 focus:bg-slate-100 dark:focus:bg-slate-700 hover:text-slate-900 dark:hover:text-slate-100 focus:text-slate-900 dark:focus:text-slate-100"
                     >
                       {option.label}
                     </SelectItem>
@@ -236,29 +268,63 @@ export const Settings: React.FC<SettingsProps> = ({ settings, onSettingsChange }
           </Card>
         </div>
 
-        <div className="flex justify-end gap-3 pt-6 border-t border-slate-200 dark:border-slate-700">
-          <Button
-            variant="outline"
-            onClick={handleCancel}
-            disabled={isLoading}
-            className="bg-slate-50 dark:bg-slate-700/50 border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-600/50"
-          >
-            Cancel
-          </Button>
-          <Button
-            onClick={handleSave}
-            disabled={isLoading}
-            className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
-          >
-            {isLoading ? (
-              <>
-                <div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent mr-2"></div>
-                Saving...
-              </>
-            ) : (
-              'Save Settings'
+        {/* Status Messages */}
+        {error && (
+          <div className="p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-md">
+            <p className="text-sm text-red-700 dark:text-red-300 flex items-center gap-2">
+              <span className="text-red-500">⚠️</span>
+              {error}
+            </p>
+          </div>
+        )}
+
+        {success && (
+          <div className="p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-md">
+            <p className="text-sm text-green-700 dark:text-green-300 flex items-center gap-2">
+              <span className="text-green-500">✅</span>
+              {success}
+            </p>
+          </div>
+        )}
+
+        <div className="flex justify-between items-center pt-6 border-t border-slate-200 dark:border-slate-700">
+          <div className="text-sm text-slate-500 dark:text-slate-400">
+            {hasUnsavedChanges() && (
+              <span className="flex items-center gap-1 text-orange-600 dark:text-orange-400">
+                <span className="w-2 h-2 bg-orange-500 rounded-full animate-pulse"></span>
+                Unsaved changes
+              </span>
             )}
-          </Button>
+          </div>
+
+          <div className="flex gap-3">
+            <Button
+              variant="outline"
+              onClick={handleCancel}
+              disabled={isLoading}
+              className={`${
+                hasUnsavedChanges()
+                  ? 'bg-orange-50 dark:bg-orange-900/20 border-orange-300 dark:border-orange-700 text-orange-700 dark:text-orange-200 hover:bg-orange-100 dark:hover:bg-orange-800/30'
+                  : 'bg-slate-50 dark:bg-slate-700/50 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600/50'
+              } transition-all duration-200`}
+            >
+              {hasUnsavedChanges() ? 'Discard Changes' : 'Cancel'}
+            </Button>
+            <Button
+              onClick={handleSave}
+              disabled={isLoading || !hasUnsavedChanges()}
+              className="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 disabled:from-slate-400 disabled:to-slate-500 text-white shadow-lg hover:shadow-xl transform hover:scale-105 disabled:hover:scale-100 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+            >
+              {isLoading ? (
+                <>
+                  <div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent mr-2"></div>
+                  Saving...
+                </>
+              ) : (
+                'Save Settings'
+              )}
+            </Button>
+          </div>
         </div>
       </DialogContent>
     </Dialog>
