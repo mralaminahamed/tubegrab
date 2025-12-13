@@ -42,6 +42,12 @@ jobs:
         with:
           node-version: lts/*
 
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Setup Yarn
+        run: corepack prepare yarn@4.12.0 --activate
+
       - name: Rust setup
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -52,14 +58,8 @@ jobs:
         with:
           workspaces: './src-tauri -> target'
 
-      - name: Sync node version and setup cache
-        uses: actions/setup-node@v4
-        with:
-          node-version: lts/*
-          cache: 'yarn'
-
-      - name: Install frontend dependencies
-        run: yarn install --frozen-lockfile
+      - name: Install dependencies
+        run: yarn install --immutable
 
       - name: Build application
         uses: tauri-apps/tauri-action@v0
