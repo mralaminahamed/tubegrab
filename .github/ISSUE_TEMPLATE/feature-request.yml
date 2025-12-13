@@ -1,0 +1,73 @@
+name: ✨ Feature Request
+description: Suggest a new feature or enhancement
+title: '[Feature]: '
+labels: ['enhancement', 'triage']
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: ✨ Feature Summary
+      description: A brief description of the feature you'd like to see
+      placeholder: What's the feature about?
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem/Use Case
+      description: What problem would this feature solve?
+      placeholder: |
+        Describe the problem this feature would solve:
+        - Current limitation
+        - User pain point
+        - Missing functionality
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: How should this feature work?
+      placeholder: |
+        Describe your proposed solution:
+        - How it should work
+        - User interface changes
+        - Technical implementation
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternative Solutions
+      description: Have you considered any alternative approaches?
+      placeholder: |
+        Alternative approaches considered:
+        - Option 1
+        - Option 2
+        - Why these alternatives are less ideal
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: How important is this feature to you?
+      options:
+        - Nice to have
+        - Would be helpful
+        - Important
+        - Critical
+        - Blocker
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched for similar feature requests
+          required: true
+        - label: This feature would benefit other users
+          required: true
+        - label: I am willing to help implement this feature

@@ -1,0 +1,64 @@
+name: 🔒 Security Issue
+description: Report a security vulnerability
+title: '[Security]: '
+labels: ['security', 'triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 🔒 Security Vulnerability Report
+
+        **Important:** Please do not report security vulnerabilities through public GitHub issues.
+
+        Instead, please report security issues by emailing: [security@tubegrab.dev](mailto:security@tubegrab.dev)
+
+        This allows us to assess and fix the issue before public disclosure.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Vulnerability Summary
+      description: Brief description of the security issue
+      placeholder: High-level summary without sensitive details
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity Level
+      description: Estimated severity of the vulnerability
+      options:
+        - Critical
+        - High
+        - Medium
+        - Low
+        - Informational
+
+  - type: input
+    id: affected
+    attributes:
+      label: Affected Versions
+      description: Which versions are affected?
+      placeholder: e.g., v1.0.0 - v1.2.0
+
+  - type: markdown
+    attributes:
+      value: |
+        ## Next Steps
+
+        1. **Do not create a public issue** - This could expose the vulnerability
+        2. **Email security details** to [security@tubegrab.dev](mailto:security@tubegrab.dev)
+        3. **Include technical details** in your email:
+           - Steps to reproduce
+           - Proof of concept
+           - Potential impact
+           - Suggested fixes (if any)
+
+        ## Security Policy
+
+        We follow responsible disclosure practices and will:
+        - Acknowledge receipt within 48 hours
+        - Provide regular updates on our progress
+        - Credit you in the security advisory (if desired)
+        - Publish fixes promptly after resolution

@@ -1,0 +1,65 @@
+name: 📚 Documentation Issue
+description: Report issues with documentation
+title: '[Docs]: '
+labels: ['documentation', 'triage']
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: Documentation Type
+      description: What type of documentation issue is this?
+      options:
+        - README/Installation Guide
+        - API Documentation
+        - User Guide/Tutorial
+        - Code Comments
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 📚 Issue Description
+      description: What's wrong with the documentation?
+      placeholder: |
+        Describe the documentation issue:
+        - Missing information
+        - Incorrect information
+        - Unclear explanations
+        - Outdated content
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      description: Where is this documentation located?
+      placeholder: e.g., README.md line 42, /docs/api.md, etc.
+
+  - type: textarea
+    id: current
+    attributes:
+      label: Current Content
+      description: What does the current documentation say?
+      placeholder: Copy the current text here...
+
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed Fix
+      description: How should it be fixed?
+      placeholder: |
+        Suggested improvement:
+        - What should be added/changed
+        - Why this improvement helps
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have checked that this documentation issue hasn't been reported before
+          required: true
+        - label: I am willing to help fix this documentation issue
