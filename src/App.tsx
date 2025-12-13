@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
 import { UrlInput } from './components/UrlInput';
 import { VideoInfoDisplay } from './components/VideoInfoDisplay';
+import { PlaylistDisplay } from './components/PlaylistDisplay';
 import { DownloadProgressBar } from './components/DownloadProgressBar';
 import { YoutubeService } from './services/youtubeService';
-import { VideoInfo, DownloadProgress, AppSettings } from './types';
+import { VideoInfo, PlaylistInfo, PlaylistVideo, DownloadProgress, AppSettings } from './types';
 import { Button } from './components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from './components/ui/alert';
@@ -23,6 +24,7 @@ interface DownloadHistoryItem {
 function App() {
   // Main state
   const [videoInfo, setVideoInfo] = useState<VideoInfo | null>(null);
+  const [playlistInfo, setPlaylistInfo] = useState<PlaylistInfo | null>(null);
   const [selectedFormat, setSelectedFormat] = useState<string | null>(null);
   const [downloadProgress, setDownloadProgress] = useState<DownloadProgress | null>(null);
   const [error, setError] = useState<string>('');
@@ -51,6 +53,7 @@ function App() {
 
   const handleVideoInfo = (info: VideoInfo) => {
     setVideoInfo(info);
+    setPlaylistInfo(null); // Clear playlist when showing video
     setError('');
     // Auto-select best quality format
     const bestFormat =
@@ -58,6 +61,29 @@ function App() {
       info.formats.find(f => f.quality.includes('720p')) ||
       info.formats[0];
     setSelectedFormat(bestFormat?.format_id || null);
+  };
+
+  const handlePlaylistInfo = (info: PlaylistInfo) => {
+    setPlaylistInfo(info);
+    setVideoInfo(null); // Clear video when showing playlist
+    setError('');
+  };
+
+  const handlePlaylistVideoSelect = async (video: PlaylistVideo) => {
+    try {
+      // Get full video info for the selected playlist video
+      const videoInfo: VideoInfo = await YoutubeService.getVideoInfo(video.url);
+      setVideoInfo(videoInfo);
+      setPlaylistInfo(null); // Clear playlist when showing video
+      // Auto-select best quality format
+      const bestFormat =
+        videoInfo.formats.find(f => f.quality.includes('1080p')) ||
+        videoInfo.formats.find(f => f.quality.includes('720p')) ||
+        videoInfo.formats[0];
+      setSelectedFormat(bestFormat?.format_id || null);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    }
   };
 
   const handleError = (errorMsg: string) => {
@@ -180,7 +206,11 @@ function App() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
-              <UrlInput onVideoInfo={handleVideoInfo} onError={handleError} />
+              <UrlInput
+                onVideoInfo={handleVideoInfo}
+                onPlaylistInfo={handlePlaylistInfo}
+                onError={handleError}
+              />
 
               {/* Error Alert */}
               {error && (
@@ -204,6 +234,15 @@ function App() {
               videoInfo={videoInfo}
               selectedFormat={selectedFormat}
               onFormatSelect={setSelectedFormat}
+            />
+          )}
+
+          {/* Playlist Display */}
+          {playlistInfo && (
+            <PlaylistDisplay
+              playlistInfo={playlistInfo}
+              onVideoSelect={handlePlaylistVideoSelect}
+              selectedVideoIds={[]}
             />
           )}
 

@@ -1,16 +1,17 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { invoke, isTauri } from '@tauri-apps/api/core';
-import { VideoInfo } from '../types';
+import { VideoInfo, PlaylistInfo } from '../types';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { XIcon, UploadIcon, LoadingIcon, DownloadIcon, InfoIcon } from './ui/icons';
 
 interface UrlInputProps {
   onVideoInfo: (info: VideoInfo) => void;
+  onPlaylistInfo: (info: PlaylistInfo) => void;
   onError: (error: string) => void;
 }
 
-export const UrlInput: React.FC<UrlInputProps> = ({ onVideoInfo, onError }) => {
+export const UrlInput: React.FC<UrlInputProps> = ({ onVideoInfo, onPlaylistInfo, onError }) => {
   const [url, setUrl] = useState('');
   const [loading, setLoading] = useState(false);
   const [isDragOver, setIsDragOver] = useState(false);
@@ -84,10 +85,19 @@ export const UrlInput: React.FC<UrlInputProps> = ({ onVideoInfo, onError }) => {
 
     setLoading(true);
     try {
-      const videoInfo: VideoInfo = await invoke('get_video_info', { url: youtubeUrl });
-      onVideoInfo(videoInfo);
-      setUrl(''); // Clear input on success
-      // Video info display is the success feedback - no need for additional message
+      // Check if it's a playlist URL
+      const isPlaylist: boolean = await invoke('is_playlist_url', { url: youtubeUrl });
+
+      if (isPlaylist) {
+        const playlistInfo: PlaylistInfo = await invoke('get_playlist_info', { url: youtubeUrl });
+        onPlaylistInfo(playlistInfo);
+        setUrl(''); // Clear input on success
+      } else {
+        const videoInfo: VideoInfo = await invoke('get_video_info', { url: youtubeUrl });
+        onVideoInfo(videoInfo);
+        setUrl(''); // Clear input on success
+      }
+      // Info display is the success feedback - no need for additional message
     } catch (error) {
       const errorMsg = error instanceof Error ? error.message : String(error);
       setErrorMessage(errorMsg);

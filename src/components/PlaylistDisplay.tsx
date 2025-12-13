@@ -1,0 +1,149 @@
+import React, { useState } from 'react';
+import { PlaylistInfo, PlaylistVideo } from '../types';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
+import { Button } from './ui/button';
+import { Checkbox } from './ui/checkbox';
+import { PlayIcon, UserIcon, ClockIcon, CheckCircleIcon } from './ui/icons';
+
+interface PlaylistDisplayProps {
+  playlistInfo: PlaylistInfo;
+  onVideoSelect: (video: PlaylistVideo) => void;
+  selectedVideoIds: string[];
+}
+
+export const PlaylistDisplay: React.FC<PlaylistDisplayProps> = ({
+  playlistInfo,
+  onVideoSelect,
+  selectedVideoIds,
+}) => {
+  const [selectedVideos, setSelectedVideos] = useState<string[]>(selectedVideoIds);
+
+  const handleVideoToggle = (videoId: string) => {
+    setSelectedVideos(prev =>
+      prev.includes(videoId) ? prev.filter(id => id !== videoId) : [...prev, videoId]
+    );
+  };
+
+  const handleDownloadSelected = () => {
+    const selectedVideo = playlistInfo.videos.find(v => v.id === selectedVideos[0]);
+    if (selectedVideo) {
+      onVideoSelect(selectedVideo);
+    }
+  };
+
+  const formatDuration = (seconds: number): string => {
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const secs = seconds % 60;
+
+    if (hours > 0) {
+      return `${hours}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+    return `${minutes}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  return (
+    <Card className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm border-0 shadow-xl">
+      <CardHeader>
+        <div className="flex items-start justify-between">
+          <div className="flex-1">
+            <CardTitle className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-2">
+              {playlistInfo.title}
+            </CardTitle>
+            <CardDescription className="text-slate-600 dark:text-slate-400 text-base mb-4">
+              {playlistInfo.description || 'YouTube Playlist'}
+            </CardDescription>
+            <div className="flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
+              <div className="flex items-center gap-1">
+                <UserIcon className="w-4 h-4" />
+                {playlistInfo.uploader}
+              </div>
+              <div className="flex items-center gap-1">
+                <PlayIcon className="w-4 h-4" />
+                {playlistInfo.video_count} videos
+              </div>
+            </div>
+          </div>
+        </div>
+      </CardHeader>
+
+      <CardContent className="space-y-4">
+        <div className="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-4">
+          <h4 className="font-semibold text-slate-900 dark:text-slate-100 mb-3">
+            Select a video to download:
+          </h4>
+
+          <div className="space-y-3 max-h-96 overflow-y-auto">
+            {playlistInfo.videos.map((video, index) => (
+              <div
+                key={video.id}
+                className={`flex items-center gap-3 p-3 rounded-lg border transition-colors cursor-pointer ${
+                  selectedVideos.includes(video.id)
+                    ? 'bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800'
+                    : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'
+                }`}
+                onClick={() => handleVideoToggle(video.id)}
+              >
+                <Checkbox
+                  checked={selectedVideos.includes(video.id)}
+                  onChange={() => handleVideoToggle(video.id)}
+                  className="flex-shrink-0"
+                />
+
+                <img
+                  src={video.thumbnail}
+                  alt={video.title}
+                  className="w-16 h-12 object-cover rounded flex-shrink-0"
+                />
+
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="text-sm font-medium text-slate-500 dark:text-slate-400">
+                      #{index + 1}
+                    </span>
+                    <h5 className="font-medium text-slate-900 dark:text-slate-100 truncate">
+                      {video.title}
+                    </h5>
+                  </div>
+
+                  <div className="flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400">
+                    <div className="flex items-center gap-1">
+                      <UserIcon className="w-3 h-3" />
+                      <span className="truncate max-w-32">{video.uploader}</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <ClockIcon className="w-3 h-3" />
+                      {formatDuration(video.duration)}
+                    </div>
+                  </div>
+                </div>
+
+                {selectedVideos.includes(video.id) && (
+                  <CheckCircleIcon className="w-5 h-5 text-blue-600 flex-shrink-0" />
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex justify-center pt-4">
+          <Button
+            onClick={handleDownloadSelected}
+            disabled={selectedVideos.length === 0}
+            size="lg"
+            className="px-8 py-3 text-lg font-semibold bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+          >
+            <span className="mr-3 text-xl">🚀</span>
+            Download Selected Video
+          </Button>
+        </div>
+
+        {selectedVideos.length > 1 && (
+          <div className="text-center text-sm text-slate-500 dark:text-slate-400">
+            Currently only single video download is supported. Please select one video.
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+};
