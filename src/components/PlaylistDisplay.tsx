@@ -21,9 +21,8 @@ export const PlaylistDisplay: React.FC<PlaylistDisplayProps> = ({
   const [selectedVideos, setSelectedVideos] = useState<string[]>(selectedVideoIds);
 
   const handleVideoToggle = (videoId: string) => {
-    setSelectedVideos(prev =>
-      prev.includes(videoId) ? prev.filter(id => id !== videoId) : [...prev, videoId]
-    );
+    // Single selection only
+    setSelectedVideos([videoId]);
   };
 
   const handleDownloadSelected = () => {
@@ -72,7 +71,7 @@ export const PlaylistDisplay: React.FC<PlaylistDisplayProps> = ({
       <CardContent className="space-y-4">
         <div className="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-4">
           <h4 className="font-semibold text-slate-900 dark:text-slate-100 mb-3">
-            Select a video to download:
+            Select a video to download individually:
           </h4>
 
           <div className="space-y-3 max-h-96 overflow-y-auto">
@@ -163,12 +162,6 @@ export const PlaylistDisplay: React.FC<PlaylistDisplayProps> = ({
             Download Selected Video
           </Button>
         </div>
-
-        {selectedVideos.length > 1 && (
-          <div className="text-center text-sm text-slate-500 dark:text-slate-400">
-            Currently only single video download is supported. Please select one video.
-          </div>
-        )}
       </CardContent>
     </Card>
   );
