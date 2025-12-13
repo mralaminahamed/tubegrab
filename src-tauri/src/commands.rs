@@ -95,10 +95,20 @@ pub enum DownloadStatus {
 }
 
 #[derive(Serialize, Deserialize, Clone)]
+pub struct DownloadHistoryItem {
+    pub id: String,
+    pub title: String,
+    pub url: String,
+    pub timestamp: String, // ISO string
+    pub status: String, // "completed", "failed", "cancelled"
+}
+
+#[derive(Serialize, Deserialize, Clone)]
 pub struct AppSettings {
     pub download_path: String,
     pub preferred_quality: String,
     pub auto_convert: bool,
+    pub download_history: Vec<DownloadHistoryItem>,
 }
 
 pub struct AppState {
@@ -453,6 +463,7 @@ pub async fn get_app_settings() -> Result<AppSettings, String> {
             download_path: "~/Downloads".to_string(),
             preferred_quality: "best".to_string(),
             auto_convert: false,
+            download_history: vec![],
         })
     }
 }
