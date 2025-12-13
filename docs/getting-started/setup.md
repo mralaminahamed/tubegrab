@@ -284,5 +284,4 @@ yarn tauri:build
 
 **Ready to start developing?** Check out the [Architecture Guide](./ARCHITECTURE.md) next!
 
-_Last updated: December 2025_</content>
-<parameter name="filePath">docs/getting-started/SETUP.md
+_Last updated: December 2025_

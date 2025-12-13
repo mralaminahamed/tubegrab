@@ -437,5 +437,4 @@ error!("Critical error: {}", error);
 
 **For implementation details, see the [API Reference](./API.md) and [Component Guide](./COMPONENTS.md).**
 
-_Last updated: December 2025_</content>
-<parameter name="filePath">docs/getting-started/ARCHITECTURE.md
+_Last updated: December 2025_
