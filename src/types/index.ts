@@ -61,5 +61,4 @@ export interface AppSettings {
   downloadPath: string;
   preferredQuality: string;
   autoConvert: boolean;
-  concurrentDownloads: number;
 }
