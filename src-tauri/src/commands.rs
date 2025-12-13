@@ -528,9 +528,10 @@ pub async fn get_app_settings() -> Result<AppSettings, String> {
             .map_err(|e| format!("Failed to parse settings: {}", e))?;
         Ok(settings)
     } else {
-        // Return default settings
+        // Return default settings with proper cross-platform download path
+        let default_download_path = get_downloads_path().unwrap_or_else(|_| "./Downloads".to_string());
         Ok(AppSettings {
-            download_path: "~/Downloads".to_string(),
+            download_path: default_download_path,
             preferred_quality: "best".to_string(),
             auto_convert: false,
             download_history: vec![],

@@ -103,7 +103,7 @@ function App() {
         });
 
         const unlistenOpenDownloads = await listen('menu-open-downloads', () => {
-          YoutubeService.selectDownloadFolder().catch(() => {});
+          YoutubeService.openDownloadsFolder().catch(() => {});
         });
 
         const unlistenShowSettings = await listen('menu-show-settings', () => {
@@ -159,8 +159,8 @@ function App() {
       // Ctrl+O or Cmd+O: Open downloads folder
       if ((e.ctrlKey || e.metaKey) && e.key === 'o') {
         e.preventDefault();
-        YoutubeService.selectDownloadFolder().catch(() => {
-          // Silently handle folder selection errors
+        YoutubeService.openDownloadsFolder().catch(() => {
+          // Silently handle folder opening errors
         });
       }
 
@@ -236,6 +236,14 @@ function App() {
   const handleDownload = async () => {
     if (!videoInfo || !selectedFormat) return;
 
+    // Prevent concurrent downloads
+    if (downloadProgress && downloadProgress.status === 'downloading') {
+      setError(
+        'A download is already in progress. Please wait for it to complete or cancel it first.'
+      );
+      return;
+    }
+
     try {
       // Initialize progress to show download has started
       setDownloadProgress({
@@ -262,6 +270,14 @@ function App() {
   };
 
   const handleDownloadAllFromPlaylist = async (playlistUrl: string) => {
+    // Prevent concurrent downloads
+    if (downloadProgress && downloadProgress.status === 'downloading') {
+      setError(
+        'A download is already in progress. Please wait for it to complete or cancel it first.'
+      );
+      return;
+    }
+
     try {
       setDownloadProgress({
         status: 'downloading',
@@ -281,6 +297,14 @@ function App() {
 
   const handleDownloadSelectedFromPlaylist = async (videoUrls: string[]) => {
     if (videoUrls.length === 0) return;
+
+    // Prevent concurrent downloads
+    if (downloadProgress && downloadProgress.status === 'downloading') {
+      setError(
+        'A download is already in progress. Please wait for it to complete or cancel it first.'
+      );
+      return;
+    }
 
     try {
       setDownloadProgress({
@@ -348,25 +372,20 @@ function App() {
     status: DownloadHistoryItem['status']
   ) => {
     const newItem: DownloadHistoryItem = {
-      id: Date.now().toString(),
+      id: `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
       title,
       url,
       timestamp: new Date(),
       status,
     };
-    const updatedHistory = [newItem, ...downloadHistory];
+    const updatedHistory = [newItem, ...downloadHistory].slice(0, 100); // Keep last 100 items
     setDownloadHistory(updatedHistory);
 
     // Update settings with new history
     const updatedSettings = { ...settings, downloadHistory: updatedHistory };
     setSettings(updatedSettings);
 
-    // Save to persistent storage
-    try {
-      await YoutubeService.saveDownloadHistory(updatedHistory);
-    } catch (err) {
-      // Silently handle save errors
-    }
+    // History is saved as part of settings, no need for separate call
   };
 
   const handleCancelDownload = async () => {
