@@ -265,5 +265,4 @@ Want to help improve TubeGrab? See our [Contributing Guide](../CONTRIBUTING.md) 
 
 **Have a question not answered here?** [Ask in GitHub Discussions](https://github.com/mralaminahamed/tubegrab/discussions) or [create an issue](https://github.com/mralaminahamed/tubegrab/issues/new).
 
-_Last updated: December 2025_</content>
-<parameter name="filePath">docs/users/FAQ.md
+_Last updated: December 2025_

@@ -308,5 +308,4 @@ TubeGrab checks for updates automatically. You can also:
 
 **Need more help?** Visit our [GitHub repository](https://github.com/mralaminahamed/tubegrab) or create an issue.
 
-_Last updated: December 2025_</content>
-<parameter name="filePath">docs/users/GUIDE.md
+_Last updated: December 2025_
