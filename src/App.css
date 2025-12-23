@@ -1,6 +1,6 @@
-@use 'tailwindcss';
+@import 'tailwindcss';
 
-// Global Styles
+/* Global Styles */
 * {
   /* Hide scrollbars but keep functionality */
   scrollbar-width: none; /* Firefox */
@@ -18,7 +18,7 @@
   display: none; /* Chrome, Safari, and Opera */
 }
 
-// Custom scrollbar utilities
+/* Custom scrollbar utilities */
 .scrollbar-hide {
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE and Edge */
@@ -28,7 +28,7 @@
   display: none; /* Chrome, Safari, and Opera */
 }
 
-// Page transitions
+/* Page transitions */
 .page-enter {
   transform: translateY(10px);
   opacity: 0;
@@ -55,7 +55,7 @@
   opacity: 0;
 }
 
-// Fade in animation
+/* Fade in animation */
 @keyframes fade-in {
   from {
     transform: translateY(20px);
@@ -72,7 +72,7 @@
   animation: fade-in 0.5s ease-out;
 }
 
-// Slide in from right
+/* Slide in from right */
 @keyframes slide-in-right {
   from {
     transform: translateX(30px);
@@ -89,7 +89,7 @@
   animation: slide-in-right 0.5s ease-out;
 }
 
-// Pulse animation for loading states
+/* Pulse animation for loading states */
 @keyframes pulse {
   0%,
   100% {
@@ -105,7 +105,7 @@
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-// Bounce animation
+/* Bounce animation */
 @keyframes bounce {
   0%,
   20%,
@@ -133,7 +133,7 @@
   animation: bounce 1s infinite;
 }
 
-// Scale animation
+/* Scale animation */
 @keyframes scale-in {
   from {
     transform: scale(0.9);
@@ -150,7 +150,7 @@
   animation: scale-in 0.3s ease-out;
 }
 
-// Simplified hover effects
+/* Simplified hover effects */
 .hover-lift {
   transition:
     background-color 0.2s ease,
@@ -166,7 +166,7 @@
     0 10px 10px -5px rgb(0 0 0 / 4%);
 }
 
-// Button animations
+/* Button animations */
 .btn-hover {
   transition: all 0.2s ease;
 }
@@ -181,7 +181,7 @@
   transition-duration: 0.1s;
 }
 
-// Card animations
+/* Card animations */
 .card-hover {
   transition: all 0.3s ease;
 }
@@ -193,7 +193,7 @@
     0 10px 10px -5px rgb(0 0 0 / 4%);
 }
 
-// Loading spinner
+/* Loading spinner */
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -204,7 +204,7 @@
   animation: spin 1s linear infinite;
 }
 
-// Progress bar animation
+/* Progress bar animation */
 @keyframes progress {
   0% {
     width: 0%;
@@ -219,7 +219,7 @@
   animation: progress 2s ease-in-out;
 }
 
-// Notification slide in
+/* Notification slide in */
 @keyframes slide-in-from-top {
   from {
     transform: translateY(-100%);
@@ -236,12 +236,12 @@
   animation: slide-in-from-top 0.3s ease-out;
 }
 
-// Modal backdrop fade
+/* Modal backdrop fade */
 .modal-backdrop {
   animation: fade-in 0.2s ease-out;
 }
 
-// Adjust main content to account for custom titlebar
+/* Adjust main content to account for custom titlebar */
 .pt-10 {
   padding-top: 2.5rem;
 }
