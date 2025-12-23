@@ -21,7 +21,7 @@ import {
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from './components/ui/alert';
 import { AlertIcon, DownloadIcon } from './components/ui/icons';
-import './App.scss';
+import './App.css';
 
 function App() {
   // Main state

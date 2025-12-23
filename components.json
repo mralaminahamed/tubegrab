@@ -4,7 +4,7 @@
   "rsc": false,
   "tsx": true,
   "tailwind": {
-    "css": "src/App.scss",
+    "css": "src/App.css",
     "baseColor": "slate",
     "cssVariables": true,
     "prefix": ""
